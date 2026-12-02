@@ -29,9 +29,10 @@ enum KudosStore {
     }
 
     /// Opens the app's store in the App Group (copying the pre-widget store
-    /// there once) with iCloud sync. If CloudKit can't be set up (e.g. a build
-    /// without the iCloud entitlement) the same store opens without sync, so
-    /// the user's data is never swapped for an empty store.
+    /// there once) with iCloud sync. If CloudKit can't be set up the same store
+    /// opens without sync, so the user's data is never swapped for an empty
+    /// store. A build without the iCloud entitlement doesn't get that far:
+    /// CloudKit traps the process, so unsigned builds must not call this.
     static func makeAppContainer() throws -> ModelContainer {
         var url = legacyStoreURL
         if let sharedURL = sharedStoreURL, copyStoreIfNeeded(from: legacyStoreURL, to: sharedURL) {

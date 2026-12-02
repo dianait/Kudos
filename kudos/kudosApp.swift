@@ -12,6 +12,11 @@ struct KudosApp: App {
     @State private var showInMemoryWarning: Bool = false
 
     private static let isUITesting = CommandLine.arguments.contains("-UITesting")
+    /// Unit tests run inside the app. Their builds are unsigned on CI, and
+    /// CloudKit traps (not throws) without the iCloud entitlement, so the host
+    /// app must not open the real store.
+    private static let isUnitTesting =
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
 
     init() {
         let schema = KudosStore.schema
@@ -23,7 +28,7 @@ struct KudosApp: App {
 
         do {
             let container: ModelContainer
-            if isUITesting {
+            if isUITesting || Self.isUnitTesting {
                 let configuration = ModelConfiguration(
                     schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
                 container = try ModelContainer(for: schema, configurations: [configuration])

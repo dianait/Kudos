@@ -10,6 +10,7 @@
 		4B1D9E000000000000000006 /* KudosWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4B1D9E000000000000000005 /* KudosWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4B1D9E000000000000000007 /* AccomplishmentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7961A1285D0067779E75F8 /* AccomplishmentColor.swift */; };
 		4B1D9E000000000000000009 /* KudosStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D9E000000000000000008 /* KudosStoreTests.swift */; };
+		4B1D9E0000000000000000F2 /* KudoOfTheDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D9E0000000000000000F1 /* KudoOfTheDayTests.swift */; };
 		0BD0AAA0000000000000C002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD0AAA0000000000000C001 /* RootView.swift */; };
 		0BD0AAA0000000000000E002 /* OnboardingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD0AAA0000000000000E001 /* OnboardingViewModelTests.swift */; };
 		0BD0AAA0000000000000F002 /* LocalizationManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD0AAA0000000000000F001 /* LocalizationManagerTests.swift */; };
@@ -103,6 +104,7 @@
 /* Begin PBXFileReference section */
 		4B1D9E000000000000000005 /* KudosWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KudosWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B1D9E000000000000000008 /* KudosStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KudosStoreTests.swift; sourceTree = "<group>"; };
+		4B1D9E0000000000000000F1 /* KudoOfTheDayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KudoOfTheDayTests.swift; sourceTree = "<group>"; };
 		0B7961A1285D0067779E75F8 /* AccomplishmentColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentColor.swift; sourceTree = "<group>"; };
 		0BD0AAA0000000000000C001 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		0BD0AAA0000000000000E001 /* OnboardingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModelTests.swift; sourceTree = "<group>"; };
@@ -433,6 +435,7 @@
 			children = (
 				1366E97D2D7DAC7B008FE4BE /* SwiftDataIntegrationTests.swift */,
 				4B1D9E000000000000000008 /* KudosStoreTests.swift */,
+				4B1D9E0000000000000000F1 /* KudoOfTheDayTests.swift */,
 				504E5A762F951A50007468F4 /* AccomplishmentTests.swift */,
 			);
 			path = Data;
@@ -733,6 +736,7 @@
 				1366E97A2D7DAC29008FE4BE /* ColorUtilityTests.swift in Sources */,
 				1366E97E2D7DAC7C008FE4BE /* SwiftDataIntegrationTests.swift in Sources */,
 				4B1D9E000000000000000009 /* KudosStoreTests.swift in Sources */,
+				4B1D9E0000000000000000F2 /* KudoOfTheDayTests.swift in Sources */,
 				504E5A732F951A41007468F4 /* AddPhotoAccomplishmentUseCaseTests.swift in Sources */,
 				504E5A752F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift in Sources */,
 				1366E97C2D7DAC5A008FE4BE /* AccessibilityTextTests.swift in Sources */,

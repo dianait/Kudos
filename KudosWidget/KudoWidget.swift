@@ -40,25 +40,8 @@ struct KudoProvider: TimelineProvider {
         completion(Timeline(entries: [entry], policy: .after(nextMidnight)))
     }
 
-    /// A random kudo that stays the same all day: the day picks it, not the
-    /// moment of the reload. It changes at midnight, or when kudos are added or
-    /// deleted (the list it picks from changes).
-    static func kudoOfTheDay(
-        from kudos: [KudoEntry.Kudo],
-        on date: Date,
-        calendar: Calendar = .current
-    ) -> KudoEntry.Kudo? {
-        guard !kudos.isEmpty else { return nil }
-        let components = calendar.dateComponents([.year, .month, .day], from: date)
-        // Not Hasher: it is seeded per process, so the widget and its reloads
-        // would disagree. A fixed mix of the date is the same everywhere.
-        var seed = UInt64(components.year ?? 0) &* 10_000
-            &+ UInt64(components.month ?? 0) &* 100
-            &+ UInt64(components.day ?? 0)
-        seed = (seed ^ (seed >> 30)) &* 0xBF58_476D_1CE4_E5B9
-        seed = (seed ^ (seed >> 27)) &* 0x94D0_49BB_1331_11EB
-        seed ^= seed >> 31
-        return kudos[Int(seed % UInt64(kudos.count))]
+    static func kudoOfTheDay(from kudos: [KudoEntry.Kudo], on date: Date) -> KudoEntry.Kudo? {
+        KudoOfTheDay.index(count: kudos.count, on: date).map { kudos[$0] }
     }
 
     /// Kudos with text, read straight from the app's store (photo-only kudos

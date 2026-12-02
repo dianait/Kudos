@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 import UIKit
+import UserNotifications
 
 @main
 struct KudosApp: App {
@@ -20,6 +21,7 @@ struct KudosApp: App {
 
     init() {
         let schema = KudosStore.schema
+        UNUserNotificationCenter.current().delegate = ReminderTapHandler.shared
         let isUITesting = Self.isUITesting
         if isUITesting {
             // UI tests wait for the app to be idle: animations only slow them down.

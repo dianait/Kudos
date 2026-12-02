@@ -5,7 +5,7 @@ import UserNotifications
 /// write down a kudo. Nothing leaves the device.
 @MainActor
 enum WeeklyReminder {
-    static let identifier = "weekly-kudos-reminder"
+    nonisolated static let identifier = "weekly-kudos-reminder"
     /// Sunday (Gregorian weekday 1) at 19:00 local time.
     static let weekday = 1
     static let hour = 19
@@ -41,6 +41,7 @@ enum WeeklyReminder {
         content.title = Copies.Reminder.title
         content.body = Copies.Reminder.body
         content.sound = .default
+        content.categoryIdentifier = identifier
 
         var components = DateComponents()
         components.weekday = weekday
@@ -48,5 +49,27 @@ enum WeeklyReminder {
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         try? await UNUserNotificationCenter.current().add(request)
+    }
+}
+
+/// Tapping the reminder opens the app on the editor, ready to type: the
+/// notification already asked for a kudo. Set as the notification center's
+/// delegate at launch, so taps that cold-launch the app are not missed.
+@MainActor
+@Observable
+final class ReminderTapHandler: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = ReminderTapHandler()
+
+    /// Set by a tap on the reminder; the main screen opens the editor and
+    /// clears it.
+    var opensEditor = false
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        guard response.notification.request.content.categoryIdentifier == WeeklyReminder.identifier
+        else { return }
+        await MainActor.run { opensEditor = true }
     }
 }

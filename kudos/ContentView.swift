@@ -57,6 +57,10 @@ struct ContentView: View {
             let vm = AppFactory.makeMainViewModel(modelContext: modelContext)
             vm.loadAccomplishments()
             viewModel = vm
+            openEditorIfReminderTapped()
+        }
+        .onChange(of: ReminderTapHandler.shared.opensEditor) {
+            openEditorIfReminderTapped()
         }
         // Kudos can arrive from outside this screen: iCloud from other devices
         // or Siri. The list is a snapshot, so reload it when that happens.
@@ -73,6 +77,15 @@ struct ContentView: View {
                 break
             }
         }
+    }
+
+    /// The weekly reminder asks for a kudo: tapping it lands on the editor.
+    /// Called again once the view model exists, for taps that launched the app.
+    private func openEditorIfReminderTapped() {
+        guard ReminderTapHandler.shared.opensEditor, let viewModel else { return }
+        ReminderTapHandler.shared.opensEditor = false
+        selectedTab = 0
+        viewModel.mode = .edit
     }
 
     /// Remote changes are posted on background queues and in bursts during an

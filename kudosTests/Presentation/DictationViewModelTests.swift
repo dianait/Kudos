@@ -72,12 +72,12 @@ struct DictationViewModelTests {
         sticky.text = typed
         sut.micTapped(currentText: typed)
         await sut.listeningTask?.value
-        try #require(sut.state == .dictated)
+        try #require(sut.state == .ready)
         return sut
     }
 
-    private func tapSpark(_ sut: DictationViewModel) async {
-        sut.sparkTapped()
+    private func pick(_ level: SparkLevel, _ sut: DictationViewModel) async {
+        sut.selectLevel(level)
         await sut.rewriteTask?.value
     }
 
@@ -111,7 +111,6 @@ struct DictationViewModelTests {
         #expect(sut.original == "hoy he terminado la tesis")
         #expect(sut.level == .asIs)
         #expect(sut.showsSpark)
-        #expect(!sut.canUndo)
     }
 
     @Test func dictationIsAddedAfterWhatWasTyped() async throws {
@@ -160,7 +159,8 @@ struct DictationViewModelTests {
 
         #expect(sticky.problems == [.nothingHeard])
         #expect(sticky.text == "ya escrito")
-        #expect(sut.state == .idle)
+        #expect(sut.state == .ready)
+        #expect(sut.original == "ya escrito")
     }
 
     @Test func lateFailureKeepsTheWordsAlreadyHeard() async throws {
@@ -184,39 +184,35 @@ struct DictationViewModelTests {
 
     // MARK: - Chispa
 
-    @Test func eachTapRaisesTheLevelThenWrapsToATouch() async throws {
+    @Test(arguments: [SparkLevel.touch, .spark, .allOut])
+    func pickingALevelRewritesTheText(_ level: SparkLevel) async throws {
         let sut = try await dictated(["he aprobado"])
 
-        var levels: [SparkLevel] = []
-        for _ in 0..<4 {
-            await tapSpark(sut)
-            levels.append(sut.level)
-        }
+        await pick(level, sut)
 
-        #expect(levels == [.touch, .spark, .allOut, .touch])
-    }
-
-    @Test func everyLevelRewritesWhatWasSaid() async throws {
-        let sut = try await dictated(["he aprobado"])
-
-        await tapSpark(sut)
-        await tapSpark(sut)
-
-        #expect(rewriter.calls.map(\.0) == ["he aprobado", "he aprobado"])
-        #expect(sticky.text == "spark#2: he aprobado")
-        #expect(sut.canUndo)
+        #expect(sut.level == level)
+        #expect(sticky.text == "\(level)#1: he aprobado")
         #expect(!sut.isRewriting)
     }
 
-    @Test func undoGoesBackToWhatWasSaidWithoutTheModel() async throws {
+    @Test func levelsAlwaysRewriteTheOriginalNotTheLastRewrite() async throws {
         let sut = try await dictated(["he aprobado"])
-        await tapSpark(sut)
 
-        sut.undo()
+        await pick(.touch, sut)
+        await pick(.allOut, sut)
+
+        #expect(rewriter.calls.map(\.0) == ["he aprobado", "he aprobado"])
+        #expect(sticky.text == "allOut#2: he aprobado")
+    }
+
+    @Test func asIsPutsTheOriginalBackWithoutTheModel() async throws {
+        let sut = try await dictated(["he aprobado"])
+        await pick(.spark, sut)
+
+        await pick(.asIs, sut)
 
         #expect(sticky.text == "he aprobado")
         #expect(sut.level == .asIs)
-        #expect(!sut.canUndo)
         #expect(rewriter.calls.count == 1)
     }
 
@@ -224,7 +220,7 @@ struct DictationViewModelTests {
         let sut = try await dictated(["he aprobado"])
         rewriter.error = RewriteFailure()
 
-        await tapSpark(sut)
+        await pick(.touch, sut)
 
         #expect(sticky.problems == [.rewriteFailed])
         #expect(sticky.text == "he aprobado")
@@ -232,15 +228,25 @@ struct DictationViewModelTests {
         #expect(!sut.isRewriting)
     }
 
+    @Test func typedTextGetsChispaToo() async {
+        let sut = makeSUT()
+
+        sut.textEdited("he ido al gimnasio")
+        await pick(.touch, sut)
+
+        #expect(sut.showsSpark)
+        #expect(rewriter.calls.last?.0 == "he ido al gimnasio")
+    }
+
     @Test func editingByHandMakesTheEditWhatChispaRewrites() async throws {
         let sut = try await dictated(["he aprobado"])
-        await tapSpark(sut)
+        await pick(.touch, sut)
 
         sut.textEdited("he aprobado el examen")
-        await tapSpark(sut)
+        #expect(sut.level == .asIs)
+        await pick(.spark, sut)
 
         #expect(rewriter.calls.last?.0 == "he aprobado el examen")
-        #expect(sut.level == .touch)
     }
 
     @Test func clearingTheStickyHidesChispa() async throws {
@@ -256,13 +262,13 @@ struct DictationViewModelTests {
         rewriter.isAvailable = false
         let sut = try await dictated(["he aprobado"])
 
-        sut.sparkTapped()
+        sut.selectLevel(.touch)
 
         #expect(!sut.showsSpark)
         #expect(sut.rewriteTask == nil)
     }
 
-    @Test func resetForgetsTheDictation() async throws {
+    @Test func resetForgetsTheText() async throws {
         let sut = try await dictated(["he aprobado"])
 
         sut.reset()

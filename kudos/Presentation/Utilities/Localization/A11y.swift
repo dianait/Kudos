@@ -36,8 +36,7 @@ enum A11y {
 
     enum Dictation {
         static let dictateButton = "Dictate button"
-        static let sparkChip = "Spark chip"
-        static let undoButton = "Undo spark button"
+        static let sparkMenu = "Spark menu"
     }
 
     enum StickiesViewOverview {
@@ -46,6 +45,7 @@ enum A11y {
         static var textEditorHint: String { "stickies_overview_text_editor_hint".localized }
         static let textEditorIdentifer = "Text Editor"
         static let cancelButtonIdentifier = "Cancel button"
+        static let photoMenuIdentifier = "Photo menu"
         static func charCounterLabel(count: Int, max: Int) -> String {
             "stickies_overview_char_counter".localized.replacingOccurrences(of: "{count}", with: "\(count)").replacingOccurrences(of: "{max}", with: "\(max)")
         }

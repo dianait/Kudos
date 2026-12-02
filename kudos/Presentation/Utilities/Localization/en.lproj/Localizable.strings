@@ -129,6 +129,7 @@
 "camera_add_photo" = "Add photo";
 "camera_change_photo" = "Change photo";
 "camera_remove_photo" = "Remove photo";
+"camera_take_photo" = "Take photo";
 "camera_add_photo_hint" = "Take a photo of your achievement";
 "camera_not_available" = "Camera not available on this device";
 "camera_library" = "Library";
@@ -229,5 +230,3 @@
 "dictation_error_unavailable" = "Dictation isn't available on this iPhone or in this language.";
 "dictation_error_failed" = "Couldn't listen. Try again.";
 "dictation_nothing_heard" = "I didn't hear anything. Try again?";
-"dictation_undo" = "Back to what I said";
-"dictation_spark_hint" = "Each tap adds more spark";

@@ -24,5 +24,5 @@ enum Icon: String {
     case globe = "globe"
     case mic = "mic.fill"
     case waveform = "waveform"
-    case undo = "arrow.uturn.backward"
+    case close = "xmark"
 }

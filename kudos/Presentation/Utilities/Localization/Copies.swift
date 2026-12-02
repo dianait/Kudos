@@ -226,6 +226,10 @@ enum Copies {
             return "camera_remove_photo".localized
         }
 
+        static var takePhoto: String {
+            return "camera_take_photo".localized
+        }
+
         static var addPhotoHint: String {
             return "camera_add_photo_hint".localized
         }
@@ -254,8 +258,6 @@ enum Copies {
         static var errorUnavailable: String { "dictation_error_unavailable".localized }
         static var errorFailed: String { "dictation_error_failed".localized }
         static var nothingHeard: String { "dictation_nothing_heard".localized }
-        static var undo: String { "dictation_undo".localized }
-        static var sparkHint: String { "dictation_spark_hint".localized }
     }
 
     enum Reminder {

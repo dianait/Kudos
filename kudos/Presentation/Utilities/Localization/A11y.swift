@@ -36,10 +36,8 @@ enum A11y {
 
     enum Dictation {
         static let dictateButton = "Dictate button"
-        static let finishButton = "Finish dictation button"
-        static let resultEditor = "Dictation result editor"
-        static let sparkSlider = "Spark slider"
-        static let saveButton = "Dictation save button"
+        static let sparkChip = "Spark chip"
+        static let undoButton = "Undo spark button"
     }
 
     enum StickiesViewOverview {

@@ -48,199 +48,227 @@ private struct RewriteFailure: Error {}
 struct DictationViewModelTests {
     private let dictation = FakeDictation()
     private let rewriter = FakeRewriter()
-    /// A private suite per test: never UserDefaults.standard.
-    private let defaults = UserDefaults(suiteName: "DictationViewModelTests-\(UUID().uuidString)")!
+    /// The sticky's text, as the view would hold it.
+    private let sticky = Sticky()
 
-    private func makeSUT(privacySeen: Bool = true, language: String = "es") -> DictationViewModel {
-        defaults.set(privacySeen, forKey: DictationViewModel.privacySeenKey)
-        return DictationViewModel(
-            dictation: dictation,
-            rewriter: rewriter,
-            defaults: defaults,
-            languageCode: { language }
-        )
+    @MainActor
+    private final class Sticky {
+        var text = ""
+        var problems: [DictationViewModel.Problem] = []
     }
 
-    /// Runs dictation to the chispa screen with the given words.
-    private func listened(to words: [String]) async throws -> DictationViewModel {
-        dictation.transcripts = words
-        let sut = makeSUT()
-        sut.begin()
-        await sut.listeningTask?.value
-        try #require(sut.step == .spark)
+    private func makeSUT(language: String = "es") -> DictationViewModel {
+        let sut = DictationViewModel(dictation: dictation, rewriter: rewriter, languageCode: { language })
+        let sticky = sticky
+        sut.onText = { sticky.text = $0 }
+        sut.onProblem = { sticky.problems.append($0) }
         return sut
     }
 
-    // MARK: - Privacy intro
-
-    @Test func firstTimeShowsPrivacyIntroAndDoesNotListen() async {
-        let sut = makeSUT(privacySeen: false)
-
-        sut.begin()
+    /// Dictates `words` into a sticky that already holds `typed`.
+    private func dictated(_ words: [String], typed: String = "") async throws -> DictationViewModel {
+        dictation.transcripts = words
+        let sut = makeSUT()
+        sticky.text = typed
+        sut.micTapped(currentText: typed)
         await sut.listeningTask?.value
-
-        #expect(sut.step == .privacy)
-        #expect(dictation.startedLanguages.isEmpty)
+        try #require(sut.state == .dictated)
+        return sut
     }
 
-    @Test func acceptingPrivacyRemembersItAndListens() async {
-        dictation.transcripts = ["hola"]
-        let sut = makeSUT(privacySeen: false)
-
-        sut.acceptPrivacy()
-        await sut.listeningTask?.value
-
-        #expect(defaults.bool(forKey: DictationViewModel.privacySeenKey))
-        #expect(sut.step == .spark)
+    private func tapSpark(_ sut: DictationViewModel) async {
+        sut.sparkTapped()
+        await sut.rewriteTask?.value
     }
 
     // MARK: - Listening
 
-    @Test func listensInTheAppLanguage() async {
+    @Test func micListensInTheAppLanguage() async {
         let sut = makeSUT(language: "en")
 
-        sut.begin()
+        sut.micTapped(currentText: "")
+        #expect(sut.state == .listening)
         await sut.listeningTask?.value
 
         #expect(dictation.startedLanguages == ["en"])
     }
 
-    @Test func lastTranscriptBecomesTheResult() async throws {
-        let sut = try await listened(to: ["hoy", "hoy he terminado", " hoy he terminado la tesis "])
-
-        #expect(sut.transcript == "hoy he terminado la tesis")
-        #expect(sut.result == "hoy he terminado la tesis")
-        #expect(sut.level == .asIs)
-    }
-
-    @Test func longTranscriptIsCutToTheStickyLimit() async throws {
-        let sut = try await listened(to: [String(repeating: "a", count: Limits.maxCharacters + 30)])
-
-        #expect(sut.result.count == Limits.maxCharacters)
-    }
-
-    @Test func deniedMicrophoneShowsTheError() async {
-        dictation.micGranted = false
+    @Test func micWhileListeningStopsTheMicrophone() async {
         let sut = makeSUT()
+        sut.micTapped(currentText: "")
 
-        sut.begin()
-        await sut.listeningTask?.value
-
-        #expect(sut.step == .failed(.microphoneDenied))
-        #expect(dictation.startedLanguages.isEmpty)
-    }
-
-    @Test(arguments: [DictationError.unavailable, .failed])
-    func startFailureShowsTheError(_ error: DictationError) async {
-        dictation.startError = error
-        let sut = makeSUT()
-
-        sut.begin()
-        await sut.listeningTask?.value
-
-        #expect(sut.step == .failed(error))
-    }
-
-    @Test func silenceEndsInNothingHeard() async {
-        dictation.transcripts = ["", "  "]
-        let sut = makeSUT()
-
-        sut.begin()
-        await sut.listeningTask?.value
-
-        #expect(sut.step == .nothingHeard)
-    }
-
-    @Test func lateFailureKeepsTheWordsAlreadyHeard() async {
-        dictation.transcripts = ["he corrido 10 km"]
-        dictation.streamError = DictationError.failed
-        let sut = makeSUT()
-
-        sut.begin()
-        await sut.listeningTask?.value
-
-        #expect(sut.step == .spark)
-        #expect(sut.result == "he corrido 10 km")
-    }
-
-    @Test func cancelStopsTheMicrophone() async {
-        let sut = makeSUT()
-
-        sut.cancel()
+        sut.micTapped(currentText: "")
         await sut.listeningTask?.value
         await Task.yield()
 
         #expect(dictation.stopCount == 1)
     }
 
+    @Test func dictatedWordsLandInTheSticky() async throws {
+        let sut = try await dictated(["hoy", "hoy he terminado", " hoy he terminado la tesis "])
+
+        #expect(sticky.text == "hoy he terminado la tesis")
+        #expect(sut.original == "hoy he terminado la tesis")
+        #expect(sut.level == .asIs)
+        #expect(sut.showsSpark)
+        #expect(!sut.canUndo)
+    }
+
+    @Test func dictationIsAddedAfterWhatWasTyped() async throws {
+        _ = try await dictated(["y además lo celebré"], typed: "He aprobado ")
+
+        #expect(sticky.text == "He aprobado y además lo celebré")
+    }
+
+    @Test func longDictationIsCutToTheStickyLimit() async throws {
+        _ = try await dictated([String(repeating: "a", count: Limits.maxCharacters + 30)])
+
+        #expect(sticky.text.count == Limits.maxCharacters)
+    }
+
+    @Test func deniedMicrophoneIsReported() async {
+        dictation.micGranted = false
+        let sut = makeSUT()
+
+        sut.micTapped(currentText: "")
+        await sut.listeningTask?.value
+
+        #expect(sticky.problems == [.failed(.microphoneDenied)])
+        #expect(sut.state == .idle)
+        #expect(dictation.startedLanguages.isEmpty)
+    }
+
+    @Test(arguments: [DictationError.unavailable, .failed])
+    func startFailureIsReported(_ error: DictationError) async {
+        dictation.startError = error
+        let sut = makeSUT()
+
+        sut.micTapped(currentText: "")
+        await sut.listeningTask?.value
+
+        #expect(sticky.problems == [.failed(error)])
+        #expect(sut.state == .idle)
+    }
+
+    @Test func silenceKeepsWhatWasTypedAndSaysNothingWasHeard() async {
+        dictation.transcripts = ["", "  "]
+        let sut = makeSUT()
+        sticky.text = "ya escrito"
+
+        sut.micTapped(currentText: "ya escrito")
+        await sut.listeningTask?.value
+
+        #expect(sticky.problems == [.nothingHeard])
+        #expect(sticky.text == "ya escrito")
+        #expect(sut.state == .idle)
+    }
+
+    @Test func lateFailureKeepsTheWordsAlreadyHeard() async throws {
+        dictation.streamError = DictationError.failed
+        _ = try await dictated(["he corrido 10 km"])
+
+        #expect(sticky.text == "he corrido 10 km")
+        #expect(sticky.problems.isEmpty)
+    }
+
+    @Test func resetWhileListeningStopsTheMicrophone() async {
+        let sut = makeSUT()
+        sut.micTapped(currentText: "")
+
+        sut.reset()
+        await Task.yield()
+
+        #expect(sut.state == .idle)
+        #expect(dictation.stopCount == 1)
+    }
+
     // MARK: - Chispa
 
-    @Test(arguments: [SparkLevel.touch, .spark, .allOut])
-    func choosingALevelRewritesTheTranscript(_ level: SparkLevel) async throws {
-        let sut = try await listened(to: ["he aprobado"])
+    @Test func eachTapRaisesTheLevelThenWrapsToATouch() async throws {
+        let sut = try await dictated(["he aprobado"])
 
-        sut.selectLevel(level)
-        await sut.rewriteTask?.value
+        var levels: [SparkLevel] = []
+        for _ in 0..<4 {
+            await tapSpark(sut)
+            levels.append(sut.level)
+        }
 
-        #expect(sut.level == level)
-        #expect(sut.result == "\(level)#1: he aprobado")
+        #expect(levels == [.touch, .spark, .allOut, .touch])
+    }
+
+    @Test func everyLevelRewritesWhatWasSaid() async throws {
+        let sut = try await dictated(["he aprobado"])
+
+        await tapSpark(sut)
+        await tapSpark(sut)
+
+        #expect(rewriter.calls.map(\.0) == ["he aprobado", "he aprobado"])
+        #expect(sticky.text == "spark#2: he aprobado")
+        #expect(sut.canUndo)
         #expect(!sut.isRewriting)
     }
 
-    @Test func backToAsIsRestoresTheTranscriptWithoutTheModel() async throws {
-        let sut = try await listened(to: ["he aprobado"])
-        sut.selectLevel(.allOut)
-        await sut.rewriteTask?.value
+    @Test func undoGoesBackToWhatWasSaidWithoutTheModel() async throws {
+        let sut = try await dictated(["he aprobado"])
+        await tapSpark(sut)
 
-        sut.selectLevel(.asIs)
+        sut.undo()
 
-        #expect(sut.result == "he aprobado")
+        #expect(sticky.text == "he aprobado")
+        #expect(sut.level == .asIs)
+        #expect(!sut.canUndo)
         #expect(rewriter.calls.count == 1)
     }
 
-    @Test func anotherVersionAsksAgainAtTheSameLevel() async throws {
-        let sut = try await listened(to: ["he aprobado"])
-        sut.selectLevel(.spark)
-        await sut.rewriteTask?.value
-
-        sut.anotherVersion()
-        await sut.rewriteTask?.value
-
-        #expect(sut.result == "spark#2: he aprobado")
-    }
-
-    @Test func anotherVersionDoesNothingAsIs() async throws {
-        let sut = try await listened(to: ["he aprobado"])
-
-        sut.anotherVersion()
-
-        #expect(sut.rewriteTask == nil)
-        #expect(rewriter.calls.isEmpty)
-    }
-
-    @Test func failedRewriteKeepsTheTextAndSaysSo() async throws {
-        let sut = try await listened(to: ["he aprobado"])
+    @Test func failedRewriteKeepsTextAndLevelAndSaysSo() async throws {
+        let sut = try await dictated(["he aprobado"])
         rewriter.error = RewriteFailure()
 
-        sut.selectLevel(.touch)
-        await sut.rewriteTask?.value
+        await tapSpark(sut)
 
-        #expect(sut.rewriteFailed)
-        #expect(sut.result == "he aprobado")
+        #expect(sticky.problems == [.rewriteFailed])
+        #expect(sticky.text == "he aprobado")
+        #expect(sut.level == .asIs)
         #expect(!sut.isRewriting)
     }
 
-    @Test func canSparkFollowsTheModelAvailability() {
-        rewriter.isAvailable = false
+    @Test func editingByHandMakesTheEditWhatChispaRewrites() async throws {
+        let sut = try await dictated(["he aprobado"])
+        await tapSpark(sut)
 
-        #expect(!makeSUT().canSpark)
+        sut.textEdited("he aprobado el examen")
+        await tapSpark(sut)
+
+        #expect(rewriter.calls.last?.0 == "he aprobado el examen")
+        #expect(sut.level == .touch)
     }
 
-    @Test func trimmedResultDropsSurroundingSpaces() async throws {
-        let sut = try await listened(to: ["he aprobado"])
+    @Test func clearingTheStickyHidesChispa() async throws {
+        let sut = try await dictated(["he aprobado"])
 
-        sut.result = "  editado a mano \n"
+        sut.textEdited("")
 
-        #expect(sut.trimmedResult == "editado a mano")
+        #expect(sut.state == .idle)
+        #expect(!sut.showsSpark)
+    }
+
+    @Test func noChispaWithoutTheModel() async throws {
+        rewriter.isAvailable = false
+        let sut = try await dictated(["he aprobado"])
+
+        sut.sparkTapped()
+
+        #expect(!sut.showsSpark)
+        #expect(sut.rewriteTask == nil)
+    }
+
+    @Test func resetForgetsTheDictation() async throws {
+        let sut = try await dictated(["he aprobado"])
+
+        sut.reset()
+
+        #expect(sut.state == .idle)
+        #expect(sut.original.isEmpty)
+        #expect(!sut.showsSpark)
     }
 }

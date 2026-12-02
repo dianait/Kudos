@@ -24,8 +24,5 @@ enum Icon: String {
     case globe = "globe"
     case mic = "mic.fill"
     case waveform = "waveform"
-    case shuffle = "arrow.triangle.2.circlepath"
-    case lockShield = "lock.fill"
-    case iphoneLock = "iphone"
-    case pencil = "pencil"
+    case undo = "arrow.uturn.backward"
 }

@@ -12,7 +12,7 @@ struct StickiesViewOverview: View {
     /// user is told instead of silently losing the end of a paste.
     @State private var wasTruncated: Bool = false
     @State private var libraryItem: PhotosPickerItem?
-    /// Created per presentation, so each dictation starts clean.
+    /// Created on first appearance; reset after every save or cancel.
     @State private var dictation: DictationViewModel?
     private let maxCharacters: Int = Limits.maxCharacters
     private var characterCount: Int { viewModel.text.count }
@@ -36,6 +36,7 @@ struct StickiesViewOverview: View {
                     )
                 }
                 wasTruncated = truncated || (wasTruncated && viewModel.text.count == maxCharacters)
+                dictation?.textEdited(viewModel.text)
             }
         )
     }
@@ -62,13 +63,6 @@ struct StickiesViewOverview: View {
                         }
                         if viewModel.selectedPhotoData == nil {
                             textInputView
-                        }
-                    }
-                    HStack(spacing: Space.medium) {
-                        cameraButton
-                        libraryButton
-                        if viewModel.selectedPhotoData == nil {
-                            dictateButton
                         }
                     }
                     HStack(spacing: Space.medium) {
@@ -113,6 +107,9 @@ struct StickiesViewOverview: View {
             }
         }
         .onChange(of: viewModel.mode) { oldValue, newValue in
+            if newValue == .view {
+                dictation?.reset()
+            }
             if newValue == .edit && oldValue == .view {
                 Task {
                     try? await Task.sleep(for: .seconds(Timing.accessibilityNotificationDelay))
@@ -120,12 +117,8 @@ struct StickiesViewOverview: View {
                 }
             }
         }
-        .sheet(item: $dictation) { dictation in
-            DictationSheet(viewModel: dictation) { text in
-                viewModel.text = text
-                performSave(delayed: false)
-            }
-        }
+        .onAppear(perform: setUpDictation)
+        .onDisappear { dictation?.reset() }
         .onChange(of: libraryItem) { _, item in
             guard let item else { return }
             Task {
@@ -155,6 +148,7 @@ struct StickiesViewOverview: View {
     private func performSave(delayed: Bool = true) {
         guard hasContent, !isSaving else { return }
         isSaving = true
+        dictation?.reset()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         Task {
             if delayed {
@@ -169,6 +163,31 @@ struct StickiesViewOverview: View {
         }
     }
 
+    private func setUpDictation() {
+        guard dictation == nil else { return }
+        let model = AppFactory.makeDictationViewModel()
+        model.onText = { [viewModel] text in
+            viewModel.text = text
+        }
+        model.onProblem = { [viewModel] problem in
+            viewModel.errorMessage = Self.message(for: problem)
+        }
+        dictation = model
+    }
+
+    private static func message(for problem: DictationViewModel.Problem) -> String {
+        switch problem {
+        case .failed(.microphoneDenied): return Copies.Dictation.errorDenied
+        case .failed(.unavailable): return Copies.Dictation.errorUnavailable
+        case .failed(.failed): return Copies.Dictation.errorFailed
+        case .nothingHeard: return Copies.Dictation.nothingHeard
+        case .rewriteFailed: return Copies.Dictation.rewriteFailed
+        }
+    }
+
+    private var isListening: Bool { dictation?.state == .listening }
+    private var isRewriting: Bool { dictation?.isRewriting == true }
+
     // MARK: - Subviews
 
     @ViewBuilder
@@ -176,7 +195,7 @@ struct StickiesViewOverview: View {
         VStack {
             ZStack(alignment: .topLeading) {
                 if viewModel.text.isEmpty {
-                    Text(Copies.StickiesViewOverView.textEditorPlaceHolder)
+                    Text(isListening ? Copies.Dictation.listeningHint : Copies.StickiesViewOverView.textEditorPlaceHolder)
                         .foregroundStyle(.gray)
                         .font(.body)
                         .padding([.leading, .trailing])
@@ -190,6 +209,8 @@ struct StickiesViewOverview: View {
                     .background(Color.clear)
                     .foregroundStyle(.black)
                     .font(.body)
+                    .opacity(isRewriting ? 0.4 : 1)
+                    .disabled(isListening || isRewriting)
                     .task {
                         try? await Task.sleep(for: .seconds(Timing.focusDelay))
                         responseIsFocussed = true
@@ -204,7 +225,12 @@ struct StickiesViewOverview: View {
                     .accessibilityLabel(A11y.StickiesViewOverview.textEditorLabel)
                     .accessibilityHint(A11y.StickiesViewOverview.textEditorHint)
                     .accessibilityIdentifier(A11y.StickiesViewOverview.textEditorIdentifer)
+                    .accessibilityAddTraits(isListening ? .updatesFrequently : [])
             }
+
+            stickyTools
+                .frame(width: Dimensions.counterFrameWidth, alignment: .trailing)
+                .padding(.trailing)
 
             Text(wasTruncated
                  ? Copies.StickiesViewOverView.textTruncated(max: maxCharacters)
@@ -244,6 +270,13 @@ struct StickiesViewOverview: View {
             }
             .padding(8)
             .accessibilityLabel(Copies.Camera.removePhoto)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            HStack(spacing: Space.small) {
+                cameraButton
+                libraryButton
+            }
+            .padding(Space.small)
         }
     }
 
@@ -291,64 +324,130 @@ struct StickiesViewOverview: View {
         .accessibilityIdentifier(A11y.StickiesViewOverview.saveButtonIdentifier)
     }
 
+    // MARK: - Sticky tools
+
+    /// Icons in the sticky's corner. After dictating: undo and the chispa
+    /// chip; otherwise photo and mic. Only Cancel and Save stay outside.
     @ViewBuilder
-    private var dictateButton: some View {
-        Button {
-            responseIsFocussed = false
-            dictation = AppFactory.makeDictationViewModel()
-        } label: {
-            HStack(spacing: Space.small) {
-                Image(systemName: Icon.mic.rawValue)
-                Text(Copies.Dictation.button)
+    private var stickyTools: some View {
+        HStack(spacing: Space.small) {
+            if let dictation, dictation.showsSpark {
+                if dictation.canUndo {
+                    undoButton(dictation)
+                }
+                sparkChip(dictation)
+            } else if !isListening {
+                cameraButton
+                libraryButton
             }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .foregroundStyle(.white)
-            .padding(.horizontal, Space.medium)
-            .padding(.vertical, Space.small)
-            .background(Capsule().fill(Color.orange))
+            micButton
         }
-        .padding(.top, Space.small)
-        .accessibilityLabel(Copies.Dictation.buttonLabel)
+    }
+
+    private var micButton: some View {
+        Button {
+            guard let dictation else { return }
+            responseIsFocussed = false
+            dictation.micTapped(currentText: viewModel.text)
+        } label: {
+            Image(systemName: isListening ? Icon.waveform.rawValue : Icon.mic.rawValue)
+                .symbolEffect(.variableColor.iterative, isActive: isListening)
+                .stickyIcon(fill: .orange)
+        }
+        .disabled(isRewriting)
+        .accessibilityLabel(isListening ? Copies.Dictation.finishLabel : Copies.Dictation.buttonLabel)
         .accessibilityIdentifier(A11y.Dictation.dictateButton)
     }
 
-    @ViewBuilder
-    private var libraryButton: some View {
-        PhotosPicker(selection: $libraryItem, matching: .images) {
+    private func undoButton(_ dictation: DictationViewModel) -> some View {
+        Button {
+            dictation.undo()
+        } label: {
+            Image(systemName: Icon.undo.rawValue)
+                .stickyIcon(fill: .white.opacity(0.7))
+        }
+        .accessibilityLabel(Copies.Dictation.undo)
+        .accessibilityIdentifier(A11y.Dictation.undoButton)
+    }
+
+    /// One tap, one level more (Un toque → Con chispa → A tope → Un toque).
+    /// The dots show the current level.
+    private func sparkChip(_ dictation: DictationViewModel) -> some View {
+        Button {
+            dictation.sparkTapped()
+        } label: {
             HStack(spacing: Space.small) {
-                Image(systemName: Icon.photoLibrary.rawValue)
-                Text(Copies.Camera.library)
+                if dictation.isRewriting {
+                    ProgressView().tint(.black)
+                } else {
+                    Image(systemName: Icon.sparkles.rawValue)
+                }
+                Text(Copies.Dictation.sparkLabel)
+                HStack(spacing: 3) {
+                    ForEach(1...3, id: \.self) { dot in
+                        Circle()
+                            .fill(.black.opacity(dot <= dictation.level.rawValue ? 1 : 0.25))
+                            .frame(width: 6, height: 6)
+                    }
+                }
             }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .foregroundStyle(.white)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.black)
             .padding(.horizontal, Space.medium)
-            .padding(.vertical, Space.small)
+            .frame(minHeight: 44)
             .background(Capsule().fill(Color.orange))
         }
-        .padding(.top, Space.small)
+        .disabled(dictation.isRewriting)
+        .accessibilityLabel(Copies.Dictation.sparkLabel)
+        .accessibilityValue(dictation.isRewriting ? Copies.Dictation.rewriting : Self.levelName(dictation.level))
+        .accessibilityHint(Copies.Dictation.sparkHint)
+        .accessibilityIdentifier(A11y.Dictation.sparkChip)
+    }
+
+    private static func levelName(_ level: SparkLevel) -> String {
+        switch level {
+        case .asIs: return Copies.Dictation.levelAsIs
+        case .touch: return Copies.Dictation.levelTouch
+        case .spark: return Copies.Dictation.levelSpark
+        case .allOut: return Copies.Dictation.levelAllOut
+        }
+    }
+
+    private var libraryButton: some View {
+        PhotosPicker(selection: $libraryItem, matching: .images) {
+            Image(systemName: Icon.photoLibrary.rawValue)
+                .stickyIcon(fill: .white.opacity(0.7))
+        }
         .accessibilityLabel(Copies.Camera.libraryLabel)
     }
 
-    @ViewBuilder
     private var cameraButton: some View {
         Button {
             viewModel.showCamera.toggle()
         } label: {
-            HStack(spacing: Space.small) {
-                Image(systemName: Icon.camera.rawValue)
-                Text(viewModel.selectedPhotoData == nil ? Copies.Camera.addPhoto : Copies.Camera.changePhoto)
-            }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .foregroundStyle(.white)
-            .padding(.horizontal, Space.medium)
-            .padding(.vertical, Space.small)
-            .background(Capsule().fill(Color.orange))
+            Image(systemName: Icon.camera.rawValue)
+                .stickyIcon(fill: .white.opacity(0.7))
         }
-        .padding(.top, Space.small)
-        .accessibilityLabel(Copies.Camera.addPhoto)
+        .accessibilityLabel(viewModel.selectedPhotoData == nil ? Copies.Camera.addPhoto : Copies.Camera.changePhoto)
         .accessibilityHint(Copies.Camera.addPhotoHint)
+    }
+}
+
+/// A 44pt round icon button face, as in the sticky's corner.
+private struct StickyIcon: ViewModifier {
+    let fill: Color
+
+    func body(content: Content) -> some View {
+        content
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(.black)
+            .frame(width: 44, height: 44)
+            .background(Circle().fill(fill))
+    }
+}
+
+private extension View {
+    func stickyIcon(fill: Color) -> some View {
+        modifier(StickyIcon(fill: fill))
     }
 }

@@ -54,11 +54,12 @@ final class OnDeviceDictation: SpeechDictating {
             let input = audioEngine.inputNode
             let micFormat = input.outputFormat(forBus: 0)
             let converter = BufferConverter(from: micFormat, to: analyzerFormat)
-            input.installTap(onBus: 0, bufferSize: 4096, format: micFormat) { buffer, _ in
-                if let converted = converter.convert(buffer) {
-                    continuation.yield(AnalyzerInput(buffer: converted))
-                }
-            }
+            input.installTap(
+                onBus: 0,
+                bufferSize: 4096,
+                format: micFormat,
+                block: Self.tapBlock(converter: converter, continuation: continuation)
+            )
             audioEngine.prepare()
             try audioEngine.start()
             isRunning = true
@@ -67,7 +68,23 @@ final class OnDeviceDictation: SpeechDictating {
             throw DictationError.failed
         }
 
-        return AsyncThrowingStream { output in
+        return Self.transcripts(from: transcriber)
+    }
+
+    func stop() async {
+        guard isRunning else { return }
+        isRunning = false
+        audioEngine.stop()
+        audioEngine.inputNode.removeTap(onBus: 0)
+        inputContinuation?.finish()
+        try? await analyzer?.finalizeAndFinishThroughEndOfInput()
+        await tearDown()
+    }
+
+    /// The whole transcript so far, each time it changes. Nonisolated for the
+    /// same reason as the tap: onTermination can be called from any thread.
+    private nonisolated static func transcripts(from transcriber: SpeechTranscriber) -> AsyncThrowingStream<String, Error> {
+        AsyncThrowingStream { output in
             let task = Task {
                 var finalized = ""
                 do {
@@ -89,14 +106,18 @@ final class OnDeviceDictation: SpeechDictating {
         }
     }
 
-    func stop() async {
-        guard isRunning else { return }
-        isRunning = false
-        audioEngine.stop()
-        audioEngine.inputNode.removeTap(onBus: 0)
-        inputContinuation?.finish()
-        try? await analyzer?.finalizeAndFinishThroughEndOfInput()
-        await tearDown()
+    /// Built outside the main actor on purpose: AVAudioEngine calls the tap on
+    /// its realtime audio queue, and a closure formed inside this @MainActor
+    /// class would inherit main-actor isolation and trap on that queue.
+    private nonisolated static func tapBlock(
+        converter: BufferConverter,
+        continuation: AsyncStream<AnalyzerInput>.Continuation
+    ) -> AVAudioNodeTapBlock {
+        { buffer, _ in
+            if let converted = converter.convert(buffer) {
+                continuation.yield(AnalyzerInput(buffer: converted))
+            }
+        }
     }
 
     private func tearDown() async {

@@ -57,6 +57,8 @@
 		50BAC0060000000000000001 /* ExportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */; };
 		A0D17C000000000000000008 /* EditAccomplishmentUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D17C000000000000000007 /* EditAccomplishmentUseCaseTests.swift */; };
 		50BAC0070000000000000001 /* ImportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */; };
+		D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000001 /* DictationViewModelTests.swift */; };
+		D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000003 /* SparkLevelTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -143,6 +145,8 @@
 		50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCaseTests.swift; sourceTree = "<group>"; };
 		A0D17C000000000000000007 /* EditAccomplishmentUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditAccomplishmentUseCaseTests.swift; sourceTree = "<group>"; };
 		50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCaseTests.swift; sourceTree = "<group>"; };
+		D1C7A0020000000000000001 /* DictationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationViewModelTests.swift; sourceTree = "<group>"; };
+		D1C7A0020000000000000003 /* SparkLevelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkLevelTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -156,6 +160,9 @@
 		504E5A852F951CE4007468F4 /* Localization */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Localization; sourceTree = "<group>"; };
 		504E5A8C2F951CEB007468F4 /* Helpers */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Helpers; sourceTree = "<group>"; };
 		504E5A982F951D04007468F4 /* Constants */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Constants; sourceTree = "<group>"; };
+		D1C7A0010000000000000001 /* Dictation */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Dictation; sourceTree = "<group>"; };
+		D1C7A0010000000000000002 /* Dictation */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Dictation; sourceTree = "<group>"; };
+		D1C7A0010000000000000003 /* Dictation */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Dictation; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -210,6 +217,7 @@
 				504E5A802F951C46007468F4 /* Utilities */,
 				138BF4E22EE58DB100C37AF3 /* Error */,
 				13A3F8182D88082E002ED82B /* Settings */,
+				D1C7A0010000000000000001 /* Dictation */,
 				135D1BC02D7D9D6200A85599 /* Stickies */,
 				135D1BBF2D7D9D3000A85599 /* Main */,
 				135D1BBE2D7D9D0200A85599 /* Carousel */,
@@ -365,6 +373,7 @@
 				501072142F94D6A000033106 /* Protocols */,
 				501072112F94D67800033106 /* Models */,
 				509F51F02F93CCCE0075353A /* useCases */,
+				D1C7A0010000000000000002 /* Dictation */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -373,6 +382,7 @@
 			isa = PBXGroup;
 			children = (
 				504E5A792F951AC8007468F4 /* UseCases */,
+				D1C7A0020000000000000003 /* SparkLevelTests.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -408,6 +418,7 @@
 				1366E9792D7DAC28008FE4BE /* ColorUtilityTests.swift */,
 				0BD0AAA0000000000000E001 /* OnboardingViewModelTests.swift */,
 				0BD0AAA0000000000000F001 /* LocalizationManagerTests.swift */,
+				D1C7A0020000000000000001 /* DictationViewModelTests.swift */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -428,6 +439,7 @@
 			children = (
 				501072182F94D76E00033106 /* Repositories */,
 				501072172F94D76000033106 /* Entities */,
+				D1C7A0010000000000000003 /* Dictation */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -494,6 +506,9 @@
 				504E5A852F951CE4007468F4 /* Localization */,
 				504E5A8C2F951CEB007468F4 /* Helpers */,
 				504E5A982F951D04007468F4 /* Constants */,
+				D1C7A0010000000000000001 /* Dictation */,
+				D1C7A0010000000000000002 /* Dictation */,
+				D1C7A0010000000000000003 /* Dictation */,
 			);
 			name = kudos;
 			packageProductDependencies = (
@@ -654,6 +669,8 @@
 				504E5A772F951A50007468F4 /* AccomplishmentTests.swift in Sources */,
 				504E5AB02F9521AD007468F4 /* MainViewModelTests.swift in Sources */,
 				A0D17C00000000000000000A /* BackupViewModelTests.swift in Sources */,
+				D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */,
+				D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */,
 				A1AD191609404725A84CFB2D /* SaveAccomplishmentUseCaseTests.swift in Sources */,
 				0BD0AAA0000000000000E002 /* OnboardingViewModelTests.swift in Sources */,
 				0BD0AAA0000000000000F002 /* LocalizationManagerTests.swift in Sources */,

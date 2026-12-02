@@ -239,6 +239,49 @@ enum Copies {
         static var photoLoadFailed: String { "camera_photo_load_failed".localized }
     }
     
+    enum Dictation {
+        static var button: String { "dictation_button".localized }
+        static var buttonLabel: String { "dictation_button_label".localized }
+        static var listeningTitle: String { "dictation_listening_title".localized }
+        static var listeningHint: String { "dictation_listening_hint".localized }
+        static var privacyNote: String { "dictation_privacy_note".localized }
+        static var tapToFinish: String { "dictation_tap_to_finish".localized }
+        static var finishLabel: String { "dictation_finish_label".localized }
+        static var preparing: String { "dictation_preparing".localized }
+        static var sparkTitle: String { "dictation_spark_title".localized }
+        static var sparkLabel: String { "dictation_spark_label".localized }
+        static var levelAsIs: String { "dictation_level_as_is".localized }
+        static var levelTouch: String { "dictation_level_touch".localized }
+        static var levelSpark: String { "dictation_level_spark".localized }
+        static var levelAllOut: String { "dictation_level_all_out".localized }
+        static var youSaid: String { "dictation_you_said".localized }
+        static var anotherVersion: String { "dictation_another_version".localized }
+        static var save: String { "dictation_save".localized }
+        static var rewrittenFooter: String { "dictation_rewritten_footer".localized }
+        static var rewriting: String { "dictation_rewriting".localized }
+        static var rewriteFailed: String { "dictation_rewrite_failed".localized }
+        static var sparkUnavailable: String { "dictation_spark_unavailable".localized }
+        static var resultLabel: String { "dictation_result_label".localized }
+        static var introTitle: String { "dictation_intro_title".localized }
+        static var introSubtitle: String { "dictation_intro_subtitle".localized }
+        static var introNoRecordingTitle: String { "dictation_intro_no_recording_title".localized }
+        static var introNoRecordingBody: String { "dictation_intro_no_recording_body".localized }
+        static var introOnDeviceTitle: String { "dictation_intro_on_device_title".localized }
+        static var introOnDeviceBody: String { "dictation_intro_on_device_body".localized }
+        static var introYouDecideTitle: String { "dictation_intro_you_decide_title".localized }
+        static var introYouDecideBody: String { "dictation_intro_you_decide_body".localized }
+        static var introPermissionNote: String { "dictation_intro_permission_note".localized }
+        static var introEnable: String { "dictation_intro_enable".localized }
+        static var introNotNow: String { "dictation_intro_not_now".localized }
+        static var errorDenied: String { "dictation_error_denied".localized }
+        static var errorUnavailable: String { "dictation_error_unavailable".localized }
+        static var errorFailed: String { "dictation_error_failed".localized }
+        static var nothingHeard: String { "dictation_nothing_heard".localized }
+        static var tryAgain: String { "dictation_try_again".localized }
+        static var openSettings: String { "dictation_open_settings".localized }
+        static var close: String { "dictation_close".localized }
+    }
+
     enum Reminder {
         static var toggle: String { "reminder_toggle".localized }
         static var title: String { "reminder_title".localized }

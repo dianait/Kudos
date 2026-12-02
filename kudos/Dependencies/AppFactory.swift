@@ -28,4 +28,12 @@ enum AppFactory {
             importUseCase: importUseCase
         )
     }
+
+    static func makeDictationViewModel() -> DictationViewModel {
+        DictationViewModel(
+            dictation: OnDeviceDictation(),
+            rewriter: OnDeviceSparkRewriter(),
+            languageCode: { LocalizationManager.shared.currentLanguage }
+        )
+    }
 }

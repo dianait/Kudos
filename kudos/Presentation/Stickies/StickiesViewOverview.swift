@@ -12,6 +12,8 @@ struct StickiesViewOverview: View {
     /// user is told instead of silently losing the end of a paste.
     @State private var wasTruncated: Bool = false
     @State private var libraryItem: PhotosPickerItem?
+    /// Created per presentation, so each dictation starts clean.
+    @State private var dictation: DictationViewModel?
     private let maxCharacters: Int = Limits.maxCharacters
     private var characterCount: Int { viewModel.text.count }
 
@@ -65,6 +67,9 @@ struct StickiesViewOverview: View {
                     HStack(spacing: Space.medium) {
                         cameraButton
                         libraryButton
+                        if viewModel.selectedPhotoData == nil {
+                            dictateButton
+                        }
                     }
                     HStack(spacing: Space.medium) {
                         cancelButton
@@ -113,6 +118,12 @@ struct StickiesViewOverview: View {
                     try? await Task.sleep(for: .seconds(Timing.accessibilityNotificationDelay))
                     responseIsFocussed = true
                 }
+            }
+        }
+        .sheet(item: $dictation) { dictation in
+            DictationSheet(viewModel: dictation) { text in
+                viewModel.text = text
+                performSave(delayed: false)
             }
         }
         .onChange(of: libraryItem) { _, item in
@@ -278,6 +289,28 @@ struct StickiesViewOverview: View {
         .accessibilityLabel(A11y.StickiesViewOverview.saveButtonLabel)
         .accessibilityHint(A11y.StickiesViewOverview.saveButtonHint)
         .accessibilityIdentifier(A11y.StickiesViewOverview.saveButtonIdentifier)
+    }
+
+    @ViewBuilder
+    private var dictateButton: some View {
+        Button {
+            responseIsFocussed = false
+            dictation = AppFactory.makeDictationViewModel()
+        } label: {
+            HStack(spacing: Space.small) {
+                Image(systemName: Icon.mic.rawValue)
+                Text(Copies.Dictation.button)
+            }
+            .font(.subheadline)
+            .fontWeight(.medium)
+            .foregroundStyle(.white)
+            .padding(.horizontal, Space.medium)
+            .padding(.vertical, Space.small)
+            .background(Capsule().fill(Color.orange))
+        }
+        .padding(.top, Space.small)
+        .accessibilityLabel(Copies.Dictation.buttonLabel)
+        .accessibilityIdentifier(A11y.Dictation.dictateButton)
     }
 
     @ViewBuilder

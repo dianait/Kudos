@@ -22,4 +22,10 @@ enum Icon: String {
     case xmark = "xmark.circle.fill"
     case heart = "heart.fill"
     case globe = "globe"
+    case mic = "mic.fill"
+    case waveform = "waveform"
+    case shuffle = "arrow.triangle.2.circlepath"
+    case lockShield = "lock.fill"
+    case iphoneLock = "iphone"
+    case pencil = "pencil"
 }

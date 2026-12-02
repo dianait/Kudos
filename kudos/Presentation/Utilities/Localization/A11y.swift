@@ -34,6 +34,14 @@ enum A11y {
         static var button: String { "confirmation_view_button".localized }
     }
 
+    enum Dictation {
+        static let dictateButton = "Dictate button"
+        static let finishButton = "Finish dictation button"
+        static let resultEditor = "Dictation result editor"
+        static let sparkSlider = "Spark slider"
+        static let saveButton = "Dictation save button"
+    }
+
     enum StickiesViewOverview {
         static var editModeNotification: String { "stickies_overview_edit_mode".localized }
         static var textEditorLabel: String { "stickies_overview_text_editor_label".localized }

@@ -19,16 +19,16 @@ final class MainViewModel {
     var accomplishments: [AccomplishmentItem] = []
     var accomplishmentsCount: Int { accomplishments.count }
 
-    private let saveAccomplishmentUseCase: SaveAccomplishmentUseCaseProtocol
+    private let addAccomplishmentUseCase: AddAccomplishmentUseCase
     private let editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol
     private let repository: AccomplishmentRepositoryProtocol
 
     init(
-        saveAccomplishmentUseCase: SaveAccomplishmentUseCaseProtocol,
+        addAccomplishmentUseCase: AddAccomplishmentUseCase,
         editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol,
         repository: AccomplishmentRepositoryProtocol
     ) {
-        self.saveAccomplishmentUseCase = saveAccomplishmentUseCase
+        self.addAccomplishmentUseCase = addAccomplishmentUseCase
         self.editAccomplishmentUseCase = editAccomplishmentUseCase
         self.repository = repository
     }
@@ -52,7 +52,7 @@ final class MainViewModel {
         guard !trimmedText.isEmpty || selectedPhotoData != nil else { return }
 
         do {
-            try saveAccomplishmentUseCase.execute(text: text, photoData: selectedPhotoData)
+            try addAccomplishmentUseCase.execute(text: text, photoData: selectedPhotoData)
             errorMessage = nil
             showSavedMessage = true
             loadAccomplishments()

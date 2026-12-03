@@ -6,13 +6,8 @@ enum AppFactory {
     static func makeMainViewModel(modelContext: ModelContext) -> MainViewModel {
         let repository = SwiftDataAccomplishmentRepository(modelContext: modelContext)
 
-        let saveAccomplishmentUseCase = SaveAccomplishmentUseCase(
-            addAccomplishmentUseCase: AddAccomplishmentUseCase(repository: repository),
-            addPhotoAccomplishmentUseCase: AddPhotoAccomplishmentUseCase(repository: repository)
-        )
-
         return MainViewModel(
-            saveAccomplishmentUseCase: saveAccomplishmentUseCase,
+            addAccomplishmentUseCase: AddAccomplishmentUseCase(repository: repository),
             editAccomplishmentUseCase: EditAccomplishmentUseCase(repository: repository),
             repository: repository
         )

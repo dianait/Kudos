@@ -66,4 +66,44 @@ struct AddAccomplishmentUseCaseTests {
 
         #expect(repository.lastSaved == nil)
     }
+
+    // MARK: - With photo
+
+    private let samplePhoto = Data([0x89, 0x50, 0x4E, 0x47])
+
+    @Test("Saves photo data with nil text when caption is missing or blank", arguments: ["", "   ", "\n\t"])
+    func savesPhotoWithBlankCaptionAsNil(caption: String) throws {
+        let repository = FakeAccomplishmentRepository()
+        let sut = AddAccomplishmentUseCase(repository: repository)
+
+        try sut.execute(text: caption, photoData: samplePhoto)
+
+        let saved = try #require(repository.lastSaved)
+        #expect(saved.photoData == samplePhoto)
+        #expect(saved.text == nil)
+        #expect(AccomplishmentColor.availableColorStrings.contains(saved.color))
+    }
+
+    @Test("Saves photo with trimmed caption as text")
+    func savesPhotoWithTrimmedCaption() throws {
+        let repository = FakeAccomplishmentRepository()
+        let sut = AddAccomplishmentUseCase(repository: repository)
+
+        try sut.execute(text: "  Mi foto  ", photoData: samplePhoto)
+
+        #expect(repository.lastSaved?.text == "Mi foto")
+        #expect(repository.lastSaved?.photoData == samplePhoto)
+    }
+
+    @Test("Throws textTooLong and does not save when photo caption exceeds max characters")
+    func throwsTextTooLongForPhotoCaption() {
+        let repository = FakeAccomplishmentRepository()
+        let sut = AddAccomplishmentUseCase(repository: repository)
+        let longCaption = String(repeating: "a", count: Limits.maxCharacters + 1)
+
+        #expect(throws: ValidationError.textTooLong(maxLength: Limits.maxCharacters)) {
+            try sut.execute(text: longCaption, photoData: samplePhoto)
+        }
+        #expect(repository.lastSaved == nil)
+    }
 }

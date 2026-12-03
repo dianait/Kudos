@@ -4,91 +4,48 @@
 
 ![Kudos Header](public/header.webp)
 
-An iOS app to save and celebrate your personal achievements as digital sticky notes.
+A jar for your achievements. Write each win on a sticky note, drop it in the jar and look back at everything you've done when you need it.
 
 🌐 [dianait.blog/kudos](https://dianait.blog/kudos/in)
 
-## ✨ Features
+## What it does
 
-- **Save achievements**: Create sticky notes with your achievements and personal victories
-- **Visual counter**: See how many achievements you've saved in your collection
-- **Celebration animations**: Animated confetti when you save a new achievement
-- **Achievement carousel**: Navigate through all your saved achievements with a swipe gesture
-- **Delete from carousel**: Remove achievements directly from the carousel without entering detail view
-- **Photo support**: Attach a photo to any achievement
-- **Multi-language**: Spanish and English with real-time switching
-- **Complete privacy**: All data is stored locally on your device, nothing leaves your phone
-- **Accessibility**: Full VoiceOver support with localized labels and hints
+- **Write or dictate a kudo.** Type on the sticky, or tap 🎤 and say it: the words appear as you speak.
+- **Add a spark ✨.** With Apple Intelligence, rewrite the kudo at four levels: *As is*, *A touch*, *With spark*, *All out*. *As is* always brings your original words back.
+- **Add a photo.** Take one or pick it from the library; the text becomes its caption.
+- **Look back.** Tap the jar to swipe through your kudos, filtered by year. Open one to edit its text, share it as an image or delete it.
+- **On every device.** Kudos sync through your iCloud.
+- **Widget.** A kudo of the day on your home screen (small and medium).
+- **Siri and Shortcuts.** "Add a kudo in Kudos" saves one without opening the app.
+- **Weekly reminder.** Optional, Sundays at 19:00. Tapping it opens the editor.
+- **Backups.** Export all your kudos to a file and import them back.
+- **Spanish and English**, switchable inside the app. Full VoiceOver support.
 
-## 📖 How to Use
+## How it works
 
-1. **Add an achievement**: Tap the sticky note on the main screen, write your achievement, then tap Save or swipe up
-2. **View your achievements**: Tap the counter at the top to open the carousel, swipe to navigate
-3. **Delete an achievement**: Tap the trash icon on the active note in the carousel
-4. **Change language**: Settings tab → select your preferred language
+- **Storage:** kudos are saved on the iPhone with SwiftData, in a store shared with the widget (App Group), and synced to your **private** iCloud database. If iCloud isn't available, the app keeps working without sync.
+- **Dictation:** speech is turned into text on the iPhone (`SpeechAnalyzer`). Audio is never saved. The first time, iOS may download the speech model for your language.
+- **Spark ✨:** uses Apple's on-device model (Foundation Models). The text never leaves the iPhone. Hidden when Apple Intelligence is off.
+- **Widget:** reads the same store and picks a kudo per day: the same one all day, a new one after midnight.
+- **Siri:** the shortcut saves with the same rules as the editor (140 characters max).
 
-## 🏗️ Architecture
+## Privacy
 
-Kudos is built with **Clean Architecture** and **MVVM**, keeping the dependency rule strictly: Domain has no external dependencies.
+No analytics, no tracking, no servers of our own. Your kudos live on your devices and in your own iCloud account.
 
-```
-kudos/
-├── Domain/
-│   ├── Models/              # AccomplishmentItem, NewAccomplishment
-│   ├── Protocols/           # Use case + repository contracts
-│   ├── useCases/            # Add/AddPhoto/Save accomplishment, Export/ImportBackup
-│   └── Utilities/           # Validators, PhotoSanitizer (imported photos)
-├── Data/
-│   ├── Entities/            # AccomplishmentEntity (@Model, SwiftData)
-│   └── Repositories/        # AccomplishmentRepository (SwiftData impl)
-├── Presentation/
-│   ├── Main/                # MainView + MainViewModel
-│   ├── Carousel/            # CarouselView, AccomplishmentDetailView
-│   ├── Stickies/            # StickyView and subcomponents
-│   ├── Settings/            # SettingsView, AppSettings, backup export/import
-│   ├── Onboarding/          # OnboardingView + ViewModel
-│   ├── AboutMe/             # AboutView
-│   ├── Error/               # ErrorView
-│   └── Utilities/
-│       ├── Constants/       # Dimensions, Space, Timing, Icon, etc.
-│       ├── Helpers/         # Camera, ImageDownsampler, colors
-│       ├── Localization/    # Copies, A11y, LocalizationManager
-│       └── Confetti/        # Celebration animation components
-└── Dependencies/
-    └── AppFactory.swift     # Dependency injection
+## Requirements
+
+iOS 26 or later. Spark ✨ needs an iPhone with Apple Intelligence.
+
+## For developers
+
+```sh
+scripts/test.sh            # unit tests on a simulator
+scripts/install-device.sh  # build and install on your iPhone
+scripts/testflight.sh      # tests, build number + 1, upload to TestFlight
 ```
 
-### Tech Stack
-
-| | |
-|---|---|
-| Language | Swift 6 |
-| UI | SwiftUI |
-| Persistence | SwiftData |
-| Min iOS | 26.0 |
-| Xcode | 26.0+ |
-| Concurrency | Swift 6, strict concurrency complete |
-
-### Key Patterns
-
-- **Clean Architecture**: Domain → Data → Presentation, dependency rule enforced
-- **MVVM**: `MainViewModel` manages presentation state
-- **Protocol-based DI**: Use cases and repository injected via protocols; ViewModel calls repository directly for simple fetch/delete (no use case when there's no business logic)
-- **Validation layer**: `AccomplishmentValidator` in Domain, not in views
-- **Localization**: `Copies` and `A11y` enums with `.localized` extension, real-time language switching
-- **Swift 6 concurrency**: all types fully isolated (`@MainActor` on ViewModels, use cases, and repository); image compression offloaded to background thread
-
-## 🔒 Privacy
-
-All data lives on your device. No analytics, no external servers, no tracking.
-
-## 🧪 Testing
-
-```bash
-# Unit + UI tests
-xcodebuild test -project kudos.xcodeproj -scheme kudosTests -destination 'platform=iOS Simulator,name=iPhone 17'
-xcodebuild test -project kudos.xcodeproj -scheme kudosUITests -destination 'platform=iOS Simulator,name=iPhone 17'
-```
+Details and one-time setup in [scripts/README.md](scripts/README.md).
 
 ## 👤 Author
 

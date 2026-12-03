@@ -11,7 +11,7 @@ final class OnDeviceSparkRewriter: SparkRewriting {
 
     func rewrite(_ transcript: String, level: SparkLevel, languageCode: String) async throws -> String {
         guard let prompt = level.prompt(for: transcript) else { return transcript }
-        // A fresh session per rewrite: "Otra versión" must not see earlier tries.
+        // A fresh session per rewrite: each level rewrites the original text, not an earlier try.
         let session = LanguageModelSession(
             model: model,
             instructions: SparkLevel.instructions(maxCharacters: Limits.maxCharacters, language: languageCode)

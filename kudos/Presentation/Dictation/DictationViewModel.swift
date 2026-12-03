@@ -138,6 +138,8 @@ final class DictationViewModel {
                 failed(.microphoneDenied)
                 return
             }
+            // Closed while the permission prompt was up: don't turn the mic on.
+            guard !Task.isCancelled else { return }
             do {
                 let stream = try await dictation.start(languageCode: languageCode())
                 for try await text in stream {

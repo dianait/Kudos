@@ -12,7 +12,20 @@ private final class FakeDictation: SpeechDictating {
     private(set) var startedLanguages: [String] = []
     private(set) var stopCount = 0
 
-    func requestMicrophoneAccess() async -> Bool { micGranted }
+    /// When true, the permission prompt stays up until `answerAccess` is called.
+    var holdsAccess = false
+    private var pendingAccess: CheckedContinuation<Bool, Never>?
+    var isAskingForAccess: Bool { pendingAccess != nil }
+
+    func requestMicrophoneAccess() async -> Bool {
+        guard holdsAccess else { return micGranted }
+        return await withCheckedContinuation { pendingAccess = $0 }
+    }
+
+    func answerAccess() {
+        pendingAccess?.resume(returning: micGranted)
+        pendingAccess = nil
+    }
 
     func start(languageCode: String) async throws -> AsyncThrowingStream<String, Error> {
         startedLanguages.append(languageCode)
@@ -180,6 +193,21 @@ struct DictationViewModelTests {
 
         #expect(sut.state == .idle)
         #expect(dictation.stopCount == 1)
+    }
+
+    @Test func closingDuringThePermissionPromptNeverTurnsTheMicOn() async {
+        dictation.holdsAccess = true
+        let sut = makeSUT()
+        sut.micTapped(currentText: "")
+        let listening = sut.listeningTask
+        while !dictation.isAskingForAccess { await Task.yield() }
+
+        sut.reset()
+        dictation.answerAccess()
+        await listening?.value
+
+        #expect(dictation.startedLanguages.isEmpty)
+        #expect(sticky.problems.isEmpty)
     }
 
     // MARK: - Chispa

@@ -11,6 +11,14 @@ final class OnDeviceDictation: SpeechDictating {
     private var analyzer: SpeechAnalyzer?
     private var inputContinuation: AsyncStream<AnalyzerInput>.Continuation?
     private var isRunning = false
+    /// True while start() is setting things up (permission, model download,
+    /// analyzer): a stop() then can't tear anything down yet, so it is
+    /// remembered and start() honours it once the microphone is on.
+    private var isStarting = false
+    private var stopRequested = false
+    /// Interruptions (a call, Siri) and route changes (headphones) stop the
+    /// engine underneath us: finish cleanly so the words heard so far land.
+    private var audioObservers: [NSObjectProtocol] = []
 
     func requestMicrophoneAccess() async -> Bool {
         switch AVAudioApplication.shared.recordPermission {
@@ -21,6 +29,11 @@ final class OnDeviceDictation: SpeechDictating {
     }
 
     func start(languageCode: String) async throws -> AsyncThrowingStream<String, Error> {
+        guard !isStarting, !isRunning else { throw DictationError.failed }
+        isStarting = true
+        stopRequested = false
+        defer { isStarting = false }
+
         guard SpeechTranscriber.isAvailable,
               let locale = await SpeechTranscriber.supportedLocale(
                 equivalentTo: Locale(identifier: languageCode == "es" ? "es_ES" : "en_US")
@@ -68,10 +81,23 @@ final class OnDeviceDictation: SpeechDictating {
             throw DictationError.failed
         }
 
-        return Self.transcripts(from: transcriber)
+        let transcripts = Self.transcripts(from: transcriber)
+        isStarting = false
+        if stopRequested {
+            // Stopped while starting: release the mic now. The stream ends
+            // with whatever was finalized (normally nothing).
+            await stop()
+        } else {
+            observeAudioSession()
+        }
+        return transcripts
     }
 
     func stop() async {
+        if isStarting {
+            stopRequested = true
+            return
+        }
         guard isRunning else { return }
         isRunning = false
         audioEngine.stop()
@@ -120,8 +146,33 @@ final class OnDeviceDictation: SpeechDictating {
         }
     }
 
+    private func observeAudioSession() {
+        let center = NotificationCenter.default
+        let stopOnMain: @Sendable (Notification) -> Void = { [weak self] _ in
+            Task { @MainActor in await self?.stop() }
+        }
+        audioObservers = [
+            center.addObserver(
+                forName: AVAudioSession.interruptionNotification,
+                object: AVAudioSession.sharedInstance(),
+                queue: .main,
+                using: stopOnMain
+            ),
+            center.addObserver(
+                forName: .AVAudioEngineConfigurationChange,
+                object: audioEngine,
+                queue: .main,
+                using: stopOnMain
+            ),
+        ]
+    }
+
     private func tearDown() async {
+        audioObservers.forEach(NotificationCenter.default.removeObserver)
+        audioObservers = []
         if audioEngine.isRunning { audioEngine.stop() }
+        // A tap left behind by a failed start would make the next installTap crash.
+        audioEngine.inputNode.removeTap(onBus: 0)
         inputContinuation?.finish()
         inputContinuation = nil
         analyzer = nil

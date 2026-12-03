@@ -12,11 +12,11 @@ enum WeeklyReminder {
 
     /// Asks for permission if needed and schedules the reminder.
     /// Returns false when notifications are not allowed.
-    static func enable() async -> Bool {
+    static func enable(repository: AccomplishmentRepositoryProtocol) async -> Bool {
         let center = UNUserNotificationCenter.current()
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
         guard granted else { return false }
-        await schedule()
+        await schedule(repository: repository)
         return true
     }
 
@@ -24,11 +24,19 @@ enum WeeklyReminder {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
     }
 
-    /// Re-creates the request with the current language. Safe to call on
-    /// every launch; does nothing if permission was revoked meanwhile.
-    static func refreshIfAuthorized() async {
+    /// Re-creates the request with the current language and the week's kudos.
+    /// Notification content is fixed when scheduled, so the app calls this
+    /// when it goes to the background; does nothing if permission was revoked meanwhile.
+    static func refreshIfAuthorized(repository: AccomplishmentRepositoryProtocol) async {
         guard await authorizationStatus() == .authorized else { return }
-        await schedule()
+        await schedule(repository: repository)
+    }
+
+    private static func composer() -> WeeklyReminderComposer {
+        WeeklyReminderComposer(
+            writer: OnDeviceReminderWriter(),
+            fixed: ReminderContent(title: Copies.Reminder.title, body: Copies.Reminder.body)
+        )
     }
 
     /// Reads the status off the main actor so only the (Sendable) enum crosses back.
@@ -36,10 +44,15 @@ enum WeeklyReminder {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
     }
 
-    private static func schedule() async {
+    private static func schedule(repository: AccomplishmentRepositoryProtocol) async {
+        let items = (try? repository.fetchAllSortedByDateDescending()) ?? []
+        let text = await composer().content(
+            items: items,
+            languageCode: LocalizationManager.shared.currentLanguage
+        )
         let content = UNMutableNotificationContent()
-        content.title = Copies.Reminder.title
-        content.body = Copies.Reminder.body
+        content.title = text.title
+        content.body = text.body
         content.sound = .default
         content.categoryIdentifier = identifier
 

@@ -62,6 +62,7 @@
 		FA4E00010000000000000001 /* FakeAccomplishmentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4E00010000000000000002 /* FakeAccomplishmentRepository.swift */; };
 		50BAC0070000000000000001 /* ImportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */; };
 		D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000001 /* DictationViewModelTests.swift */; };
+		D1C7A0020000000000000012 /* WeeklyReminderComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000011 /* WeeklyReminderComposerTests.swift */; };
 		D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000003 /* SparkLevelTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -162,6 +163,7 @@
 		FA4E00010000000000000002 /* FakeAccomplishmentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeAccomplishmentRepository.swift; sourceTree = "<group>"; };
 		50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCaseTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000001 /* DictationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationViewModelTests.swift; sourceTree = "<group>"; };
+		D1C7A0020000000000000011 /* WeeklyReminderComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyReminderComposerTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000003 /* SparkLevelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkLevelTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -432,6 +434,7 @@
 			children = (
 				504E5A792F951AC8007468F4 /* UseCases */,
 				D1C7A0020000000000000003 /* SparkLevelTests.swift */,
+				D1C7A0020000000000000011 /* WeeklyReminderComposerTests.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -762,6 +765,7 @@
 				504E5AB02F9521AD007468F4 /* MainViewModelTests.swift in Sources */,
 				A0D17C00000000000000000A /* BackupViewModelTests.swift in Sources */,
 				D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */,
+				D1C7A0020000000000000012 /* WeeklyReminderComposerTests.swift in Sources */,
 				D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */,
 				A1AD191609404725A84CFB2D /* SaveAccomplishmentUseCaseTests.swift in Sources */,
 				0BD0AAA0000000000000E002 /* OnboardingViewModelTests.swift in Sources */,

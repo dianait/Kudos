@@ -114,13 +114,17 @@ final class MainViewModel {
         }
     }
 
-    func imageSelected(_ image: UIImage) {
-        Task {
-            let compressed = await Task.detached(priority: .userInitiated) {
-                CameraHelpers.compressImage(image)
-            }.value
-            selectedPhotoData = compressed
+    /// Photo taken with the camera: goes through the same sanitizer as
+    /// library photos, so both show the same error when it fails.
+    func imageSelected(_ image: UIImage) async {
+        let data = await Task.detached(priority: .userInitiated) {
+            image.jpegData(compressionQuality: 0.9)
+        }.value
+        guard let data else {
+            errorMessage = Copies.Camera.photoLoadFailed
+            return
         }
+        await photoPicked(data)
     }
 
 }

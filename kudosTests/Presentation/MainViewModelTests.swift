@@ -1,5 +1,7 @@
 import Testing
 import Foundation
+import ImageIO
+import UIKit
 @testable import kudos
 
 @Suite("MainViewModel Tests")
@@ -39,6 +41,34 @@ struct MainViewModelTests {
 
         #expect(sut.selectedPhotoData == nil)
         #expect(sut.errorMessage != nil)
+    }
+
+    // MARK: - imageSelected
+
+    @Test("imageSelected stores a sanitized JPEG no larger than the max dimension")
+    func imageSelectedStoresSanitizedJPEG() async throws {
+        let sut = makeSUT()
+        let image = try #require(UIImage(data: TestImages.png(width: 3000, height: 1500)))
+
+        await sut.imageSelected(image)
+
+        let data = try #require(sut.selectedPhotoData)
+        #expect(data.starts(with: [0xFF, 0xD8]))
+        let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
+        let properties = try #require(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
+        let width = try #require(properties[kCGImagePropertyPixelWidth] as? Int)
+        #expect(width <= PhotoSanitizer.maxOutputDimension)
+        #expect(sut.errorMessage == nil)
+    }
+
+    @Test("imageSelected with an image that cannot be encoded shows the same error as photoPicked")
+    func imageSelectedUnencodableShowsError() async {
+        let sut = makeSUT()
+
+        await sut.imageSelected(UIImage())
+
+        #expect(sut.selectedPhotoData == nil)
+        #expect(sut.errorMessage == Copies.Camera.photoLoadFailed)
     }
 
     // MARK: - edit

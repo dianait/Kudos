@@ -53,7 +53,7 @@ struct MainView: View {
             }
             .onChange(of: selectedImage) { _, newImage in
                 if let image = newImage {
-                    viewModel.imageSelected(image)
+                    Task { await viewModel.imageSelected(image) }
                     selectedImage = nil
                 }
             }

@@ -31,15 +31,7 @@ enum PhotoSanitizer {
               width * height <= maxSourcePixels
         else { return nil }
 
-        let thumbnailOptions: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxOutputDimension
-        ]
-        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbnailOptions as CFDictionary) else {
-            return nil
-        }
+        guard let image = thumbnail(source, maxPixelSize: maxOutputDimension) else { return nil }
 
         let output = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(
@@ -52,5 +44,17 @@ enum PhotoSanitizer {
         )
         guard CGImageDestinationFinalize(destination) else { return nil }
         return output as Data
+    }
+
+    /// Decodes a downsampled, orientation-corrected image from `source`.
+    /// Shared by `sanitize` (storage) and `ImageDownsampler` (display).
+    nonisolated static func thumbnail(_ source: CGImageSource, maxPixelSize: Int) -> CGImage? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 }

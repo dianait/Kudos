@@ -3,51 +3,13 @@ import UIKit
 
 // MARK: - Camera Helpers
 
-/// Camera utility functions for checking availability and image compression
+/// Camera utility functions for checking availability
 enum CameraHelpers {
     /// Checks if the camera is available on this device
     /// - Returns: True if camera is available, false otherwise
     @MainActor
     static func isCameraAvailable() -> Bool {
         UIImagePickerController.isSourceTypeAvailable(.camera)
-    }
-
-    /// Compresses an image to reduce storage size.
-    ///
-    /// Resizes first (a 12 MP photo is never shown larger than ~2048 px) and
-    /// only then lowers JPEG quality, instead of re-encoding the full-size
-    /// photo up to ten times. UIGraphicsImageRenderer is thread-safe.
-    static nonisolated func compressImage(_ image: UIImage, maxSizeKB: Int = 500) -> Data? {
-        let maxBytes = maxSizeKB * 1024
-        let resized = resize(image, maxPixelSize: CGFloat(PhotoSanitizer.maxOutputDimension))
-
-        var compression: CGFloat = 0.8
-        guard var imageData = resized.jpegData(compressionQuality: compression) else {
-            return nil
-        }
-        while imageData.count > maxBytes && compression > 0.3 {
-            compression -= 0.1
-            if let newData = resized.jpegData(compressionQuality: compression) {
-                imageData = newData
-            }
-        }
-        return imageData
-    }
-
-    private static nonisolated func resize(_ image: UIImage, maxPixelSize: CGFloat) -> UIImage {
-        let pixelWidth = image.size.width * image.scale
-        let pixelHeight = image.size.height * image.scale
-        let longestSide = max(pixelWidth, pixelHeight)
-        guard longestSide > maxPixelSize else { return image }
-
-        let ratio = maxPixelSize / longestSide
-        let newSize = CGSize(width: (pixelWidth * ratio).rounded(), height: (pixelHeight * ratio).rounded())
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        return UIGraphicsImageRenderer(size: newSize, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: newSize))
-        }
     }
 }
 

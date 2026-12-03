@@ -99,13 +99,8 @@ struct KudoWidgetView: View {
         }
         .foregroundStyle(ink)
         .containerBackground(for: .widget) {
-            Self.noteColor(entry.kudo?.colorName ?? "yellow")
+            AccomplishmentColor(name: entry.kudo?.colorName ?? "yellow").color
         }
-    }
-
-    private static func noteColor(_ name: String) -> Color {
-        let rgb = (AccomplishmentColor(rawValue: name.lowercased()) ?? .yellow).rgbValues
-        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
     }
 }
 

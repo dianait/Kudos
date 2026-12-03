@@ -35,7 +35,7 @@ struct HeaderView: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: Space.small)
-                .fill(Color.appPrimaryYellow.opacity(0.2))
+                .fill(AccomplishmentColor.yellow.color.opacity(0.2))
                 .overlay(
                     RoundedRectangle(cornerRadius: Space.small)
                         .stroke(Color.orange.opacity(0.5), lineWidth: 2)

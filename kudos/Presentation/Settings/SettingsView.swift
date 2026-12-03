@@ -6,7 +6,6 @@ struct SettingsView: View {
     @Environment(AppSettings.self) var appSettings
     @Environment(\.modelContext) private var modelContext
 
-    @State private var showTipJar = false
     @State private var onboardingPresentation: OnboardingPresentation?
     @State private var backupViewModel: BackupViewModel?
     @State private var showFileImporter = false

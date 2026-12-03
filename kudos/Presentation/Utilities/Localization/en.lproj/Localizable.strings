@@ -11,11 +11,8 @@
 "settings_color_scheme_dark" = "Dark";
 
 // View Titles
-"celebrate_title_short" = "It's time to celebrate!";
 "celebrate_title_long" = "It's time to celebrate your achievements!";
-"view_description_short" = "Tap on the note to start";
 "view_description_long" = "Tap on the note below to start";
-"edit_description_short" = "Swipe up";
 "edit_description_long" = "Swipe up to save";
 "edit_title" = "Are you done?";
 "about_title" = "About Kudos";
@@ -71,18 +68,13 @@
 "jar_plural" = "saved achievements";
 "jar_button_hint" = "Tap to see your achievements in detail";
 
-"stickies_view_stickie" = "Main Stickie";
 "stickies_view_hint" = "Tap to create your first achievement";
 "stickies_view_label_empty" = "Write here...";
 
-"main_view_settings_label" = "Language settings";
-"main_view_about_label" = "Information about Kudos";
-"main_view_about_hint" = "Shows a window with additional information about the app";
 
 "confirmation_view_label" = "Confirmation: Achievement saved";
 "confirmation_view_hint" = "Your jar grows with each achievement";
 "confirmation_view_notification" = "Achievement saved. Your jar grows with each achievement.";
-"confirmation_view_button" = "Continue Button";
 
 "stickies_overview_edit_mode" = "Edit mode activated. Write your achievement.";
 "stickies_overview_text_editor_label" = "Text editor for your achievement";
@@ -108,14 +100,12 @@
 // Validation Errors
 "validation_error_empty_text" = "Text cannot be empty";
 "validation_error_text_too_long" = "Text cannot exceed {max} characters";
-"validation_error_invalid_color" = "The specified color is invalid";
 
 // Carousel View A11y
 "carousel_view_label" = "Achievements carousel";
 "carousel_view_hint" = "Swipe horizontally to navigate through your achievements";
 "carousel_view_year_filter_label" = "Filter by year";
 "carousel_view_item_label" = "Achievement {index} of {total}";
-"carousel_view_item_hint" = "Swipe to see more achievements";
 "carousel_view_delete_label" = "Delete achievement";
 "carousel_view_delete_hint" = "Delete this achievement";
 
@@ -130,34 +120,9 @@
 "camera_change_photo" = "Change photo";
 "camera_remove_photo" = "Remove photo";
 "camera_take_photo" = "Take photo";
-"camera_add_photo_hint" = "Take a photo of your achievement";
 "camera_not_available" = "Camera not available on this device";
 "camera_library" = "Library";
-"camera_library_label" = "Choose a photo from your library";
 "camera_photo_load_failed" = "That photo could not be used. Try another one.";
-
-// Validation Errors - Photo
-"validation_error_empty_photo" = "Photo cannot be empty";
-"validation_error_empty_content" = "Please add text or a photo";
-
-// Validation Alert
-"validation_alert_title" = "Cannot save";
-"validation_alert_ok" = "OK";
-"validation_alert_default_message" = "Please check your text and try again";
-
-
-// Tip Jar
-"tipjar_section_title" = "Support Kudos";
-"tipjar_support_button" = "Support the app";
-"tipjar_supporter_badge" = "❤️ Supporter";
-"tipjar_supporter_thanks" = "Thank you for your support!";
-"tipjar_sheet_title" = "Support Kudos";
-"tipjar_sheet_description" = "If Kudos helps you celebrate your achievements, you can buy me a coffee. One-time, no subscriptions.";
-"tipjar_buy_button" = "Buy me a coffee";
-"tipjar_restore_button" = "Restore purchase";
-"tipjar_thank_you_title" = "Thank you so much! ❤️";
-"tipjar_thank_you_description" = "Your support means a lot and helps keep Kudos growing.";
-"tipjar_error_title" = "Something went wrong";
 
 // Accomplishment Detail View
 "accomplishment_detail_date_label" = "Date";

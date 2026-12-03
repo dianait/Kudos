@@ -10,7 +10,7 @@ enum A11y {
     }
 
     enum StickiesView {
-        static var stickie: String { "stickies_view_stickie".localized }
+        static let stickie = "Main Stickie"
         static var hint: String { "stickies_view_hint".localized }
         static func label(lastMessage: String) -> String {
             lastMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "stickies_view_label_empty".localized : lastMessage
@@ -18,11 +18,6 @@ enum A11y {
     }
 
     enum MainView {
-        static var settingsLabelButton: String { "main_view_settings_label".localized }
-        static var aboutLabelButton: String { "main_view_about_label".localized }
-        static var aboutHintButton: String { "main_view_about_hint".localized }
-        static let aboutIndentifierButton = "About me Button"
-        static let settingsIndentifierButton = "Settings Button"
         static let titleIdentifier = "About me Title"
     }
 
@@ -31,7 +26,7 @@ enum A11y {
         static var hint: String { "confirmation_view_hint".localized }
         static var noti: String { "confirmation_view_notification".localized }
         static let view = "Confirmation Pop-Up"
-        static var button: String { "confirmation_view_button".localized }
+        static let button = "Continue Button"
     }
 
     enum Dictation {
@@ -66,7 +61,6 @@ enum A11y {
                 .replacingOccurrences(of: "{total}", with: "\(total)")
         }
         static func itemIdentifier(index: Int) -> String { "Achievement \(index) Button" }
-        static var itemHint: String { "carousel_view_item_hint".localized }
         static var deleteLabel: String { "carousel_view_delete_label".localized }
         static var deleteHint: String { "carousel_view_delete_hint".localized }
     }

@@ -18,5 +18,4 @@ extension Color {
     }
 
     static let appPrimaryYellow = Color(red: 0.968, green: 0.875, blue: 0.631)
-    static let appGoldenYellow  = Color(red: 0.953, green: 0.784, blue: 0.475)
 }

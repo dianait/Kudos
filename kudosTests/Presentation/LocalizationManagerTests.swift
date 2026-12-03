@@ -34,7 +34,13 @@ struct LocalizationManagerResolveLanguageTests {
     }
 }
 
-@Suite("LocalizationManager persistence", .serialized)
+/// Parent suite for every suite that reads or writes the global app language.
+/// `.serialized` applies to nested suites too, so they never run in parallel.
+@Suite("App language (global state)", .serialized)
+enum AppLanguageSuite {}
+
+extension AppLanguageSuite {
+@Suite("LocalizationManager persistence")
 @MainActor
 struct LocalizationManagerPersistenceTests {
 
@@ -77,7 +83,9 @@ struct LocalizationManagerPersistenceTests {
     private func withRestoredLanguageDefault(_ body: () -> Void) {
         let key = LocalizationManager.languageKey
         let original = UserDefaults.standard.string(forKey: key)
+        let originalCurrent = LocalizationManager.shared.currentLanguage
         defer {
+            LocalizationManager.shared.setLanguage(originalCurrent)
             if let original {
                 UserDefaults.standard.set(original, forKey: key)
             } else {
@@ -86,4 +94,5 @@ struct LocalizationManagerPersistenceTests {
         }
         body()
     }
+}
 }

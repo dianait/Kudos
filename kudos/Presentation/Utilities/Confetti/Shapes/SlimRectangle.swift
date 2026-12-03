@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-public struct SlimRectangle: Shape {
+struct SlimRectangle: Shape {
     public func path(in rect: CGRect) -> Path {
         var path = Path()
 

@@ -110,13 +110,6 @@ enum Copies {
         }
     }
 
-    enum Colors: String, CaseIterable {
-        case orange
-        case yellow
-        case green
-        case blue
-    }
-
     enum Carousel {
         enum EmptyState {
             static var title: String {

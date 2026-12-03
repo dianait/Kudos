@@ -169,7 +169,7 @@ struct AccomplishmentDetailView: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: Space.medium)
-                .fill(Color.fromString(item.colorHex).opacity(0.3))
+                .fill(AccomplishmentColor(name: item.colorHex).color.opacity(0.3))
                 .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
         )
         .padding(.horizontal)

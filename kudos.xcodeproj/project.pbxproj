@@ -25,7 +25,6 @@
 		138F89952BB02D1C00EA9F2F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 138F89942BB02D1C00EA9F2F /* Assets.xcassets */; };
 		A0D17C000000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0D17C000000000000000001 /* PrivacyInfo.xcprivacy */; };
 		138F89982BB02D1C00EA9F2F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 138F89972BB02D1C00EA9F2F /* Preview Assets.xcassets */; };
-		13B947132BBEF93C0076724B /* Inject in Frameworks */ = {isa = PBXBuildFile; productRef = 13B947122BBEF93C0076724B /* Inject */; };
 		501072102F94C6D700033106 /* AppFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5010720F2F94C6D400033106 /* AppFactory.swift */; };
 		501072132F94D68600033106 /* AccomplishmentItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501072122F94D68000033106 /* AccomplishmentItem.swift */; };
 		5013DD8B2F938A55007B9241 /* AddAccomplishmentUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5013DD8A2F938A4E007B9241 /* AddAccomplishmentUseCase.swift */; };
@@ -170,7 +169,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				13B947132BBEF93C0076724B /* Inject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -496,9 +494,6 @@
 				504E5A982F951D04007468F4 /* Constants */,
 			);
 			name = kudos;
-			packageProductDependencies = (
-				13B947122BBEF93C0076724B /* Inject */,
-			);
 			productName = kudos;
 			productReference = 138F898B2BB02D1A00EA9F2F /* kudos.app */;
 			productType = "com.apple.product-type.application";
@@ -554,9 +549,6 @@
 				es,
 			);
 			mainGroup = 138F89822BB02D1A00EA9F2F;
-			packageReferences = (
-				13B947112BBEF8EB0076724B /* XCRemoteSwiftPackageReference "Inject" */,
-			);
 			productRefGroup = 138F898C2BB02D1A00EA9F2F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -772,10 +764,6 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				"OTHER_LDFLAGS[arch=*]" = (
-					"-Xlinker",
-					"-interposable",
-				);
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -870,10 +858,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.11;
-				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
-					"-Xlinker",
-					"-interposable",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.dianait.kudosapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1010,24 +994,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		13B947112BBEF8EB0076724B /* XCRemoteSwiftPackageReference "Inject" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/krzysztofzablocki/Inject.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.4.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		13B947122BBEF93C0076724B /* Inject */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 13B947112BBEF8EB0076724B /* XCRemoteSwiftPackageReference "Inject" */;
-			productName = Inject;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 138F89832BB02D1A00EA9F2F /* Project object */;
 }

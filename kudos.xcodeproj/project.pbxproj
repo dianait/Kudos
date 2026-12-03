@@ -59,6 +59,7 @@
 		50BAC0050000000000000001 /* ImportBackupUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0050000000000000002 /* ImportBackupUseCase.swift */; };
 		50BAC0060000000000000001 /* ExportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */; };
 		A0D17C000000000000000008 /* EditAccomplishmentUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D17C000000000000000007 /* EditAccomplishmentUseCaseTests.swift */; };
+		FA4E00010000000000000001 /* FakeAccomplishmentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4E00010000000000000002 /* FakeAccomplishmentRepository.swift */; };
 		50BAC0070000000000000001 /* ImportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */; };
 		D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000001 /* DictationViewModelTests.swift */; };
 		D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000003 /* SparkLevelTests.swift */; };
@@ -158,6 +159,7 @@
 		50BAC0050000000000000002 /* ImportBackupUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCase.swift; sourceTree = "<group>"; };
 		50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCaseTests.swift; sourceTree = "<group>"; };
 		A0D17C000000000000000007 /* EditAccomplishmentUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditAccomplishmentUseCaseTests.swift; sourceTree = "<group>"; };
+		FA4E00010000000000000002 /* FakeAccomplishmentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeAccomplishmentRepository.swift; sourceTree = "<group>"; };
 		50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCaseTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000001 /* DictationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationViewModelTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000003 /* SparkLevelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkLevelTests.swift; sourceTree = "<group>"; };
@@ -333,6 +335,7 @@
 				504E5A7A2F951AD8007468F4 /* Data */,
 				504E5A782F951AC3007468F4 /* Domain */,
 				504E5A7B2F951BBB007468F4 /* Presentation */,
+				FA4E00010000000000000003 /* TestSupport */,
 			);
 			path = kudosTests;
 			sourceTree = "<group>";
@@ -414,6 +417,14 @@
 				D1C7A0010000000000000002 /* Dictation */,
 			);
 			path = Domain;
+			sourceTree = "<group>";
+		};
+		FA4E00010000000000000003 /* TestSupport */ = {
+			isa = PBXGroup;
+			children = (
+				FA4E00010000000000000002 /* FakeAccomplishmentRepository.swift */,
+			);
+			path = TestSupport;
 			sourceTree = "<group>";
 		};
 		504E5A782F951AC3007468F4 /* Domain */ = {
@@ -757,6 +768,7 @@
 				0BD0AAA0000000000000F002 /* LocalizationManagerTests.swift in Sources */,
 				50BAC0060000000000000001 /* ExportBackupUseCaseTests.swift in Sources */,
 				50BAC0070000000000000001 /* ImportBackupUseCaseTests.swift in Sources */,
+				FA4E00010000000000000001 /* FakeAccomplishmentRepository.swift in Sources */,
 				A0D17C000000000000000008 /* EditAccomplishmentUseCaseTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

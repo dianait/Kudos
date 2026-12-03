@@ -8,12 +8,12 @@ struct AddAccomplishmentUseCaseTests {
 
     @Test("Saves accomplishment with validated text and a valid color")
     func savesWithValidText() throws {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddAccomplishmentUseCase(repository: repository)
 
         try sut.execute(text: "Terminé el proyecto")
 
-        let saved = try #require(repository.savedAccomplishment)
+        let saved = try #require(repository.lastSaved)
         #expect(saved.text == "Terminé el proyecto")
         #expect(AccomplishmentColor.availableColorStrings.contains(saved.color))
         #expect(saved.photoData == nil)
@@ -21,17 +21,17 @@ struct AddAccomplishmentUseCaseTests {
 
     @Test("Trims whitespace from text before saving")
     func trimsWhitespaceBeforeSaving() throws {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddAccomplishmentUseCase(repository: repository)
 
         try sut.execute(text: "  Mi logro  ")
 
-        #expect(repository.savedAccomplishment?.text == "Mi logro")
+        #expect(repository.lastSaved?.text == "Mi logro")
     }
 
     @Test("Throws emptyText for empty string")
     func throwsEmptyTextForEmptyString() {
-        let sut = AddAccomplishmentUseCase(repository: SpyAccomplishmentRepository())
+        let sut = AddAccomplishmentUseCase(repository: FakeAccomplishmentRepository())
 
         #expect(throws: ValidationError.emptyText) {
             try sut.execute(text: "")
@@ -40,7 +40,7 @@ struct AddAccomplishmentUseCaseTests {
 
     @Test("Throws emptyText for whitespace-only string")
     func throwsEmptyTextForWhitespace() {
-        let sut = AddAccomplishmentUseCase(repository: SpyAccomplishmentRepository())
+        let sut = AddAccomplishmentUseCase(repository: FakeAccomplishmentRepository())
 
         #expect(throws: ValidationError.emptyText) {
             try sut.execute(text: "   ")
@@ -49,7 +49,7 @@ struct AddAccomplishmentUseCaseTests {
 
     @Test("Throws textTooLong when text exceeds max characters")
     func throwsTextTooLongWhenTextExceedsMax() {
-        let sut = AddAccomplishmentUseCase(repository: SpyAccomplishmentRepository())
+        let sut = AddAccomplishmentUseCase(repository: FakeAccomplishmentRepository())
         let longText = String(repeating: "a", count: Limits.maxCharacters + 1)
 
         #expect(throws: ValidationError.textTooLong(maxLength: Limits.maxCharacters)) {
@@ -59,25 +59,11 @@ struct AddAccomplishmentUseCaseTests {
 
     @Test("Does not save when validation fails")
     func doesNotSaveWhenValidationFails() {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddAccomplishmentUseCase(repository: repository)
 
         try? sut.execute(text: "")
 
-        #expect(repository.savedAccomplishment == nil)
+        #expect(repository.lastSaved == nil)
     }
-}
-
-private final class SpyAccomplishmentRepository: AccomplishmentRepositoryProtocol {
-    var savedAccomplishment: NewAccomplishment?
-
-    func save(_ accomplishment: NewAccomplishment) throws {
-        savedAccomplishment = accomplishment
-    }
-
-    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] { [] }
-    func delete(_ accomplishment: AccomplishmentItem) throws {}
-    func insert(items: [AccomplishmentItem]) throws {}
-
-    func updateText(id: String, text: String) throws {}
 }

@@ -5,7 +5,7 @@ enum Timing {
     static let focusDelay: TimeInterval = 0.3
     static let accessibilityNotificationDelay: TimeInterval = 0.5
     static let saveActionDelay: TimeInterval = 0.2
-    static let savedMessageDismissDelay: TimeInterval = 4.0
+    static let voiceOverDismissDelay: TimeInterval = 15.0
 
     // Carousel gesture timing
     static let carouselTapDelay: TimeInterval = 0.15

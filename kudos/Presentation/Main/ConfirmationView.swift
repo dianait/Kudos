@@ -90,16 +90,17 @@ struct ConfirmationView: View {
                 notification: .announcement,
                 argument: A11y.ConfirmationView.noti
             )
-
-            if UIAccessibility.isVoiceOverRunning {
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(15))
-                    if isPresented {
-                        isPresented = false
-                        onDismiss?()
-                    }
-                }
+        }
+        .task {
+            // Tied to this pop-up: SwiftUI cancels it when the view goes away
+            guard UIAccessibility.isVoiceOverRunning else { return }
+            do {
+                try await Task.sleep(for: .seconds(Timing.voiceOverDismissDelay))
+            } catch {
+                return
             }
+            isPresented = false
+            onDismiss?()
         }
         .localized()
     }

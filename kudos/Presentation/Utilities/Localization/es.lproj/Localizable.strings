@@ -221,6 +221,17 @@
 "intent_add_kudo_text" = "Logro";
 "intent_add_kudo_prompt" = "¿Qué has conseguido?";
 "intent_add_kudo_done" = "¡Guardado en tu tarrito! 🎉";
+"intent_kudo_type" = "Kudo";
+"intent_kudo_text" = "Texto";
+"intent_kudo_date" = "Fecha";
+"intent_kudo_photo_only" = "Kudo con foto";
+"intent_find_kudos_title" = "Buscar kudos";
+"intent_find_kudos_description" = "Busca los kudos guardados entre dos fechas.";
+"intent_find_kudos_from" = "Desde";
+"intent_find_kudos_to" = "Hasta";
+"intent_open_kudo_title" = "Abrir kudo";
+"intent_open_kudo_description" = "Abre un kudo de tu tarrito de Kudos.";
+"intent_open_kudo_kudo" = "Kudo";
 
 /* Dictation */
 "dictation_button_label" = "Dictar el logro";

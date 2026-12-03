@@ -5,6 +5,8 @@ struct CarouselView: View {
     let onDelete: (AccomplishmentItem) -> Void
     var onEdit: ((AccomplishmentItem, String) -> Bool)? = nil
     var onAddNew: (() -> Void)? = nil
+    /// Set from outside (Siri, Shortcuts) to show one kudo; cleared once shown.
+    var openKudoId: Binding<String?> = .constant(nil)
 
     @State private var selectedYear: Int? = nil
     @State private var currentIndex: Int = 0
@@ -62,6 +64,21 @@ struct CarouselView: View {
     }
 
     var body: some View {
+        carousel
+            .onAppear(perform: showRequestedKudo)
+            .onChange(of: openKudoId.wrappedValue) { showRequestedKudo() }
+            .onChange(of: accomplishments) { showRequestedKudo() }
+    }
+
+    private func showRequestedKudo() {
+        guard let id = openKudoId.wrappedValue,
+            let item = accomplishments.first(where: { $0.id == id })
+        else { return }
+        openKudoId.wrappedValue = nil
+        selectedItem = item
+    }
+
+    private var carousel: some View {
         VStack(spacing: 0) {
             if !accomplishments.isEmpty {
                 Picker(A11y.CarouselView.yearFilterLabel, selection: $selectedYear) {

@@ -30,7 +30,23 @@ if [[ -n "$(git -C "$ROOT" status --porcelain)" ]]; then
 fi
 
 [[ $RUN_TESTS == 1 ]] && "$ROOT/scripts/test.sh"
-[[ $BUMP == 1 ]] && { step "Build number"; "$ROOT/scripts/bump-build.sh"; }
+# A failed or cancelled run puts the build number back, so the tree stays
+# clean and the next run isn't refused for uncommitted changes.
+BUMPED=0
+restore_build_number() {
+    local status=$?
+    if [[ $status != 0 && $BUMPED == 1 ]]; then
+        git -C "$ROOT" checkout -- "$PBXPROJ"
+        printf '\033[1;31m✖ Failed: build number put back to %s\033[0m\n' "$(current_build)" >&2
+    fi
+}
+trap restore_build_number EXIT
+
+if [[ $BUMP == 1 ]]; then
+    step "Build number"
+    "$ROOT/scripts/bump-build.sh"
+    BUMPED=1
+fi
 
 VERSION="$(current_version)"
 BUILD="$(current_build)"
@@ -59,6 +75,7 @@ xcodebuild -exportArchive \
     -exportPath "$BUILD_DIR/export" \
     "${AUTH[@]}"
 
+BUMPED=0
 step "Done"
 echo "Kudos $VERSION ($BUILD) uploaded. It shows in TestFlight once App Store Connect finishes processing it."
 if [[ $BUMP == 1 ]]; then

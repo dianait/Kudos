@@ -1,17 +1,16 @@
 import Testing
 @testable import kudos
 
-// NOTE: These tests assert Spanish (ES) strings. The suite init forces the language
-// to "es" before running. .serialized prevents intra-suite races on the shared
-// LanguageManager singleton. If other suites ever modify LanguageManager in
-// parallel, those would need to be addressed separately.
-@Suite("Accessibility Text Tests", .serialized)
+// NOTE: These tests assert Spanish (ES) strings. Each test sets the language to "es"
+// right before asserting. The suite is nested in AppLanguageSuite (.serialized) so it
+// never runs in parallel with other suites that change the global app language.
+extension AppLanguageSuite {
+@Suite("Accessibility Text Tests")
+@MainActor
 struct AccessibilityTextTests {
 
-    init() async {
-        await MainActor.run {
-            LocalizationManager.shared.setLanguage("es")
-        }
+    private func useSpanish() {
+        LocalizationManager.shared.setLanguage("es")
     }
 
     @Test("Jar label with different counts", arguments: [
@@ -23,6 +22,7 @@ struct AccessibilityTextTests {
         (100, "Tarro con 100 logros guardados")
     ] as [(Int, String)])
     func jarLabel(count: Int, expected: String) {
+        useSpanish()
         #expect(A11y.Jar.label(count: count) == expected)
     }
 
@@ -34,6 +34,8 @@ struct AccessibilityTextTests {
         (" texto ", " texto ")
     ] as [(String, String)])
     func stickiesViewLabel(message: String, expected: String) {
+        useSpanish()
         #expect(A11y.StickiesView.label(lastMessage: message) == expected)
     }
+}
 }

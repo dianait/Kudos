@@ -129,6 +129,7 @@
 "camera_add_photo" = "Añadir foto";
 "camera_change_photo" = "Cambiar foto";
 "camera_remove_photo" = "Eliminar foto";
+"camera_take_photo" = "Hacer foto";
 "camera_add_photo_hint" = "Toma una foto de tu logro";
 "camera_not_available" = "Cámara no disponible en este dispositivo";
 "camera_library" = "Galería";
@@ -220,3 +221,19 @@
 "intent_add_kudo_text" = "Logro";
 "intent_add_kudo_prompt" = "¿Qué has conseguido?";
 "intent_add_kudo_done" = "¡Guardado en tu tarrito! 🎉";
+
+/* Dictation */
+"dictation_button_label" = "Dictar el logro";
+"dictation_listening_hint" = "Habla y tu logro aparece aquí";
+"dictation_finish_label" = "Terminar de dictar";
+"dictation_spark_label" = "Chispa";
+"dictation_level_as_is" = "Tal cual";
+"dictation_level_touch" = "Un toque";
+"dictation_level_spark" = "Con chispa";
+"dictation_level_all_out" = "A tope";
+"dictation_rewriting" = "Dándole chispa…";
+"dictation_rewrite_failed" = "No se ha podido reescribir. Prueba otra vez o guárdalo tal cual.";
+"dictation_error_denied" = "Kudos no tiene acceso al micrófono. Actívalo en Ajustes para dictar.";
+"dictation_error_unavailable" = "El dictado no está disponible en este iPhone o en este idioma.";
+"dictation_error_failed" = "No se ha podido escuchar. Prueba otra vez.";
+"dictation_nothing_heard" = "No he oído nada. ¿Lo intentamos otra vez?";

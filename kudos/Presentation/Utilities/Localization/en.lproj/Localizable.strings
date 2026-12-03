@@ -129,6 +129,7 @@
 "camera_add_photo" = "Add photo";
 "camera_change_photo" = "Change photo";
 "camera_remove_photo" = "Remove photo";
+"camera_take_photo" = "Take photo";
 "camera_add_photo_hint" = "Take a photo of your achievement";
 "camera_not_available" = "Camera not available on this device";
 "camera_library" = "Library";
@@ -220,3 +221,19 @@
 "intent_add_kudo_text" = "Achievement";
 "intent_add_kudo_prompt" = "What did you achieve?";
 "intent_add_kudo_done" = "Saved in your jar! 🎉";
+
+/* Dictation */
+"dictation_button_label" = "Dictate your achievement";
+"dictation_listening_hint" = "Speak and your achievement shows up here";
+"dictation_finish_label" = "Finish dictating";
+"dictation_spark_label" = "Spark";
+"dictation_level_as_is" = "As is";
+"dictation_level_touch" = "A touch";
+"dictation_level_spark" = "With spark";
+"dictation_level_all_out" = "All out";
+"dictation_rewriting" = "Adding some spark…";
+"dictation_rewrite_failed" = "Couldn't rewrite it. Try again or save it as is.";
+"dictation_error_denied" = "Kudos can't use the microphone. Turn it on in Settings to dictate.";
+"dictation_error_unavailable" = "Dictation isn't available on this iPhone or in this language.";
+"dictation_error_failed" = "Couldn't listen. Try again.";
+"dictation_nothing_heard" = "I didn't hear anything. Try again?";

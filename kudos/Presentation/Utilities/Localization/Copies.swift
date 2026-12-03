@@ -226,6 +226,10 @@ enum Copies {
             return "camera_remove_photo".localized
         }
 
+        static var takePhoto: String {
+            return "camera_take_photo".localized
+        }
+
         static var addPhotoHint: String {
             return "camera_add_photo_hint".localized
         }
@@ -239,6 +243,23 @@ enum Copies {
         static var photoLoadFailed: String { "camera_photo_load_failed".localized }
     }
     
+    enum Dictation {
+        static var buttonLabel: String { "dictation_button_label".localized }
+        static var listeningHint: String { "dictation_listening_hint".localized }
+        static var finishLabel: String { "dictation_finish_label".localized }
+        static var sparkLabel: String { "dictation_spark_label".localized }
+        static var levelAsIs: String { "dictation_level_as_is".localized }
+        static var levelTouch: String { "dictation_level_touch".localized }
+        static var levelSpark: String { "dictation_level_spark".localized }
+        static var levelAllOut: String { "dictation_level_all_out".localized }
+        static var rewriting: String { "dictation_rewriting".localized }
+        static var rewriteFailed: String { "dictation_rewrite_failed".localized }
+        static var errorDenied: String { "dictation_error_denied".localized }
+        static var errorUnavailable: String { "dictation_error_unavailable".localized }
+        static var errorFailed: String { "dictation_error_failed".localized }
+        static var nothingHeard: String { "dictation_nothing_heard".localized }
+    }
+
     enum Reminder {
         static var toggle: String { "reminder_toggle".localized }
         static var title: String { "reminder_title".localized }

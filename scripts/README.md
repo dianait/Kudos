@@ -30,7 +30,7 @@ After the upload, App Store Connect processes the build for a while before it sh
 The upload signs in with an API key, so no password or 2FA prompt.
 
 1. [App Store Connect](https://appstoreconnect.apple.com) → **Users and Access** → **Integrations** → **App Store Connect API** → **Team Keys** → **+**.
-2. Name it (e.g. `Kudos uploads`), role **App Manager**, **Generate**.
+2. Name it (e.g. `Kudos uploads`), role **Admin** (cloud signing needs it; App Manager fails with "Cloud signing permission error"), **Generate**.
 3. **Download** the `AuthKey_XXXXXXXXXX.p8`. Apple lets you download it only once.
 4. Move it out of Downloads:
    ```sh

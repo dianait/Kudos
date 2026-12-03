@@ -41,7 +41,8 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
                 date: item.date,
                 text: item.text,
                 colorHex: item.colorHex,
-                photoData: item.photoData
+                photoData: item.photoData,
+                areaRaw: item.area?.rawValue
             )
             modelContext.insert(entity)
         }
@@ -54,7 +55,21 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
         )
         descriptor.fetchLimit = 1
         guard let entity = try modelContext.fetch(descriptor).first else { return }
-        entity.text = text
+        // New text may belong to another area: clear it so it gets tagged again.
+        if entity.text != text {
+            entity.text = text
+            entity.areaRaw = nil
+        }
+        try saveOrRollback()
+    }
+
+    func updateArea(id: String, area: KudoArea?) throws {
+        var descriptor = FetchDescriptor<AccomplishmentEntity>(
+            predicate: #Predicate { $0.id == id }
+        )
+        descriptor.fetchLimit = 1
+        guard let entity = try modelContext.fetch(descriptor).first else { return }
+        entity.areaRaw = area?.rawValue
         try saveOrRollback()
     }
 

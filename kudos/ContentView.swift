@@ -26,7 +26,9 @@ struct ContentView: View {
                                 accomplishments: viewModel.accomplishments,
                                 onDelete: { item in viewModel.delete(item) },
                                 onEdit: { item, text in viewModel.edit(item, newText: text) },
-                                onAddNew: { selectedTab = 0 }
+                                onAddNew: { selectedTab = 0 },
+                                onSetArea: viewModel.canTagAreas ? { item, area in viewModel.setArea(area, for: item) } : nil,
+                                showsAreaFilter: viewModel.canTagAreas
                             )
                             .navigationTitle(Copies.carouselTab)
                             .navigationBarTitleDisplayMode(.inline)
@@ -58,6 +60,7 @@ struct ContentView: View {
             vm.loadAccomplishments()
             viewModel = vm
             openEditorIfReminderTapped()
+            await vm.tagAreas()
         }
         .onChange(of: ReminderTapHandler.shared.opensEditor) {
             openEditorIfReminderTapped()
@@ -71,6 +74,7 @@ struct ContentView: View {
             switch phase {
             case .active:
                 viewModel?.loadAccomplishments()
+                Task { await viewModel?.tagAreas() }
             case .background:
                 WidgetCenter.shared.reloadAllTimelines()
             default:

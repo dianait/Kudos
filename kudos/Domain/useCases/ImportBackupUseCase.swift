@@ -70,7 +70,8 @@ final class ImportBackupUseCase: ImportBackupUseCaseProtocol {
             date: backup.date,
             text: text,
             colorHex: AccomplishmentColor(name: backup.colorHex).rawValue,
-            photoData: photoData
+            photoData: photoData,
+            area: backup.area.flatMap(KudoArea.init(rawValue:))
         )
     }
 

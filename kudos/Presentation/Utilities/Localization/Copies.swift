@@ -275,6 +275,12 @@ enum Copies {
         }
     }
 
+    enum Area {
+        static func title(_ area: KudoArea) -> String { "area_\(area.rawValue)".localized }
+        static var none: String { "area_none".localized }
+        static var menuLabel: String { "area_menu_label".localized }
+    }
+
     enum CarouselFilter {
         static var all: String { "carousel_filter_all".localized }
     }

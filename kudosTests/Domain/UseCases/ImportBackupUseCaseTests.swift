@@ -251,7 +251,8 @@ struct ImportBackupUseCaseTests {
             date: Date(timeIntervalSince1970: 0),
             text: text,
             colorHex: colorHex,
-            photoBase64: photoBase64
+            photoBase64: photoBase64,
+            area: nil
         )
     }
 

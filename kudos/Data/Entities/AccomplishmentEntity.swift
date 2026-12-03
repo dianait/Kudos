@@ -10,7 +10,8 @@ extension AccomplishmentEntity {
             date: date,
             text: text,
             colorHex: colorHex,
-            photoData: photoData
+            photoData: photoData,
+            area: areaRaw.flatMap(KudoArea.init(rawValue:))
         )
     }
 }

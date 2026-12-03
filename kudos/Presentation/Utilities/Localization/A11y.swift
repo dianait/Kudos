@@ -60,6 +60,7 @@ enum A11y {
         static var label: String { "carousel_view_label".localized }
         static var hint: String { "carousel_view_hint".localized }
         static var yearFilterLabel: String { "carousel_view_year_filter_label".localized }
+        static var areaFilterLabel: String { "carousel_area_filter_label".localized }
         static func itemLabel(index: Int, total: Int) -> String {
             "carousel_view_item_label".localized
                 .replacingOccurrences(of: "{index}", with: "\(index + 1)")

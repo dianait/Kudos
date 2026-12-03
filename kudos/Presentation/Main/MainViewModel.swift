@@ -22,12 +22,18 @@ final class MainViewModel {
     private let addAccomplishmentUseCase: AddAccomplishmentUseCase
     private let editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol
     private let repository: AccomplishmentRepositoryProtocol
+    private let tagAreaUseCase: TagAccomplishmentAreaUseCase?
+
+    /// True when kudos can be tagged by area (Apple Intelligence is ready).
+    var canTagAreas: Bool { tagAreaUseCase?.isAvailable ?? false }
 
     init(
         addAccomplishmentUseCase: AddAccomplishmentUseCase,
         editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol,
-        repository: AccomplishmentRepositoryProtocol
+        repository: AccomplishmentRepositoryProtocol,
+        tagAreaUseCase: TagAccomplishmentAreaUseCase? = nil
     ) {
+        self.tagAreaUseCase = tagAreaUseCase
         self.addAccomplishmentUseCase = addAccomplishmentUseCase
         self.editAccomplishmentUseCase = editAccomplishmentUseCase
         self.repository = repository
@@ -40,6 +46,22 @@ final class MainViewModel {
               errorMessage = error.localizedDescription
           }
       }
+
+    /// Tags kudos that have no area yet, then reloads. Safe to call often.
+    func tagAreas() async {
+        guard let tagAreaUseCase, tagAreaUseCase.isAvailable else { return }
+        guard let tagged = try? await tagAreaUseCase.tagUntagged(), tagged > 0 else { return }
+        loadAccomplishments()
+    }
+
+    func setArea(_ area: KudoArea?, for accomplishment: AccomplishmentItem) {
+        do {
+            try tagAreaUseCase?.setArea(area, for: accomplishment)
+            loadAccomplishments()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
 
     func cancelEdit() {
         text = ""

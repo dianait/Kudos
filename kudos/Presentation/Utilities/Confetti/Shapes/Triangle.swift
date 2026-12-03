@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-public struct Triangle: Shape {
+struct Triangle: Shape {
     public func path(in rect: CGRect) -> Path {
         var path = Path()
 

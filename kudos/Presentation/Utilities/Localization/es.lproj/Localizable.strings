@@ -237,3 +237,12 @@
 "dictation_error_unavailable" = "El dictado no está disponible en este iPhone o en este idioma.";
 "dictation_error_failed" = "No se ha podido escuchar. Prueba otra vez.";
 "dictation_nothing_heard" = "No he oído nada. ¿Lo intentamos otra vez?";
+
+"recap_title" = "Resumen";
+"recap_button" = "Resumen";
+"recap_period_label" = "Periodo";
+"recap_whole_year" = "Todo {year}";
+"recap_writing" = "Escribiendo tu resumen…";
+"recap_empty" = "No hay kudos con texto en este periodo";
+"recap_failed" = "No se pudo escribir el resumen. Inténtalo de nuevo";
+"recap_close" = "Cerrar";

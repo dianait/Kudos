@@ -275,6 +275,19 @@ enum Copies {
         }
     }
 
+    enum Recap {
+        static var title: String { "recap_title".localized }
+        static var button: String { "recap_button".localized }
+        static var periodLabel: String { "recap_period_label".localized }
+        static func wholeYear(_ year: Int) -> String {
+            "recap_whole_year".localized.replacingOccurrences(of: "{year}", with: "\(year)")
+        }
+        static var writing: String { "recap_writing".localized }
+        static var empty: String { "recap_empty".localized }
+        static var failed: String { "recap_failed".localized }
+        static var close: String { "recap_close".localized }
+    }
+
     enum CarouselFilter {
         static var all: String { "carousel_filter_all".localized }
     }

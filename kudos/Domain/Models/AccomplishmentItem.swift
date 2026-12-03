@@ -1,5 +1,8 @@
 import Foundation
 
+/// Equality compares every field, not only `id`: an edited kudo must differ
+/// from its old version, or SwiftUI and Observation treat the change as no
+/// change and keep showing the old text.
 struct AccomplishmentItem: Identifiable, Equatable, Hashable {
     let id: String
     let date: Date
@@ -13,13 +16,5 @@ struct AccomplishmentItem: Identifiable, Equatable, Hashable {
 
     var hasText: Bool {
         !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-    
-    static func == (lhs: AccomplishmentItem, rhs: AccomplishmentItem) -> Bool {
-        lhs.id == rhs.id
-    }
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
     }
 }

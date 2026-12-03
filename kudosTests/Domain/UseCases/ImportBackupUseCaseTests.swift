@@ -19,7 +19,7 @@ struct ImportBackupUseCaseTests {
                 makeBackup(id: "b")
             ]
         )
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
         let sut = ImportBackupUseCase(repository: repository)
 
         let result = try await sut.execute(data: encode(backup))
@@ -47,7 +47,7 @@ struct ImportBackupUseCaseTests {
                 makeBackup(id: "b")
             ]
         )
-        let repository = BackupSpyRepository(items: [existing])
+        let repository = FakeAccomplishmentRepository(items: [existing])
         let sut = ImportBackupUseCase(repository: repository)
 
         let result = try await sut.execute(data: encode(backup))
@@ -68,7 +68,7 @@ struct ImportBackupUseCaseTests {
                 makeBackup(id: "a")
             ]
         )
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
         let sut = ImportBackupUseCase(repository: repository)
 
         let result = try await sut.execute(data: encode(backup))
@@ -95,11 +95,11 @@ struct ImportBackupUseCaseTests {
                 photoData: TestImages.png(width: 4, height: 3)
             )
         ]
-        let source = BackupSpyRepository(items: originals)
+        let source = FakeAccomplishmentRepository(items: originals)
         let exporter = ExportBackupUseCase(repository: source)
         let data = try await exporter.execute()
 
-        let destination = BackupSpyRepository(items: [])
+        let destination = FakeAccomplishmentRepository(items: [])
         let importer = ImportBackupUseCase(repository: destination)
         let result = try await importer.execute(data: data)
 
@@ -115,7 +115,7 @@ struct ImportBackupUseCaseTests {
     func skipsTooLongText() async throws {
         let tooLong = String(repeating: "a", count: AccomplishmentValidator.maxTextLength + 1)
         let backup = makeFile([makeBackup(id: "a", text: tooLong), makeBackup(id: "b")])
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
 
         let result = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
 
@@ -128,7 +128,7 @@ struct ImportBackupUseCaseTests {
     func skipsInvalidIDs() async throws {
         let hugeID = String(repeating: "x", count: ImportBackupUseCase.maxIDLength + 1)
         let backup = makeFile([makeBackup(id: ""), makeBackup(id: hugeID), makeBackup(id: "ok")])
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
 
         let result = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
 
@@ -143,7 +143,7 @@ struct ImportBackupUseCaseTests {
             makeBackup(id: "blank", text: "   "),
             makeBackup(id: "badPhoto", text: "", photoBase64: notAnImage)
         ])
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
 
         let result = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
 
@@ -155,7 +155,7 @@ struct ImportBackupUseCaseTests {
     func dropsInvalidPhotoKeepsText() async throws {
         let notAnImage = Data("not an image".utf8).base64EncodedString()
         let backup = makeFile([makeBackup(id: "a", text: "logro", photoBase64: notAnImage)])
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
 
         _ = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
 
@@ -167,7 +167,7 @@ struct ImportBackupUseCaseTests {
     func rejectsOversizedPhoto() async throws {
         let huge = TestImages.png(width: PhotoSanitizer.maxSourceDimension + 1, height: 1)
         let backup = makeFile([makeBackup(id: "a", text: "", photoBase64: huge.base64EncodedString())])
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
 
         let result = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
 
@@ -179,7 +179,7 @@ struct ImportBackupUseCaseTests {
     func downsamplesLargePhotos() async throws {
         let large = TestImages.png(width: PhotoSanitizer.maxOutputDimension * 2, height: 10)
         let backup = makeFile([makeBackup(id: "a", text: "", photoBase64: large.base64EncodedString())])
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
 
         _ = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
 
@@ -190,7 +190,7 @@ struct ImportBackupUseCaseTests {
 
     @Test("execute throws invalidFormat for corrupt json")
     func invalidFormatThrows() async {
-        let sut = ImportBackupUseCase(repository: BackupSpyRepository(items: []))
+        let sut = ImportBackupUseCase(repository: FakeAccomplishmentRepository(items: []))
         let garbage = Data("no soy un json valido".utf8)
 
         await #expect(throws: ImportBackupError.invalidFormat) {
@@ -206,7 +206,7 @@ struct ImportBackupUseCaseTests {
             appVersion: nil,
             accomplishments: []
         )
-        let sut = ImportBackupUseCase(repository: BackupSpyRepository(items: []))
+        let sut = ImportBackupUseCase(repository: FakeAccomplishmentRepository(items: []))
 
         await #expect(throws: ImportBackupError.unsupportedSchemaVersion(999)) {
             try await sut.execute(data: encode(backup))
@@ -221,7 +221,7 @@ struct ImportBackupUseCaseTests {
             appVersion: nil,
             accomplishments: [makeBackup(id: "a")]
         )
-        let sut = ImportBackupUseCase(repository: BackupSpyRepository(items: [], insertThrows: true))
+        let sut = ImportBackupUseCase(repository: FakeAccomplishmentRepository(items: [], insertThrows: true))
 
         await #expect(throws: (any Error).self) {
             try await sut.execute(data: encode(backup))
@@ -255,44 +255,6 @@ struct ImportBackupUseCaseTests {
         return try encoder.encode(backup)
     }
 }
-
-@MainActor
-final class BackupSpyRepository: AccomplishmentRepositoryProtocol {
-    private(set) var items: [AccomplishmentItem]
-    private(set) var lastInserted: [AccomplishmentItem] = []
-    private(set) var lastTextUpdate: (id: String, text: String)?
-    var lastInsertedIDs: [String] { lastInserted.map(\.id) }
-
-    private let fetchThrows: Bool
-    private let insertThrows: Bool
-
-    init(items: [AccomplishmentItem] = [], fetchThrows: Bool = false, insertThrows: Bool = false) {
-        self.items = items
-        self.fetchThrows = fetchThrows
-        self.insertThrows = insertThrows
-    }
-
-    func save(_ accomplishment: NewAccomplishment) throws {}
-
-    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] {
-        if fetchThrows { throw BackupTestError.generic }
-        return items
-    }
-
-    func delete(_ accomplishment: AccomplishmentItem) throws {}
-
-    func insert(items newItems: [AccomplishmentItem]) throws {
-        if insertThrows { throw BackupTestError.generic }
-        lastInserted.append(contentsOf: newItems)
-        items.append(contentsOf: newItems)
-    }
-
-    func updateText(id: String, text: String) throws {
-        lastTextUpdate = (id, text)
-    }
-}
-
-enum BackupTestError: Error { case generic }
 
 /// Generates real (tiny) image bytes so photo validation can be exercised.
 enum TestImages {

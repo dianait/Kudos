@@ -103,7 +103,7 @@ private final class MockExportBackupUseCase: ExportBackupUseCaseProtocol {
     }
 
     func execute() async throws -> Data {
-        if shouldThrow { throw BackupTestError.generic }
+        if shouldThrow { throw TestError.generic }
         return result
     }
 }

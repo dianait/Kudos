@@ -9,12 +9,12 @@ struct MainViewModelTests {
     private func makeSUT(
         saveUseCase: MockSaveAccomplishmentUseCase? = nil,
         editUseCase: MockEditAccomplishmentUseCase? = nil,
-        repository: MockAccomplishmentRepository? = nil
+        repository: FakeAccomplishmentRepository? = nil
     ) -> MainViewModel {
         MainViewModel(
             saveAccomplishmentUseCase: saveUseCase ?? MockSaveAccomplishmentUseCase(),
             editAccomplishmentUseCase: editUseCase ?? MockEditAccomplishmentUseCase(),
-            repository: repository ?? MockAccomplishmentRepository()
+            repository: repository ?? FakeAccomplishmentRepository()
         )
     }
 
@@ -191,7 +191,7 @@ struct MainViewModelTests {
 
     @Test("delete calls repository and reloads accomplishments")
     func deleteDelegatesAndReloads() {
-        let repository = MockAccomplishmentRepository(items: [makeItem()])
+        let repository = FakeAccomplishmentRepository(items: [makeItem()])
         let sut = makeSUT(repository: repository)
 
         sut.delete(makeItem())
@@ -292,35 +292,3 @@ private final class MockEditAccomplishmentUseCase: EditAccomplishmentUseCaseProt
         lastText = newText
     }
 }
-
-@MainActor
-private final class MockAccomplishmentRepository: AccomplishmentRepositoryProtocol {
-    private let items: [AccomplishmentItem]
-    private let fetchThrows: Bool
-    private let deleteThrows: Bool
-    var deleteCallCount = 0
-
-    init(items: [AccomplishmentItem] = [], fetchThrows: Bool = false, deleteThrows: Bool = false) {
-        self.items = items
-        self.fetchThrows = fetchThrows
-        self.deleteThrows = deleteThrows
-    }
-
-    func save(_ accomplishment: NewAccomplishment) throws {}
-
-    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] {
-        if fetchThrows { throw TestError.generic }
-        return items
-    }
-
-    func delete(_ accomplishment: AccomplishmentItem) throws {
-        if deleteThrows { throw TestError.generic }
-        deleteCallCount += 1
-    }
-
-    func insert(items: [AccomplishmentItem]) throws {}
-
-    func updateText(id: String, text: String) throws {}
-}
-
-private enum TestError: Error { case generic }

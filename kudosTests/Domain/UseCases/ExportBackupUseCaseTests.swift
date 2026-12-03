@@ -15,7 +15,7 @@ struct ExportBackupUseCaseTests {
             colorHex: "#FFCC00",
             photoData: nil
         )
-        let repository = BackupSpyRepository(items: [item])
+        let repository = FakeAccomplishmentRepository(items: [item])
         let frozenDate = Date(timeIntervalSince1970: 1_800_000_000)
         let sut = ExportBackupUseCase(
             repository: repository,
@@ -42,7 +42,7 @@ struct ExportBackupUseCaseTests {
             colorHex: "#FF0000",
             photoData: photo
         )
-        let sut = ExportBackupUseCase(repository: BackupSpyRepository(items: [item]))
+        let sut = ExportBackupUseCase(repository: FakeAccomplishmentRepository(items: [item]))
 
         let data = try await sut.execute()
         let decoded = try decodeBackup(data)
@@ -52,7 +52,7 @@ struct ExportBackupUseCaseTests {
 
     @Test("execute with empty repository returns empty accomplishments array")
     func emptyRepository() async throws {
-        let sut = ExportBackupUseCase(repository: BackupSpyRepository(items: []))
+        let sut = ExportBackupUseCase(repository: FakeAccomplishmentRepository(items: []))
 
         let data = try await sut.execute()
         let decoded = try decodeBackup(data)
@@ -62,7 +62,7 @@ struct ExportBackupUseCaseTests {
 
     @Test("execute propagates repository fetch errors")
     func propagatesFetchError() async {
-        let sut = ExportBackupUseCase(repository: BackupSpyRepository(fetchThrows: true))
+        let sut = ExportBackupUseCase(repository: FakeAccomplishmentRepository(fetchThrows: true))
 
         await #expect(throws: (any Error).self) {
             try await sut.execute()

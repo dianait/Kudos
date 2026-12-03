@@ -8,7 +8,7 @@ struct EditAccomplishmentUseCaseTests {
 
     @Test("updates trimmed text of a text kudo")
     func updatesTrimmedText() throws {
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
         let sut = EditAccomplishmentUseCase(repository: repository)
 
         try sut.execute(item: makeItem(id: "a"), newText: "  Nuevo texto \n")
@@ -19,7 +19,7 @@ struct EditAccomplishmentUseCaseTests {
 
     @Test("rejects empty text on a text-only kudo")
     func rejectsEmptyTextWithoutPhoto() {
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
         let sut = EditAccomplishmentUseCase(repository: repository)
 
         #expect(throws: ValidationError.emptyText) {
@@ -30,7 +30,7 @@ struct EditAccomplishmentUseCaseTests {
 
     @Test("allows clearing the caption of a photo kudo")
     func allowsEmptyCaptionWithPhoto() throws {
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
         let sut = EditAccomplishmentUseCase(repository: repository)
 
         try sut.execute(item: makeItem(id: "p", photo: Data([0x01])), newText: "  ")
@@ -40,7 +40,7 @@ struct EditAccomplishmentUseCaseTests {
 
     @Test("rejects text over the limit", arguments: [false, true])
     func rejectsTooLongText(hasPhoto: Bool) {
-        let repository = BackupSpyRepository(items: [])
+        let repository = FakeAccomplishmentRepository(items: [])
         let sut = EditAccomplishmentUseCase(repository: repository)
         let tooLong = String(repeating: "a", count: AccomplishmentValidator.maxTextLength + 1)
 

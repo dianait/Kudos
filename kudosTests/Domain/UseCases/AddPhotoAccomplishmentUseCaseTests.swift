@@ -10,12 +10,12 @@ struct AddPhotoAccomplishmentUseCaseTests {
 
     @Test("Saves photo data with nil text when no caption provided")
     func savesPhotoWithNilCaption() throws {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddPhotoAccomplishmentUseCase(repository: repository)
 
         try sut.execute(photoData: samplePhoto, caption: nil)
 
-        let saved = try #require(repository.savedAccomplishment)
+        let saved = try #require(repository.lastSaved)
         #expect(saved.photoData == samplePhoto)
         #expect(saved.text == nil)
         #expect(AccomplishmentColor.availableColorStrings.contains(saved.color))
@@ -23,37 +23,37 @@ struct AddPhotoAccomplishmentUseCaseTests {
 
     @Test("Saves photo with trimmed caption as text")
     func savesPhotoWithTrimmedCaption() throws {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddPhotoAccomplishmentUseCase(repository: repository)
 
         try sut.execute(photoData: samplePhoto, caption: "  Mi foto  ")
 
-        #expect(repository.savedAccomplishment?.text == "Mi foto")
+        #expect(repository.lastSaved?.text == "Mi foto")
     }
 
     @Test("Treats whitespace-only caption as nil text")
     func treatsWhitespaceCaptionAsNil() throws {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddPhotoAccomplishmentUseCase(repository: repository)
 
         try sut.execute(photoData: samplePhoto, caption: "   ")
 
-        #expect(repository.savedAccomplishment?.text == nil)
+        #expect(repository.lastSaved?.text == nil)
     }
 
     @Test("Treats empty caption as nil text")
     func treatsEmptyCaptionAsNil() throws {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddPhotoAccomplishmentUseCase(repository: repository)
 
         try sut.execute(photoData: samplePhoto, caption: "")
 
-        #expect(repository.savedAccomplishment?.text == nil)
+        #expect(repository.lastSaved?.text == nil)
     }
 
     @Test("Throws textTooLong when caption exceeds max characters")
     func throwsTextTooLongWhenCaptionExceedsMax() {
-        let sut = AddPhotoAccomplishmentUseCase(repository: SpyAccomplishmentRepository())
+        let sut = AddPhotoAccomplishmentUseCase(repository: FakeAccomplishmentRepository())
         let longCaption = String(repeating: "a", count: Limits.maxCharacters + 1)
 
         #expect(throws: ValidationError.textTooLong(maxLength: Limits.maxCharacters)) {
@@ -63,26 +63,12 @@ struct AddPhotoAccomplishmentUseCaseTests {
 
     @Test("Does not save when caption validation fails")
     func doesNotSaveWhenValidationFails() {
-        let repository = SpyAccomplishmentRepository()
+        let repository = FakeAccomplishmentRepository()
         let sut = AddPhotoAccomplishmentUseCase(repository: repository)
         let longCaption = String(repeating: "a", count: Limits.maxCharacters + 1)
 
         try? sut.execute(photoData: samplePhoto, caption: longCaption)
 
-        #expect(repository.savedAccomplishment == nil)
+        #expect(repository.lastSaved == nil)
     }
-}
-
-private final class SpyAccomplishmentRepository: AccomplishmentRepositoryProtocol {
-    var savedAccomplishment: NewAccomplishment?
-
-    func save(_ accomplishment: NewAccomplishment) throws {
-        savedAccomplishment = accomplishment
-    }
-
-    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] { [] }
-    func delete(_ accomplishment: AccomplishmentItem) throws {}
-    func insert(items: [AccomplishmentItem]) throws {}
-
-    func updateText(id: String, text: String) throws {}
 }

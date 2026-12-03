@@ -115,5 +115,3 @@ private final class MockAddPhotoAccomplishmentUseCase: AddPhotoAccomplishmentUse
         lastCaption = caption
     }
 }
-
-private enum TestError: Error { case generic }

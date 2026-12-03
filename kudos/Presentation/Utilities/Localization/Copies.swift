@@ -241,6 +241,7 @@ enum Copies {
         static var library: String { "camera_library".localized }
         static var libraryLabel: String { "camera_library_label".localized }
         static var photoLoadFailed: String { "camera_photo_load_failed".localized }
+        static var illustration: String { "camera_illustration".localized }
     }
     
     enum Dictation {

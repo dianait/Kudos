@@ -1,3 +1,4 @@
+import ImagePlayground
 import PhotosUI
 import SwiftUI
 
@@ -13,6 +14,8 @@ struct StickiesViewOverview: View {
     @State private var wasTruncated: Bool = false
     @State private var libraryItem: PhotosPickerItem?
     @State private var showsLibrary = false
+    @State private var showsIllustration = false
+    @Environment(\.supportsImagePlayground) private var supportsImagePlayground
     /// Created on first appearance; reset after every save or cancel.
     @State private var dictation: DictationViewModel?
     private let maxCharacters: Int = Limits.maxCharacters
@@ -107,6 +110,20 @@ struct StickiesViewOverview: View {
             }
         }
         .photosPicker(isPresented: $showsLibrary, selection: $libraryItem, matching: .images)
+        .imagePlaygroundSheet(
+            isPresented: $showsIllustration,
+            concept: String(viewModel.text.prefix(Limits.maxCharacters))
+        ) { url in
+            Task {
+                // Same path as a library photo: downsized and stripped by `photoPicked`.
+                if let data = try? Data(contentsOf: url) {
+                    await viewModel.photoPicked(data)
+                } else {
+                    viewModel.errorMessage = Copies.Camera.photoLoadFailed
+                }
+                try? FileManager.default.removeItem(at: url)
+            }
+        }
         .onAppear(perform: setUpDictation)
         .onDisappear { dictation?.reset() }
         .onChange(of: libraryItem) { _, item in
@@ -309,6 +326,12 @@ struct StickiesViewOverview: View {
             Button(Copies.Camera.library, systemImage: Icon.photoLibrary.rawValue) {
                 responseIsFocussed = false
                 showsLibrary = true
+            }
+            if supportsImagePlayground {
+                Button(Copies.Camera.illustration, systemImage: Icon.illustration.rawValue) {
+                    responseIsFocussed = false
+                    showsIllustration = true
+                }
             }
         } label: {
             Image(systemName: Icon.camera.rawValue)

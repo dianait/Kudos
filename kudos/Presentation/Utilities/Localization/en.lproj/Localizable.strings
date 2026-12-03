@@ -135,6 +135,7 @@
 "camera_library" = "Library";
 "camera_library_label" = "Choose a photo from your library";
 "camera_photo_load_failed" = "That photo could not be used. Try another one.";
+"camera_illustration" = "Create illustration";
 
 // Validation Errors - Photo
 "validation_error_empty_photo" = "Photo cannot be empty";

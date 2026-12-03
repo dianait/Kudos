@@ -4,90 +4,48 @@
 
 ![Kudos Header](public/header.webp)
 
-Una app iOS para guardar y celebrar tus logros personales como notas adhesivas digitales.
+Un tarro para tus logros. Escribe cada victoria en una nota adhesiva, échala al tarro y vuelve a mirar todo lo que has conseguido cuando lo necesites.
 
 🌐 [dianait.blog/kudos](https://dianait.blog/kudos)
 
-## ✨ Características
+## Qué hace
 
-- **Guardar logros**: Crea notas adhesivas con tus logros y victorias personales
-- **Contador visual**: Ve cuántos logros has guardado en tu colección
-- **Animaciones de celebración**: Confetti animado al guardar un nuevo logro
-- **Carrusel de logros**: Navega por todos tus logros con un gesto de deslizamiento
-- **Borrar desde el carrusel**: Elimina logros directamente sin entrar al detalle
-- **Fotos**: Adjunta una foto a cualquier logro
-- **Multiidioma**: Español e inglés con cambio en tiempo real
-- **Privacidad total**: Todos los datos se almacenan localmente, nada sale de tu teléfono
-- **Accesibilidad**: Soporte completo de VoiceOver con etiquetas y pistas localizadas
+- **Escribe o dicta un logro.** Escribe en el sticky, o pulsa 🎤 y dilo: las palabras aparecen mientras hablas.
+- **Ponle chispa ✨.** Con Apple Intelligence, reescribe el logro en cuatro niveles: *Tal cual*, *Un toque*, *Con chispa*, *A tope*. *Tal cual* siempre devuelve tus palabras originales.
+- **Añade una foto.** Hazla o elígela de la galería; el texto queda como pie de foto.
+- **Vuelve a mirarlos.** Toca el tarro para pasar tus logros, filtrados por año. Abre uno para editar el texto, compartirlo como imagen o borrarlo.
+- **En todos tus dispositivos.** Los logros se sincronizan con tu iCloud.
+- **Widget.** Un logro del día en la pantalla de inicio (pequeño y mediano).
+- **Siri y Atajos.** "Add a kudo in Kudos" guarda uno sin abrir la app.
+- **Recordatorio semanal.** Opcional, los domingos a las 19:00. Al tocarlo se abre el editor.
+- **Copias de seguridad.** Exporta todos tus logros a un archivo y vuelve a importarlos.
+- **Español e inglés**, se cambia dentro de la app. Compatible con VoiceOver.
 
-## 📖 Cómo usar
+## Cómo funciona
 
-1. **Añadir un logro**: Toca la nota adhesiva en la pantalla principal, escribe tu logro y pulsa Guardar o desliza hacia arriba
-2. **Ver tus logros**: Toca el contador en la parte superior para abrir el carrusel, desliza para navegar
-3. **Borrar un logro**: Toca el icono de papelera en la nota activa del carrusel
-4. **Cambiar idioma**: Ajustes → selecciona tu idioma preferido
+- **Datos:** los logros se guardan en el iPhone con SwiftData, en un almacén compartido con el widget (App Group), y se sincronizan con tu base de datos **privada** de iCloud. Sin iCloud, la app sigue funcionando sin sincronizar.
+- **Dictado:** la voz se pasa a texto en el iPhone (`SpeechAnalyzer`). El audio nunca se guarda. La primera vez, iOS puede descargar el modelo de voz de tu idioma.
+- **Chispa ✨:** usa el modelo de Apple en el dispositivo (Foundation Models). El texto no sale del iPhone. Se oculta si Apple Intelligence está desactivado.
+- **Widget:** lee el mismo almacén y elige un logro al día: el mismo todo el día, uno nuevo tras la medianoche.
+- **Siri:** el atajo guarda con las mismas reglas que el editor (140 caracteres como máximo).
 
-## 🏗️ Arquitectura
+## Privacidad
 
-Kudos está construida con **Clean Architecture** y **MVVM**, respetando estrictamente la regla de dependencias: el Domain no tiene dependencias externas.
+Sin analíticas, sin rastreo, sin servidores propios. Tus logros viven en tus dispositivos y en tu propia cuenta de iCloud.
 
-```
-kudos/
-├── Domain/
-│   ├── Models/              # AccomplishmentItem, NewAccomplishment
-│   ├── Protocols/           # Contratos de casos de uso y repositorio
-│   ├── useCases/            # Add/AddPhoto/Save accomplishment, Export/ImportBackup
-│   └── Utilities/           # Validators, PhotoSanitizer (fotos importadas)
-├── Data/
-│   ├── Entities/            # AccomplishmentEntity (@Model, SwiftData)
-│   └── Repositories/        # AccomplishmentRepository (implementación SwiftData)
-├── Presentation/
-│   ├── Main/                # MainView + MainViewModel
-│   ├── Carousel/            # CarouselView, AccomplishmentDetailView
-│   ├── Stickies/            # StickyView y subcomponentes
-│   ├── Settings/            # SettingsView, AppSettings, copia de seguridad
-│   ├── Onboarding/          # OnboardingView + ViewModel
-│   ├── AboutMe/             # AboutView
-│   ├── Error/               # ErrorView
-│   └── Utilities/
-│       ├── Constants/       # Dimensions, Space, Timing, Icon, etc.
-│       ├── Helpers/         # Cámara, ImageDownsampler, colores
-│       ├── Localization/    # Copies, A11y, LocalizationManager
-│       └── Confetti/        # Componentes de animación de celebración
-└── Dependencies/
-    └── AppFactory.swift     # Inyección de dependencias
+## Requisitos
+
+iOS 26 o posterior. La chispa ✨ necesita un iPhone con Apple Intelligence.
+
+## Para desarrolladores
+
+```sh
+scripts/test.sh            # tests unitarios en un simulador
+scripts/install-device.sh  # compila e instala en tu iPhone
+scripts/testflight.sh      # tests, build + 1, subida a TestFlight
 ```
 
-### Stack técnico
-
-| | |
-|---|---|
-| Lenguaje | Swift 6 |
-| UI | SwiftUI |
-| Persistencia | SwiftData |
-| iOS mínimo | 26.0 |
-| Xcode | 26.0+ |
-| Concurrencia | Swift 6, strict concurrency complete |
-
-### Patrones clave
-
-- **Clean Architecture**: Domain → Data → Presentation, regla de dependencias aplicada
-- **MVVM**: `MainViewModel` gestiona el estado de presentación
-- **DI basada en protocolos**: Casos de uso y repositorio inyectados via protocolos; el ViewModel llama al repositorio directamente para fetch/delete simples (sin caso de uso cuando no hay lógica de negocio)
-- **Capa de validación**: `AccomplishmentValidator` en Domain, no en las vistas
-- **Localización**: Enums `Copies` y `A11y` con extensión `.localized`, cambio de idioma en tiempo real
-- **Concurrencia Swift 6**: todos los tipos con aislamiento explícito (`@MainActor` en ViewModels, casos de uso y repositorio); compresión de imagen ejecutada en background
-
-## 🔒 Privacidad
-
-Todos los datos viven en tu dispositivo. Sin analíticas, sin servidores externos, sin tracking.
-
-## 🧪 Tests
-
-```bash
-xcodebuild test -project kudos.xcodeproj -scheme kudosTests -destination 'platform=iOS Simulator,name=iPhone 17'
-xcodebuild test -project kudos.xcodeproj -scheme kudosUITests -destination 'platform=iOS Simulator,name=iPhone 17'
-```
+Detalles y configuración inicial en [scripts/README.md](scripts/README.md).
 
 ## 👤 Autora
 

@@ -56,6 +56,12 @@ enum A11y {
         static let saveButtonIdentifier = "Save Button"
     }
     
+    enum Recap {
+        static let button = "Recap Button"
+        static let periodPicker = "Recap Period Picker"
+        static let text = "Recap Text"
+    }
+
     enum CarouselView {
         static var label: String { "carousel_view_label".localized }
         static var hint: String { "carousel_view_hint".localized }

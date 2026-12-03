@@ -72,7 +72,7 @@ struct SettingsView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Color("MainBackground"))
-        .task {
+        .task(id: languageManager.currentLanguage) {
             if appSettings.weeklyReminderEnabled {
                 await WeeklyReminder.refreshIfAuthorized()
             }

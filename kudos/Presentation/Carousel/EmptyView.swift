@@ -14,14 +14,11 @@ struct EmptyStateView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            VStack(alignment: .center) {
-                Spacer()
-
+            // Scrolls at large text sizes; centred when it fits.
+            ScrollView {
                 cardView(width: min(geometry.size.width * Dimensions.emptyStateCardWidthRatio, Dimensions.emptyStateCardMaxWidth))
-                Spacer()
+                    .frame(maxWidth: .infinity, minHeight: geometry.size.height)
             }
-           
-            .frame(maxWidth: .infinity)
             .background(Color("MainBackground"))
         }
     }
@@ -66,13 +63,13 @@ struct EmptyStateView: View {
                 .accessibilityHidden(true)
 
             Text(Copies.Carousel.EmptyState.title)
-                .font(.system(size: CGFloat(Size.large.rawValue), weight: .bold))
+                .font(.title2.bold())
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
 
             Text(Copies.Carousel.EmptyState.description)
-                .font(.system(size: CGFloat(Size.medium.rawValue)))
+                .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.9))
                 .padding(.horizontal, CGFloat(Size.extraSmall.rawValue))
@@ -92,12 +89,12 @@ struct EmptyStateView: View {
     private func benefitRow(icon: String, text: String) -> some View {
         HStack(spacing: CGFloat(Size.small.rawValue)) {
             Image(systemName: icon)
-                .font(.system(size: CGFloat(Size.extraSmall.rawValue), weight: .semibold))
+                .font(.caption2.weight(.semibold))
                 .foregroundStyle(.white)
                 .accessibilityHidden(true)
 
             Text(text)
-                .font(.system(size: CGFloat(Size.mediumSmall.rawValue)))
+                .font(.callout)
                 .foregroundStyle(.white.opacity(0.95))
         }
     }
@@ -106,7 +103,7 @@ struct EmptyStateView: View {
         Button(action: { onAddNew?(); dismiss() }) {
             HStack {
                 Image(systemName: Icon.plus.rawValue)
-                    .font(.system(size: CGFloat(Size.mediumLarge.rawValue)))
+                    .font(.title3)
 
                 Text(Copies.Carousel.EmptyState.addNewButton)
                     .fontWeight(.bold)

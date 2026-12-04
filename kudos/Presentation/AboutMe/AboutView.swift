@@ -33,10 +33,7 @@ struct Headline: View {
         HStack {
             VStack(alignment: .leading, spacing: Space.small) {
                 Text(Copies.AboutMe.title)
-                    .font(.system(
-                        size: CGFloat(Size.extraLarge.rawValue),
-                        design: .rounded
-                    ))
+                    .font(.system(.largeTitle, design: .rounded))
                     .foregroundStyle(Color("OrangeText"))
                     .accessibilityIdentifier(A11y.MainView.titleIdentifier)
                     .accessibilityAddTraits(.isHeader)

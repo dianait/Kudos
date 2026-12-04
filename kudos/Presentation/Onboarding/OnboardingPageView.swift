@@ -23,14 +23,14 @@ struct OnboardingPageView: View {
 
             VStack(spacing: Space.small) {
                 Text(page.titleKey.localized)
-                    .font(.system(size: CGFloat(Size.extraLarge.rawValue), weight: .bold))
+                    .font(.largeTitle.bold())
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Color("TextColor"))
                     .accessibilityAddTraits(.isHeader)
 
                 if let subtitleKey = page.subtitleKey {
                     Text(subtitleKey.localized)
-                        .font(.system(size: CGFloat(Size.medium.rawValue)))
+                        .font(.body)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(Color("TextColor").opacity(0.75))
                         .padding(.horizontal, Space.medium)

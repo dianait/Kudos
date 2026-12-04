@@ -215,6 +215,15 @@
 "dictation_error_failed" = "No se ha podido escuchar. Prueba otra vez.";
 "dictation_nothing_heard" = "No he oído nada. ¿Lo intentamos otra vez?";
 
+"area_work" = "Trabajo";
+"area_health" = "Salud";
+"area_learning" = "Aprendizaje";
+"area_people" = "Personas";
+"area_creativity" = "Creatividad";
+"area_other" = "Otros";
+"area_none" = "Sin área";
+"area_menu_label" = "Área";
+"carousel_area_filter_label" = "Filtrar por área";
 "recap_title" = "Resumen";
 "recap_button" = "Resumen";
 "recap_period_label" = "Periodo";

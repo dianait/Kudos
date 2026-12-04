@@ -57,13 +57,49 @@ enum KudosSchemaV2: VersionedSchema {
     }
 }
 
-typealias AccomplishmentEntity = KudosSchemaV2.AccomplishmentEntity
+/// Adds the optional `areaRaw` (a `KudoArea` raw value). Optional with no
+/// default needed, so CloudKit accepts it and V2 data migrates untouched.
+enum KudosSchemaV3: VersionedSchema {
+    static var versionIdentifier: Schema.Version { Schema.Version(3, 0, 0) }
+    static var models: [any PersistentModel.Type] { [AccomplishmentEntity.self] }
+
+    @Model
+    final class AccomplishmentEntity {
+        var id: String = UUID().uuidString
+        var date: Date = Date.now
+        var text: String = ""
+        var colorHex: String = "yellow"
+        @Attribute(.externalStorage) var photoData: Data?
+        var areaRaw: String?
+
+        init(
+            id: String = UUID().uuidString,
+            date: Date,
+            text: String,
+            colorHex: String,
+            photoData: Data?,
+            areaRaw: String? = nil
+        ) {
+            self.id = id
+            self.date = date
+            self.text = text
+            self.colorHex = colorHex
+            self.photoData = photoData
+            self.areaRaw = areaRaw
+        }
+    }
+}
+
+typealias AccomplishmentEntity = KudosSchemaV3.AccomplishmentEntity
 
 enum KudosMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [KudosSchemaV1.self, KudosSchemaV2.self] }
+    static var schemas: [any VersionedSchema.Type] { [KudosSchemaV1.self, KudosSchemaV2.self, KudosSchemaV3.self] }
 
-    /// Only constraints and storage change, no data is transformed.
+    /// Only constraints, storage and a new optional field change, no data is transformed.
     static var stages: [MigrationStage] {
-        [.lightweight(fromVersion: KudosSchemaV1.self, toVersion: KudosSchemaV2.self)]
+        [
+            .lightweight(fromVersion: KudosSchemaV1.self, toVersion: KudosSchemaV2.self),
+            .lightweight(fromVersion: KudosSchemaV2.self, toVersion: KudosSchemaV3.self)
+        ]
     }
 }

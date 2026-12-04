@@ -15,6 +15,8 @@ struct AccomplishmentBackup: Codable, Equatable {
     let text: String
     let colorHex: String
     let photoBase64: String?
+    /// Optional: backups made before areas existed have no such key.
+    let area: String?
 }
 
 extension AccomplishmentItem {
@@ -24,7 +26,8 @@ extension AccomplishmentItem {
             date: date,
             text: text,
             colorHex: colorHex,
-            photoBase64: photoData?.base64EncodedString()
+            photoBase64: photoData?.base64EncodedString(),
+            area: area?.rawValue
         )
     }
 }

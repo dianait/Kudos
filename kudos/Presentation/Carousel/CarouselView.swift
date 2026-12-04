@@ -5,10 +5,15 @@ struct CarouselView: View {
     let onDelete: (AccomplishmentItem) -> Void
     var onEdit: ((AccomplishmentItem, String) -> Bool)? = nil
     var onAddNew: (() -> Void)? = nil
+    /// Manual area change; nil hides the menu (no Apple Intelligence).
+    var onSetArea: ((AccomplishmentItem, KudoArea?) -> Void)? = nil
+    /// Shown only when Apple Intelligence is ready and some kudo has an area.
+    var showsAreaFilter: Bool = false
     /// Set from outside (Siri, Shortcuts) to show one kudo; cleared once shown.
     var openKudoId: Binding<String?> = .constant(nil)
 
     @State private var selectedYear: Int? = nil
+    @State private var selectedArea: KudoArea? = nil
     @State private var recapYear: Int?
     private let recapGenerator = RecapGenerator(
         writer: OnDeviceRecapWriter(),
@@ -46,11 +51,23 @@ struct CarouselView: View {
         accomplishments.filter { Calendar.current.component(.year, from: $0.date) == year }.count
     }
 
+    private var availableAreas: [KudoArea] {
+        let used = Set(accomplishments.compactMap(\.area))
+        return KudoArea.allCases.filter(used.contains)
+    }
+
+    private func count(for area: KudoArea) -> Int {
+        accomplishments.filter { $0.area == area }.count
+    }
+
+    private func matches(_ item: AccomplishmentItem, year: Int?, area: KudoArea?) -> Bool {
+        if let year, Calendar.current.component(.year, from: item.date) != year { return false }
+        if let area, item.area != area { return false }
+        return true
+    }
+
     private var filteredAccomplishments: [AccomplishmentItem] {
-        guard let year = selectedYear else { return accomplishments }
-        return accomplishments.filter {
-            Calendar.current.component(.year, from: $0.date) == year
-        }
+        accomplishments.filter { matches($0, year: selectedYear, area: selectedArea) }
     }
 
     private var visibleRange: Range<Int> {
@@ -66,6 +83,10 @@ struct CarouselView: View {
             guard index < filteredAccomplishments.count else { return nil }
             return (index, filteredAccomplishments[index])
         }
+    }
+
+    private var showsAreaPicker: Bool {
+        showsAreaFilter && !accomplishments.isEmpty && !availableAreas.isEmpty
     }
 
     var body: some View {
@@ -95,6 +116,19 @@ struct CarouselView: View {
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
                 .padding(.top, Space.small)
+                .padding(.bottom, showsAreaPicker ? Space.small : Space.medium)
+            }
+
+            if showsAreaPicker {
+                Picker(A11y.CarouselView.areaFilterLabel, selection: $selectedArea) {
+                    Text(Copies.CarouselFilter.all).tag(KudoArea?.none)
+                    ForEach(availableAreas, id: \.self) { area in
+                        Text("\(Copies.Area.title(area)) (\(count(for: area)))").tag(KudoArea?.some(area))
+                    }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("carousel_area_filter")
+                .padding(.horizontal)
                 .padding(.bottom, Space.medium)
             }
 
@@ -130,23 +164,25 @@ struct CarouselView: View {
             }
         }
         .navigationDestination(item: $selectedItem) { item in
-            AccomplishmentDetailView(accomplishment: item, onDelete: onDelete, onEdit: onEdit)
+            AccomplishmentDetailView(accomplishment: item, onDelete: onDelete, onEdit: onEdit, onSetArea: onSetArea)
         }
         .onChange(of: selectedYear) { _, _ in
+            currentIndex = 0
+        }
+        .onChange(of: selectedArea) { _, _ in
             currentIndex = 0
         }
         .onChange(of: accomplishments) { _, newItems in
             if let selectedItem, !newItems.contains(where: { $0.id == selectedItem.id }) {
                 self.selectedItem = nil
             }
-            let newFiltered = selectedYear.map { year in
-                newItems.filter { Calendar.current.component(.year, from: $0.date) == year }
-            } ?? newItems
+            let newFiltered = newItems.filter { matches($0, year: selectedYear, area: selectedArea) }
             // Deleting the last kudo of the filtered year would leave the
             // picker on a year that no longer exists and show the empty state
             // while other years still have kudos: fall back to "All".
-            if selectedYear != nil, newFiltered.isEmpty, !newItems.isEmpty {
+            if (selectedYear != nil || selectedArea != nil), newFiltered.isEmpty, !newItems.isEmpty {
                 selectedYear = nil
+                selectedArea = nil
                 return
             }
             currentIndex = min(currentIndex, max(0, newFiltered.count - 1))

@@ -28,6 +28,8 @@ struct ContentView: View {
                                 onDelete: { item in viewModel.delete(item) },
                                 onEdit: { item, text in viewModel.edit(item, newText: text) },
                                 onAddNew: { selectedTab = 0 },
+                                onSetArea: viewModel.canTagAreas ? { item, area in viewModel.setArea(area, for: item) } : nil,
+                                showsAreaFilter: viewModel.canTagAreas,
                                 openKudoId: $openKudoId
                             )
                             .navigationTitle(Copies.carouselTab)
@@ -61,6 +63,7 @@ struct ContentView: View {
             viewModel = vm
             openEditorIfReminderTapped()
             openKudoIfRequested()
+            await vm.tagAreas()
         }
         .onChange(of: ReminderTapHandler.shared.opensEditor) {
             openEditorIfReminderTapped()
@@ -77,6 +80,7 @@ struct ContentView: View {
             switch phase {
             case .active:
                 viewModel?.loadAccomplishments()
+                Task { await viewModel?.tagAreas() }
             case .background:
                 WidgetCenter.shared.reloadAllTimelines()
                 refreshWeeklyReminder()

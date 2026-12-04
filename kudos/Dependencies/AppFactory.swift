@@ -9,7 +9,8 @@ enum AppFactory {
         return MainViewModel(
             addAccomplishmentUseCase: AddAccomplishmentUseCase(repository: repository),
             editAccomplishmentUseCase: EditAccomplishmentUseCase(repository: repository),
-            repository: repository
+            repository: repository,
+            tagAreaUseCase: TagAccomplishmentAreaUseCase(repository: repository, tagger: OnDeviceAreaTagger())
         )
     }
 

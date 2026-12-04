@@ -13,7 +13,7 @@ enum KudosStore {
     /// Whether the app's store opened with iCloud sync (false after the fallback).
     static var isCloudKitActive: Bool { cloudKitActive.withLock { $0 } }
 
-    static var schema: Schema { Schema(versionedSchema: KudosSchemaV2.self) }
+    static var schema: Schema { Schema(versionedSchema: KudosSchemaV3.self) }
 
     /// The store before the widget existed: SwiftData's default location.
     static var legacyStoreURL: URL {

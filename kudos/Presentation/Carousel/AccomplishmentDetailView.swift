@@ -5,12 +5,16 @@ struct AccomplishmentDetailView: View {
     let onDelete: (AccomplishmentItem) -> Void
     /// Stores new text; returns false if it was rejected (error shown by the caller).
     var onEdit: ((AccomplishmentItem, String) -> Bool)? = nil
+    /// Manual area change; nil hides the menu (no Apple Intelligence).
+    var onSetArea: ((AccomplishmentItem, KudoArea?) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(LocalizationManager.self) private var languageManager
     @State private var showDeleteConfirmation = false
     @State private var photoImage: UIImage?
     @State private var editedText: String?
     @State private var isEditing = false
+    /// Area picked from this screen; the outer optional is "not changed here".
+    @State private var chosenArea: KudoArea??
     @State private var shareImage: Image?
 
     /// The kudo as currently shown, including an edit made from this screen.
@@ -20,7 +24,8 @@ struct AccomplishmentDetailView: View {
             date: accomplishment.date,
             text: editedText ?? accomplishment.text,
             colorHex: accomplishment.colorHex,
-            photoData: accomplishment.photoData
+            photoData: accomplishment.photoData,
+            area: chosenArea ?? accomplishment.area
         )
     }
 
@@ -76,6 +81,27 @@ struct AccomplishmentDetailView: View {
                     ) {
                         Label(Copies.AccomplishmentDetail.shareButton, systemImage: "square.and.arrow.up")
                     }
+                }
+            }
+            if let onSetArea {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Picker(Copies.Area.menuLabel, selection: Binding(
+                            get: { item.area },
+                            set: { newArea in
+                                chosenArea = .some(newArea)
+                                onSetArea(item, newArea)
+                            }
+                        )) {
+                            Text(Copies.Area.none).tag(KudoArea?.none)
+                            ForEach(KudoArea.allCases, id: \.self) { area in
+                                Text(Copies.Area.title(area)).tag(KudoArea?.some(area))
+                            }
+                        }
+                    } label: {
+                        Label(item.area.map(Copies.Area.title) ?? Copies.Area.menuLabel, systemImage: "tag")
+                    }
+                    .accessibilityIdentifier("detail_area_menu")
                 }
             }
             if onEdit != nil {

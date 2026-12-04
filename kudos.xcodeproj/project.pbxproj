@@ -35,6 +35,7 @@
 		501072102F94C6D700033106 /* AppFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5010720F2F94C6D400033106 /* AppFactory.swift */; };
 		501072132F94D68600033106 /* AccomplishmentItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501072122F94D68000033106 /* AccomplishmentItem.swift */; };
 		5013DD8B2F938A55007B9241 /* AddAccomplishmentUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5013DD8A2F938A4E007B9241 /* AddAccomplishmentUseCase.swift */; };
+		D2A100010000000000000001 /* TagAccomplishmentAreaUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A100010000000000000002 /* TagAccomplishmentAreaUseCase.swift */; };
 		5013DD8D2F938A96007B9241 /* SwiftDataAccomplishmentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5013DD8C2F938A92007B9241 /* SwiftDataAccomplishmentRepository.swift */; };
 		5013DD8F2F938BB0007B9241 /* NewAccomplishment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5013DD8E2F938BAA007B9241 /* NewAccomplishment.swift */; };
 		5013DD912F938D09007B9241 /* AccomplishmentValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5013DD902F938D09007B9241 /* AccomplishmentValidator.swift */; };
@@ -43,6 +44,7 @@
 		502ED54C2F943B240076B94F /* AccomplishmentRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502ED54B2F943B200076B94F /* AccomplishmentRepositoryProtocol.swift */; };
 		504E5A2D2F951666007468F4 /* Limits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504E5A172F951666007468F4 /* Limits.swift */; };
 		504E5A752F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504E5A742F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift */; };
+		D2A100020000000000000001 /* TagAccomplishmentAreaUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A100020000000000000002 /* TagAccomplishmentAreaUseCaseTests.swift */; };
 		504E5A772F951A50007468F4 /* AccomplishmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504E5A762F951A50007468F4 /* AccomplishmentTests.swift */; };
 		A0D17C00000000000000000A /* BackupViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D17C000000000000000009 /* BackupViewModelTests.swift */; };
 		504E5AB02F9521AD007468F4 /* MainViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504E5AAF2F9521AD007468F4 /* MainViewModelTests.swift */; };
@@ -132,6 +134,7 @@
 		5010720F2F94C6D400033106 /* AppFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFactory.swift; sourceTree = "<group>"; };
 		501072122F94D68000033106 /* AccomplishmentItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentItem.swift; sourceTree = "<group>"; };
 		5013DD8A2F938A4E007B9241 /* AddAccomplishmentUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAccomplishmentUseCase.swift; sourceTree = "<group>"; };
+		D2A100010000000000000002 /* TagAccomplishmentAreaUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagAccomplishmentAreaUseCase.swift; sourceTree = "<group>"; };
 		5013DD8C2F938A92007B9241 /* SwiftDataAccomplishmentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataAccomplishmentRepository.swift; sourceTree = "<group>"; };
 		5013DD8E2F938BAA007B9241 /* NewAccomplishment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewAccomplishment.swift; sourceTree = "<group>"; };
 		5013DD902F938D09007B9241 /* AccomplishmentValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentValidator.swift; sourceTree = "<group>"; };
@@ -140,6 +143,7 @@
 		502ED54B2F943B200076B94F /* AccomplishmentRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentRepositoryProtocol.swift; sourceTree = "<group>"; };
 		504E5A172F951666007468F4 /* Limits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Limits.swift; sourceTree = "<group>"; };
 		504E5A742F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAccomplishmentUseCaseTests.swift; sourceTree = "<group>"; };
+		D2A100020000000000000002 /* TagAccomplishmentAreaUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagAccomplishmentAreaUseCaseTests.swift; sourceTree = "<group>"; };
 		504E5A762F951A50007468F4 /* AccomplishmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentTests.swift; sourceTree = "<group>"; };
 		A0D17C000000000000000009 /* BackupViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupViewModelTests.swift; sourceTree = "<group>"; };
 		504E5AAF2F9521AD007468F4 /* MainViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModelTests.swift; sourceTree = "<group>"; };
@@ -431,6 +435,7 @@
 			isa = PBXGroup;
 			children = (
 				504E5A742F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift */,
+				D2A100020000000000000002 /* TagAccomplishmentAreaUseCaseTests.swift */,
 				50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */,
 				50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */,
 				A0D17C000000000000000007 /* EditAccomplishmentUseCaseTests.swift */,
@@ -489,6 +494,7 @@
 			isa = PBXGroup;
 			children = (
 				5013DD8A2F938A4E007B9241 /* AddAccomplishmentUseCase.swift */,
+				D2A100010000000000000002 /* TagAccomplishmentAreaUseCase.swift */,
 				50BAC0040000000000000002 /* ExportBackupUseCase.swift */,
 				50BAC0050000000000000002 /* ImportBackupUseCase.swift */,
 				A0D17C000000000000000005 /* EditAccomplishmentUseCase.swift */,
@@ -717,6 +723,7 @@
 				5013DD8F2F938BB0007B9241 /* NewAccomplishment.swift in Sources */,
 				1C10D0000000000000000004 /* ICloudSyncStatus.swift in Sources */,
 				5013DD8B2F938A55007B9241 /* AddAccomplishmentUseCase.swift in Sources */,
+				D2A100010000000000000001 /* TagAccomplishmentAreaUseCase.swift in Sources */,
 				1338C6DF2BB0A2BF0061FBEB /* Triangle.swift in Sources */,
 				502ED54C2F943B240076B94F /* AccomplishmentRepositoryProtocol.swift in Sources */,
 				1338C6E02BB0A2BF0061FBEB /* SlimRectangle.swift in Sources */,
@@ -740,6 +747,7 @@
 				4B1D9E0000000000000000A3 /* KudoSearchTests.swift in Sources */,
 				4B1D9E0000000000000000F2 /* KudoOfTheDayTests.swift in Sources */,
 				504E5A752F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift in Sources */,
+				D2A100020000000000000001 /* TagAccomplishmentAreaUseCaseTests.swift in Sources */,
 				1366E97C2D7DAC5A008FE4BE /* AccessibilityTextTests.swift in Sources */,
 				504E5A772F951A50007468F4 /* AccomplishmentTests.swift in Sources */,
 				504E5AB02F9521AD007468F4 /* MainViewModelTests.swift in Sources */,

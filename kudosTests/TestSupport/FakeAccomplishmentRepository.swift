@@ -57,6 +57,15 @@ final class FakeAccomplishmentRepository: AccomplishmentRepositoryProtocol {
         items.append(contentsOf: newItems)
     }
 
+    func updateArea(id: String, area: KudoArea?) throws {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+        let old = items[index]
+        items[index] = AccomplishmentItem(
+            id: old.id, date: old.date, text: old.text, colorHex: old.colorHex,
+            photoData: old.photoData, area: area
+        )
+    }
+
     func updateText(id: String, text: String) throws {
         lastTextUpdate = (id, text)
     }

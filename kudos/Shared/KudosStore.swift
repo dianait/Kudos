@@ -1,4 +1,5 @@
 import Foundation
+import os
 import SwiftData
 
 /// Where the kudos live and how each process opens them. Compiled into the app
@@ -6,6 +7,11 @@ import SwiftData
 enum KudosStore {
     static let appGroupID = "group.dev.dianait.kudosapp"
     static let cloudKitContainerID = "iCloud.dev.dianait.kudosapp"
+
+    private static let cloudKitActive = OSAllocatedUnfairLock(initialState: false)
+
+    /// Whether the app's store opened with iCloud sync (false after the fallback).
+    static var isCloudKitActive: Bool { cloudKitActive.withLock { $0 } }
 
     static var schema: Schema { Schema(versionedSchema: KudosSchemaV2.self) }
 
@@ -39,8 +45,11 @@ enum KudosStore {
             url = sharedURL
         }
         do {
-            return try makeContainer(url: url, cloudKitDatabase: .private(cloudKitContainerID))
+            let container = try makeContainer(url: url, cloudKitDatabase: .private(cloudKitContainerID))
+            cloudKitActive.withLock { $0 = true }
+            return container
         } catch {
+            cloudKitActive.withLock { $0 = false }
             print("iCloud sync unavailable, opening the store locally: \(error)")
             return try makeContainer(url: url, cloudKitDatabase: .none)
         }

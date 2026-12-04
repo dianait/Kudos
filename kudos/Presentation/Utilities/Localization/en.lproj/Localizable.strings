@@ -247,3 +247,7 @@
 "recap_empty" = "No kudos with text in this period";
 "recap_failed" = "The recap could not be written. Try again";
 "recap_close" = "Close";
+"settings_icloud_sync" = "iCloud sync";
+"settings_icloud_on" = "On";
+"settings_icloud_signed_out" = "Sign in to iCloud in Settings";
+"settings_icloud_unavailable" = "Not available right now";

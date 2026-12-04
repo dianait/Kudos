@@ -42,6 +42,14 @@ enum Copies {
         static var dataSectionFooter: String { "settings_data_section_footer".localized }
         static var exportBackup: String { "settings_export_backup".localized }
         static var importBackup: String { "settings_import_backup".localized }
+        static var icloudSync: String { "settings_icloud_sync".localized }
+        static func icloudStatus(_ status: ICloudSyncStatus) -> String {
+            switch status {
+            case .on: "settings_icloud_on".localized
+            case .signedOut: "settings_icloud_signed_out".localized
+            case .unavailable: "settings_icloud_unavailable".localized
+            }
+        }
     }
 
     enum Backup {

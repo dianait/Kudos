@@ -45,6 +45,10 @@ struct KudosJarView: View {
         .accessibilityElement()
         .accessibilityLabel(A11y.Jar.label(count: count))
         .accessibilityHint(A11y.Jar.hint)
+        // accessibilityElement() replaces the Button's element, which drops its
+        // button trait: VoiceOver did not say "button" and UI tests could not
+        // find the jar in app.buttons. Add it back.
+        .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(A11y.Jar.identifier)
         .minimumScaleFactor(0.8)
         .frame(minWidth: Space.extraLarge, minHeight: Space.extraLarge)

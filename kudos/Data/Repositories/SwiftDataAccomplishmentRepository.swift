@@ -15,11 +15,16 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
         try saveOrRollback()
     }
     
-    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] {
+    func fetchAllSortedByDateDescending(includingPhotos: Bool) throws -> [AccomplishmentItem] {
         let descriptor = FetchDescriptor<AccomplishmentEntity>(
             sortBy: [SortDescriptor(\.date, order: .reverse)])
         let entities = try modelContext.fetch(descriptor)
-        return entities.map { $0.toDomain() }
+        if includingPhotos { return entities.map { $0.toDomain() } }
+        // Asked in the query, so no photo file is opened.
+        let withPhoto = Set(try modelContext.fetch(
+            FetchDescriptor<AccomplishmentEntity>(predicate: #Predicate { $0.photoData != nil })
+        ).map(\.id))
+        return entities.map { $0.toDomain(hasPhoto: withPhoto.contains($0.id)) }
     }
     
     func delete(_ accomplishment: AccomplishmentItem) throws {

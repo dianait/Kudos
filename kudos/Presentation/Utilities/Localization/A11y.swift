@@ -87,11 +87,10 @@ enum A11y {
         static var label: String { "sticky_view_label".localized }
         static var photoOnly: String { "sticky_view_photo_only".localized }
         static var photoWithCaption: String { "sticky_view_photo_with_caption".localized }
-        static func dateLabel(date: Date) -> String {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .none
-            return "sticky_view_date_label".localized.replacingOccurrences(of: "{date}", with: formatter.string(from: date))
+        /// In the app's language, like the rest of what VoiceOver reads.
+        @MainActor static func dateLabel(date: Date) -> String {
+            let day = date.formatted(.dateTime.day().month().year().locale(LocalizationManager.shared.locale))
+            return "sticky_view_date_label".localized.replacingOccurrences(of: "{date}", with: day)
         }
     }
 }

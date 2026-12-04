@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import kudos
 
@@ -36,6 +37,13 @@ struct AccessibilityTextTests {
     func stickiesViewLabel(message: String, expected: String) {
         useSpanish()
         #expect(A11y.StickiesView.label(lastMessage: message) == expected)
+    }
+
+    @Test("Date label follows the app language, not the system's")
+    func dateLabelInAppLanguage() {
+        useSpanish()
+        let date = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 12, day: 4))!
+        #expect(A11y.StickyView.dateLabel(date: date).hasPrefix("Guardado el 4 dic"))
     }
 }
 }

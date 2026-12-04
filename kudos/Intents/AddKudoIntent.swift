@@ -36,5 +36,14 @@ struct KudosShortcuts: AppShortcutsProvider {
             shortTitle: "intent_add_kudo_title",
             systemImageName: "star.fill"
         )
+        AppShortcut(
+            intent: OpenKudoIntent(),
+            phrases: [
+                "Open a kudo in \(.applicationName)",
+                "Show a kudo in \(.applicationName)",
+            ],
+            shortTitle: "intent_open_kudo_title",
+            systemImageName: "rectangle.stack.fill"
+        )
     }
 }

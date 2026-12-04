@@ -9,6 +9,7 @@ struct AccomplishmentDetailView: View {
     var onSetArea: ((AccomplishmentItem, KudoArea?) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.modelContext) private var modelContext
     @Environment(LocalizationManager.self) private var languageManager
     @State private var showDeleteConfirmation = false
     @State private var photoImage: UIImage?
@@ -25,8 +26,9 @@ struct AccomplishmentDetailView: View {
             date: accomplishment.date,
             text: editedText ?? accomplishment.text,
             colorHex: accomplishment.colorHex,
-            photoData: accomplishment.photoData,
-            area: chosenArea ?? accomplishment.area
+            photoData: nil,
+            area: chosenArea ?? accomplishment.area,
+            hasPhoto: accomplishment.hasPhoto
         )
     }
 
@@ -135,9 +137,10 @@ struct AccomplishmentDetailView: View {
         } message: {
             Text(Copies.AccomplishmentDetail.deleteConfirmationMessage)
         }
-        .task(id: item.photoData) {
-            guard let data = item.photoData else { return }
-            photoImage = await ImageDownsampler.image(from: data, maxPixelSize: ImageDownsampler.detailPixelSize)
+        .task(id: item.id) {
+            guard item.hasPhoto else { return }
+            photoImage = await ImageDownsampler.image(
+                id: item.id, in: modelContext.container, maxPixelSize: ImageDownsampler.detailPixelSize)
         }
         // Re-render the share card when the text changes or the photo arrives.
         .task(id: "\(item.text)|\(photoImage != nil)|\(formattedDate)") {
@@ -163,6 +166,7 @@ struct AccomplishmentDetailView: View {
                 .shadow(color: Color.black.opacity(0.2), radius: 8, x: 0, y: 4)
                 .padding(.horizontal)
                 .padding(.top, Space.extraLarge)
+                .accessibilityLabel(A11y.StickyView.photoOnly)
         }
     }
 
@@ -210,6 +214,7 @@ struct AccomplishmentDetailView: View {
             Image(systemName: "calendar")
                 .font(.title2)
                 .foregroundStyle(.orange)
+                .accessibilityHidden(true)
             
             Text(Copies.AccomplishmentDetail.dateLabel)
                 .font(.caption)

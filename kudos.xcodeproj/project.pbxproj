@@ -10,6 +10,7 @@
 		4B1D9E000000000000000006 /* KudosWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4B1D9E000000000000000005 /* KudosWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4B1D9E000000000000000007 /* AccomplishmentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7961A1285D0067779E75F8 /* AccomplishmentColor.swift */; };
 		4B1D9E000000000000000009 /* KudosStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D9E000000000000000008 /* KudosStoreTests.swift */; };
+		4B1D9E0000000000000000A3 /* KudoSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D9E0000000000000000A2 /* KudoSearchTests.swift */; };
 		4B1D9E0000000000000000F2 /* KudoOfTheDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D9E0000000000000000F1 /* KudoOfTheDayTests.swift */; };
 		0BD0AAA0000000000000C002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD0AAA0000000000000C001 /* RootView.swift */; };
 		0BD0AAA0000000000000E002 /* OnboardingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD0AAA0000000000000E001 /* OnboardingViewModelTests.swift */; };
@@ -48,8 +49,6 @@
 		509F51B82F93C9860075353A /* ValidationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509F51A32F93C9860075353A /* ValidationError.swift */; };
 		56110374B5A974038BBA1CB2 /* AccomplishmentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7961A1285D0067779E75F8 /* AccomplishmentColor.swift */; };
 		50BAC0010000000000000001 /* AccomplishmentBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0010000000000000002 /* AccomplishmentBackup.swift */; };
-		50BAC0020000000000000001 /* ExportBackupUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0020000000000000002 /* ExportBackupUseCaseProtocol.swift */; };
-		50BAC0030000000000000001 /* ImportBackupUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0030000000000000002 /* ImportBackupUseCaseProtocol.swift */; };
 		50BAC0040000000000000001 /* ExportBackupUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0040000000000000002 /* ExportBackupUseCase.swift */; };
 		50BAC0050000000000000001 /* ImportBackupUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0050000000000000002 /* ImportBackupUseCase.swift */; };
 		50BAC0060000000000000001 /* ExportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */; };
@@ -102,6 +101,7 @@
 /* Begin PBXFileReference section */
 		4B1D9E000000000000000005 /* KudosWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KudosWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B1D9E000000000000000008 /* KudosStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KudosStoreTests.swift; sourceTree = "<group>"; };
+		4B1D9E0000000000000000A2 /* KudoSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KudoSearchTests.swift; sourceTree = "<group>"; };
 		4B1D9E0000000000000000F1 /* KudoOfTheDayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KudoOfTheDayTests.swift; sourceTree = "<group>"; };
 		0B7961A1285D0067779E75F8 /* AccomplishmentColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentColor.swift; sourceTree = "<group>"; };
 		0BD0AAA0000000000000C001 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -144,8 +144,6 @@
 		504E5AAF2F9521AD007468F4 /* MainViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModelTests.swift; sourceTree = "<group>"; };
 		509F51A32F93C9860075353A /* ValidationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationError.swift; sourceTree = "<group>"; };
 		50BAC0010000000000000002 /* AccomplishmentBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentBackup.swift; sourceTree = "<group>"; };
-		50BAC0020000000000000002 /* ExportBackupUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCaseProtocol.swift; sourceTree = "<group>"; };
-		50BAC0030000000000000002 /* ImportBackupUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCaseProtocol.swift; sourceTree = "<group>"; };
 		50BAC0040000000000000002 /* ExportBackupUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCase.swift; sourceTree = "<group>"; };
 		50BAC0050000000000000002 /* ImportBackupUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCase.swift; sourceTree = "<group>"; };
 		50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCaseTests.swift; sourceTree = "<group>"; };
@@ -355,8 +353,6 @@
 			isa = PBXGroup;
 			children = (
 				502ED54B2F943B200076B94F /* AccomplishmentRepositoryProtocol.swift */,
-				50BAC0020000000000000002 /* ExportBackupUseCaseProtocol.swift */,
-				50BAC0030000000000000002 /* ImportBackupUseCaseProtocol.swift */,
 			);
 			path = Protocols;
 			sourceTree = "<group>";
@@ -443,6 +439,7 @@
 			children = (
 				1366E97D2D7DAC7B008FE4BE /* SwiftDataIntegrationTests.swift */,
 				4B1D9E000000000000000008 /* KudosStoreTests.swift */,
+				4B1D9E0000000000000000A2 /* KudoSearchTests.swift */,
 				4B1D9E0000000000000000F1 /* KudoOfTheDayTests.swift */,
 				504E5A762F951A50007468F4 /* AccomplishmentTests.swift */,
 			);
@@ -724,8 +721,6 @@
 				1338C6DE2BB0A2BF0061FBEB /* RoundedCross.swift in Sources */,
 				0BD0AAA0000000000000C002 /* RootView.swift in Sources */,
 				50BAC0010000000000000001 /* AccomplishmentBackup.swift in Sources */,
-				50BAC0020000000000000001 /* ExportBackupUseCaseProtocol.swift in Sources */,
-				50BAC0030000000000000001 /* ImportBackupUseCaseProtocol.swift in Sources */,
 				50BAC0040000000000000001 /* ExportBackupUseCase.swift in Sources */,
 				50BAC0050000000000000001 /* ImportBackupUseCase.swift in Sources */,
 			);
@@ -738,6 +733,7 @@
 				1366E97A2D7DAC29008FE4BE /* ColorUtilityTests.swift in Sources */,
 				1366E97E2D7DAC7C008FE4BE /* SwiftDataIntegrationTests.swift in Sources */,
 				4B1D9E000000000000000009 /* KudosStoreTests.swift in Sources */,
+				4B1D9E0000000000000000A3 /* KudoSearchTests.swift in Sources */,
 				4B1D9E0000000000000000F2 /* KudoOfTheDayTests.swift in Sources */,
 				504E5A752F951A46007468F4 /* AddAccomplishmentUseCaseTests.swift in Sources */,
 				D2A100020000000000000001 /* TagAccomplishmentAreaUseCaseTests.swift in Sources */,

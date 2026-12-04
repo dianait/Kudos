@@ -1,7 +1,18 @@
 import Foundation
 
+struct ImportBackupResult: Equatable {
+    let imported: Int
+    let skipped: Int
+}
+
+enum ImportBackupError: Error, Equatable {
+    case invalidFormat
+    case unsupportedSchemaVersion(Int)
+    case fileTooLarge
+}
+
 @MainActor
-final class ImportBackupUseCase: ImportBackupUseCaseProtocol {
+final class ImportBackupUseCase {
     private let repository: AccomplishmentRepositoryProtocol
 
     init(repository: AccomplishmentRepositoryProtocol) {

@@ -10,6 +10,7 @@ struct ContentView: View {
     @Environment(LocalizationManager.self) var languageManager
     @State private var viewModel: MainViewModel?
     @State private var selectedTab: Int = 0
+    @State private var openKudoId: String?
 
     var body: some View {
         let _ = languageManager.currentLanguage
@@ -28,7 +29,8 @@ struct ContentView: View {
                                 onEdit: { item, text in viewModel.edit(item, newText: text) },
                                 onAddNew: { selectedTab = 0 },
                                 onSetArea: viewModel.canTagAreas ? { item, area in viewModel.setArea(area, for: item) } : nil,
-                                showsAreaFilter: viewModel.canTagAreas
+                                showsAreaFilter: viewModel.canTagAreas,
+                                openKudoId: $openKudoId
                             )
                             .navigationTitle(Copies.carouselTab)
                             .navigationBarTitleDisplayMode(.inline)
@@ -60,10 +62,14 @@ struct ContentView: View {
             vm.loadAccomplishments()
             viewModel = vm
             openEditorIfReminderTapped()
+            openKudoIfRequested()
             await vm.tagAreas()
         }
         .onChange(of: ReminderTapHandler.shared.opensEditor) {
             openEditorIfReminderTapped()
+        }
+        .onChange(of: KudoOpenRequest.shared.kudoId) {
+            openKudoIfRequested()
         }
         // Kudos can arrive from outside this screen: iCloud from other devices
         // or Siri. The list is a snapshot, so reload it when that happens.
@@ -90,6 +96,16 @@ struct ContentView: View {
         ReminderTapHandler.shared.opensEditor = false
         selectedTab = 0
         viewModel.mode = .edit
+    }
+
+    /// `OpenKudoIntent` (Siri, Shortcuts, Spotlight) asks for one kudo: show it
+    /// on the carousel. Also runs after launch, for requests that started the app.
+    private func openKudoIfRequested() {
+        guard let id = KudoOpenRequest.shared.kudoId, viewModel != nil else { return }
+        KudoOpenRequest.shared.kudoId = nil
+        viewModel?.loadAccomplishments()
+        openKudoId = id
+        selectedTab = 1
     }
 
     /// Remote changes are posted on background queues and in bursts during an

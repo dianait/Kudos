@@ -14,13 +14,13 @@ final class BackupViewModel {
     /// would exhaust memory: the whole file is decoded in memory.
     nonisolated static let maxImportFileBytes = 200 * 1024 * 1024
 
-    private let exportUseCase: ExportBackupUseCaseProtocol
-    private let importUseCase: ImportBackupUseCaseProtocol
+    private let exportUseCase: ExportBackupUseCase
+    private let importUseCase: ImportBackupUseCase
     private let dateProvider: () -> Date
 
     init(
-        exportUseCase: ExportBackupUseCaseProtocol,
-        importUseCase: ImportBackupUseCaseProtocol,
+        exportUseCase: ExportBackupUseCase,
+        importUseCase: ImportBackupUseCase,
         dateProvider: @escaping () -> Date = Date.init
     ) {
         self.exportUseCase = exportUseCase

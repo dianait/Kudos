@@ -20,7 +20,7 @@ final class MainViewModel {
     var accomplishmentsCount: Int { accomplishments.count }
 
     private let addAccomplishmentUseCase: AddAccomplishmentUseCase
-    private let editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol
+    private let editAccomplishmentUseCase: EditAccomplishmentUseCase
     private let repository: AccomplishmentRepositoryProtocol
     private let tagAreaUseCase: TagAccomplishmentAreaUseCase?
 
@@ -29,7 +29,7 @@ final class MainViewModel {
 
     init(
         addAccomplishmentUseCase: AddAccomplishmentUseCase,
-        editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol,
+        editAccomplishmentUseCase: EditAccomplishmentUseCase,
         repository: AccomplishmentRepositoryProtocol,
         tagAreaUseCase: TagAccomplishmentAreaUseCase? = nil
     ) {

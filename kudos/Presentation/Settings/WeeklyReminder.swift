@@ -9,6 +9,8 @@ enum WeeklyReminder {
     /// Sunday (Gregorian weekday 1) at 19:00 local time.
     static let weekday = 1
     static let hour = 19
+    /// Language and week's texts of the last reminder scheduled by this process.
+    private static var lastScheduled: String?
 
     /// Asks for permission if needed and schedules the reminder.
     /// Returns false when notifications are not allowed.
@@ -29,7 +31,7 @@ enum WeeklyReminder {
     /// when it goes to the background; does nothing if permission was revoked meanwhile.
     static func refreshIfAuthorized(repository: AccomplishmentRepositoryProtocol) async {
         guard await authorizationStatus() == .authorized else { return }
-        await schedule(repository: repository)
+        await schedule(repository: repository, skipIfUnchanged: true)
     }
 
     private static func composer() -> WeeklyReminderComposer {
@@ -44,12 +46,14 @@ enum WeeklyReminder {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
     }
 
-    private static func schedule(repository: AccomplishmentRepositoryProtocol) async {
+    private static func schedule(repository: AccomplishmentRepositoryProtocol, skipIfUnchanged: Bool = false) async {
         let items = (try? repository.fetchAllSortedByDateDescending()) ?? []
-        let text = await composer().content(
-            items: items,
-            languageCode: LocalizationManager.shared.currentLanguage
-        )
+        let language = LocalizationManager.shared.currentLanguage
+        // Leaving the app calls this every time: ask the model only when the inputs changed.
+        let inputs = ([language] + WeeklyReminderComposer.weekTexts(items: items, now: .now)).joined(separator: "\n")
+        if skipIfUnchanged, inputs == lastScheduled { return }
+        lastScheduled = inputs
+        let text = await composer().content(items: items, languageCode: language)
         let content = UNMutableNotificationContent()
         content.title = text.title
         content.body = text.body

@@ -95,7 +95,12 @@ struct ContentView: View {
     private func refreshWeeklyReminder() {
         guard AppSettings.shared.weeklyReminderEnabled else { return }
         let repository = SwiftDataAccomplishmentRepository(modelContext: modelContext)
-        Task { await WeeklyReminder.refreshIfAuthorized(repository: repository) }
+        // Runs as the app leaves the screen: ask iOS for time to finish.
+        let backgroundTask = UIApplication.shared.beginBackgroundTask()
+        Task {
+            await WeeklyReminder.refreshIfAuthorized(repository: repository)
+            UIApplication.shared.endBackgroundTask(backgroundTask)
+        }
     }
 
     /// The weekly reminder asks for a kudo: tapping it lands on the editor.

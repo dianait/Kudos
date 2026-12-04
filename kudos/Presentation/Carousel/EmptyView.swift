@@ -4,6 +4,13 @@ struct EmptyStateView: View {
     var onAddNew: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     private let iconSize: CGFloat = .init(Size.extraExtraLarge.rawValue)
+    /// Picked once: random values in `body` move the circles on every redraw.
+    @State private var circleOffsets = (0 ..< Dimensions.emptyStateBackgroundCircleCount).map { _ in
+        CGSize(
+            width: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeX),
+            height: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeY)
+        )
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -42,14 +49,11 @@ struct EmptyStateView: View {
     }
 
     private func backgroundCircles() -> some View {
-        ForEach(0 ..< Dimensions.emptyStateBackgroundCircleCount, id: \.self) { _ in
+        ForEach(circleOffsets.indices, id: \.self) { index in
             Circle()
                 .fill(Color.white.opacity(0.1))
                 .frame(width: Dimensions.emptyStateBackgroundCircleSize, height: Dimensions.emptyStateBackgroundCircleSize)
-                .offset(
-                    x: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeX),
-                    y: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeY)
-                )
+                .offset(circleOffsets[index])
         }
     }
 

@@ -73,7 +73,7 @@ struct SettingsView: View {
         .background(Color("MainBackground"))
         .task(id: languageManager.currentLanguage) {
             if appSettings.weeklyReminderEnabled {
-                await WeeklyReminder.refreshIfAuthorized()
+                await WeeklyReminder.refreshIfAuthorized(repository: SwiftDataAccomplishmentRepository(modelContext: modelContext))
             }
             if backupViewModel == nil {
                 backupViewModel = AppFactory.makeBackupViewModel(modelContext: modelContext)
@@ -150,7 +150,7 @@ struct SettingsView: View {
 
     private func setWeeklyReminder(_ enabled: Bool) async {
         if enabled {
-            let granted = await WeeklyReminder.enable()
+            let granted = await WeeklyReminder.enable(repository: SwiftDataAccomplishmentRepository(modelContext: modelContext))
             appSettings.weeklyReminderEnabled = granted
             showNotificationsDenied = !granted
         } else {

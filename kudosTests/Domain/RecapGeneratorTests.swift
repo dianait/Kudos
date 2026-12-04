@@ -21,6 +21,15 @@ struct RecapGeneratorTests {
         return (RecapGenerator(writer: writer, languageCode: { "es" }, calendar: calendar), writer)
     }
 
+    @Test("The same kudos are not sent to the model twice")
+    func cachesRecap() async throws {
+        let (sut, writer) = makeSUT()
+        let items = [item("one", 2026, 3)]
+        _ = try await sut.recap(for: items, year: 2026, month: 3)
+        _ = try await sut.recap(for: items, year: 2026)
+        #expect(writer.prompts.count == 1)
+    }
+
     @Test("Month recap sends only that month's texts, in date order")
     func monthRecap() async throws {
         let (sut, writer) = makeSUT()

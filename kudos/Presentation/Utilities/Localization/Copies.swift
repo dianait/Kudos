@@ -101,10 +101,6 @@ enum Copies {
             return "stickies_overview_cancel_button".localized
         }
 
-        static var saveButton: String {
-            return "stickies_overview_save_button".localized
-        }
-
         static func textTruncated(max: Int) -> String {
             String(format: "stickies_overview_text_truncated".localized, max)
         }
@@ -223,16 +219,11 @@ enum Copies {
             return "camera_take_photo".localized
         }
 
-        static var addPhotoHint: String {
-            return "camera_add_photo_hint".localized
-        }
-
         static var notAvailable: String {
             return "camera_not_available".localized
         }
 
         static var library: String { "camera_library".localized }
-        static var libraryLabel: String { "camera_library_label".localized }
         static var photoLoadFailed: String { "camera_photo_load_failed".localized }
         static var illustration: String { "camera_illustration".localized }
     }
@@ -260,20 +251,6 @@ enum Copies {
         static var body: String { "reminder_body".localized }
         static var deniedTitle: String { "reminder_denied_title".localized }
         static var deniedMessage: String { "reminder_denied_message".localized }
-    }
-
-    enum ValidationAlert {
-        static var title: String {
-            return "validation_alert_title".localized
-        }
-
-        static var okButton: String {
-            return "validation_alert_ok".localized
-        }
-
-        static var defaultMessage: String {
-            return "validation_alert_default_message".localized
-        }
     }
 
     enum Recap {

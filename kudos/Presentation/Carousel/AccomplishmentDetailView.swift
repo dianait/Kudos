@@ -8,6 +8,7 @@ struct AccomplishmentDetailView: View {
     /// Manual area change; nil hides the menu (no Apple Intelligence).
     var onSetArea: ((AccomplishmentItem, KudoArea?) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.modelContext) private var modelContext
     @Environment(LocalizationManager.self) private var languageManager
     @State private var showDeleteConfirmation = false
@@ -31,8 +32,9 @@ struct AccomplishmentDetailView: View {
         )
     }
 
+    /// Too long for the sticky, or text too big for it: show the plain text.
     private var isLongText: Bool {
-        item.text.count > 80
+        item.text.count > 80 || dynamicTypeSize.isAccessibilitySize
     }
 
     private var formattedDate: String {

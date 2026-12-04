@@ -51,6 +51,7 @@ struct Headline: View {
             Image(systemName: Icon.sparkles.rawValue)
                 .font(.system(size: CGFloat(Size.extraLarge.rawValue)))
                 .foregroundStyle(.orange)
+                .accessibilityHidden(true)
         }
         .padding(.bottom, Space.small)
     }
@@ -98,6 +99,7 @@ struct SectionCard<Content: View>: View {
                 Image(systemName: icon)
                     .font(.title2)
                     .foregroundStyle(.orange)
+                    .accessibilityHidden(true)
 
                 Text(title)
                     .font(.system(.title3, design: .rounded))

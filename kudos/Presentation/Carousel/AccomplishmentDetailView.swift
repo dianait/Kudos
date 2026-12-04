@@ -206,6 +206,7 @@ struct AccomplishmentDetailView: View {
     private var dateCardView: some View {
         VStack(spacing: Space.small) {
             Image(systemName: "calendar")
+                .accessibilityHidden(true)
                 .font(.title2)
                 .foregroundStyle(.orange)
             

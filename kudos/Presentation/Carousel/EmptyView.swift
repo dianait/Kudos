@@ -63,6 +63,7 @@ struct EmptyStateView: View {
         VStack(spacing: CGFloat(Size.extraSmall.rawValue)) {
             Image(systemName: Icon.chart.rawValue)
                 .font(.system(size: iconSize))
+                .accessibilityHidden(true)
                 .foregroundStyle(.white.opacity(0.8))
                 .padding(.bottom, CGFloat(Size.extraSmall.rawValue))
 
@@ -92,6 +93,7 @@ struct EmptyStateView: View {
     private func benefitRow(icon: String, text: String) -> some View {
         HStack(spacing: CGFloat(Size.small.rawValue)) {
             Image(systemName: icon)
+                .accessibilityHidden(true)
                 .font(.system(size: CGFloat(Size.extraSmall.rawValue), weight: .semibold))
                 .foregroundStyle(.white)
 
@@ -134,6 +136,7 @@ struct EmptyStateView: View {
                 .shadow(color: Color.black.opacity(0.3), radius: 8, x: 0, y: 4)
 
             Image(systemName: Icon.star.rawValue)
+                .accessibilityHidden(true)
                 .font(.system(size: iconSize, weight: .bold))
                 .foregroundStyle(.orange)
                 .shadow(color: Color.orange.opacity(0.5), radius: 2, x: 0, y: 0)

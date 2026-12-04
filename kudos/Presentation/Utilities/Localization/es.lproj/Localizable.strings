@@ -135,6 +135,7 @@
 "camera_library" = "Galería";
 "camera_library_label" = "Elegir una foto de la galería";
 "camera_photo_load_failed" = "No se ha podido usar esa foto. Prueba con otra.";
+"camera_illustration" = "Crear ilustración";
 
 // Validation Errors - Photo
 "validation_error_empty_photo" = "La foto no puede estar vacía";
@@ -247,3 +248,11 @@
 "area_none" = "Sin área";
 "area_menu_label" = "Área";
 "carousel_area_filter_label" = "Filtrar por área";
+"recap_title" = "Resumen";
+"recap_button" = "Resumen";
+"recap_period_label" = "Periodo";
+"recap_whole_year" = "Todo {year}";
+"recap_writing" = "Escribiendo tu resumen…";
+"recap_empty" = "No hay kudos con texto en este periodo";
+"recap_failed" = "No se pudo escribir el resumen. Inténtalo de nuevo";
+"recap_close" = "Cerrar";

@@ -12,6 +12,11 @@ struct CarouselView: View {
 
     @State private var selectedYear: Int? = nil
     @State private var selectedArea: KudoArea? = nil
+    @State private var recapYear: Int?
+    private let recapGenerator = RecapGenerator(
+        writer: OnDeviceRecapWriter(),
+        languageCode: { LocalizationManager.shared.currentLanguage }
+    )
     @State private var currentIndex: Int = 0
     @State private var translation: CGFloat = 0
     @State private var selectedItem: AccomplishmentItem? = nil
@@ -126,6 +131,21 @@ struct CarouselView: View {
             }
         }
         .background(Color("MainBackground").ignoresSafeArea())
+        .toolbar {
+            if recapGenerator.isAvailable, let year = selectedYear ?? availableYears.last {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { recapYear = year } label: {
+                        Label(Copies.Recap.button, systemImage: Icon.sparkles.rawValue)
+                    }
+                    .accessibilityIdentifier(A11y.Recap.button)
+                }
+            }
+        }
+        .sheet(isPresented: Binding(get: { recapYear != nil }, set: { if !$0 { recapYear = nil } })) {
+            if let year = recapYear {
+                RecapView(viewModel: RecapViewModel(generator: recapGenerator, items: accomplishments, year: year))
+            }
+        }
         .navigationDestination(item: $selectedItem) { item in
             AccomplishmentDetailView(accomplishment: item, onDelete: onDelete, onEdit: onEdit, onSetArea: onSetArea)
         }

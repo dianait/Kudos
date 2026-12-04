@@ -58,6 +58,7 @@
 		50BAC0070000000000000001 /* ImportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */; };
 		D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000001 /* DictationViewModelTests.swift */; };
 		D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000003 /* SparkLevelTests.swift */; };
+		E7A1C0DE0000000000000002 /* RecapGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1C0DE0000000000000001 /* RecapGeneratorTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -153,6 +154,7 @@
 		50BAC0070000000000000002 /* ImportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCaseTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000001 /* DictationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationViewModelTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000003 /* SparkLevelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkLevelTests.swift; sourceTree = "<group>"; };
+		E7A1C0DE0000000000000001 /* RecapGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapGeneratorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -419,6 +421,7 @@
 			children = (
 				504E5A792F951AC8007468F4 /* UseCases */,
 				D1C7A0020000000000000003 /* SparkLevelTests.swift */,
+				E7A1C0DE0000000000000001 /* RecapGeneratorTests.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -743,6 +746,7 @@
 				504E5AB02F9521AD007468F4 /* MainViewModelTests.swift in Sources */,
 				A0D17C00000000000000000A /* BackupViewModelTests.swift in Sources */,
 				D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */,
+				E7A1C0DE0000000000000002 /* RecapGeneratorTests.swift in Sources */,
 				D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */,
 				0BD0AAA0000000000000E002 /* OnboardingViewModelTests.swift in Sources */,
 				0BD0AAA0000000000000F002 /* LocalizationManagerTests.swift in Sources */,

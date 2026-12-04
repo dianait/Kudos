@@ -1,4 +1,5 @@
 import ImageIO
+import SwiftData
 import UIKit
 
 /// Decodes photo data off the main thread at the size it is displayed,
@@ -18,5 +19,16 @@ enum ImageDownsampler {
             return PhotoSanitizer.thumbnail(source, maxPixelSize: maxPixelSize)
         }.value
         return cgImage.map { UIImage(cgImage: $0) }
+    }
+
+    /// Reads a stored kudo's photo off the main thread, then decodes it.
+    static func image(id: String, in container: ModelContainer, maxPixelSize: Int) async -> UIImage? {
+        let data = await Task.detached(priority: .userInitiated) {
+            var descriptor = FetchDescriptor<AccomplishmentEntity>(predicate: #Predicate { $0.id == id })
+            descriptor.fetchLimit = 1
+            return try? ModelContext(container).fetch(descriptor).first?.photoData
+        }.value
+        guard let data else { return nil }
+        return await image(from: data, maxPixelSize: maxPixelSize)
     }
 }

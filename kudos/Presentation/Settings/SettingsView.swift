@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var backupViewModel: BackupViewModel?
     @State private var showFileImporter = false
     @State private var showNotificationsDenied = false
+    @State private var icloudStatus = ICloudSyncStatus.current()
 
     var onDataImported: ((ImportBackupResult) -> Void)?
 
@@ -72,6 +73,7 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(Color("MainBackground"))
         .task(id: languageManager.currentLanguage) {
+            icloudStatus = ICloudSyncStatus.current()
             if appSettings.weeklyReminderEnabled {
                 await WeeklyReminder.refreshIfAuthorized(repository: SwiftDataAccomplishmentRepository(modelContext: modelContext))
             }
@@ -166,6 +168,13 @@ struct SettingsView: View {
     @ViewBuilder
     private var backupSection: some View {
         Section {
+            LabeledContent {
+                Text(Copies.SettingsView.icloudStatus(icloudStatus))
+            } label: {
+                Label(Copies.SettingsView.icloudSync, systemImage: "icloud")
+            }
+            .accessibilityElement(children: .combine)
+
             Button {
                 Task { await backupViewModel?.prepareExport() }
             } label: {

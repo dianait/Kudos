@@ -4,14 +4,17 @@ import Foundation
 // the widget); these mappings are app-only.
 
 extension AccomplishmentEntity {
-    func toDomain() -> AccomplishmentItem {
+    /// With `hasPhoto` the photo bytes are not read (external storage loads a
+    /// file per photo on access).
+    func toDomain(hasPhoto: Bool? = nil) -> AccomplishmentItem {
         AccomplishmentItem(
             id: id,
             date: date,
             text: text,
             colorHex: colorHex,
-            photoData: photoData,
-            area: areaRaw.flatMap(KudoArea.init(rawValue:))
+            photoData: hasPhoto == nil ? photoData : nil,
+            area: areaRaw.flatMap(KudoArea.init(rawValue:)),
+            hasPhoto: hasPhoto
         )
     }
 }

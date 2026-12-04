@@ -5,6 +5,7 @@ struct StickyView: View {
     var delete: (() -> Void)? = nil
 
     @State private var cachedImage: UIImage?
+    @Environment(\.modelContext) private var modelContext
 
     var isEditMode: Bool {
         delete != nil
@@ -72,12 +73,13 @@ struct StickyView: View {
                 .accessibilityLabel(accessibilityLabelText)
             }
         }
-        .task(id: item.photoData) {
-            guard let data = item.photoData else {
+        .task(id: item.hasPhoto ? item.id : nil) {
+            guard item.hasPhoto else {
                 cachedImage = nil
                 return
             }
-            cachedImage = await ImageDownsampler.image(from: data, maxPixelSize: ImageDownsampler.stickyPixelSize)
+            cachedImage = await ImageDownsampler.image(
+                id: item.id, in: modelContext.container, maxPixelSize: ImageDownsampler.stickyPixelSize)
         }
     }
 

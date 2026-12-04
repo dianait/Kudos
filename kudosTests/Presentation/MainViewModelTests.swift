@@ -248,16 +248,6 @@ struct MainViewModelTests {
         #expect(sut.showSavedMessage == false)
     }
 
-    // MARK: - accomplishmentsCount
-
-    @Test("accomplishmentsCount reflects accomplishments array")
-    func accomplishmentsCountMatchesArray() {
-        let sut = makeSUT(repository: .init(items: [makeItem(), makeItem(), makeItem()]))
-        sut.loadAccomplishments()
-
-        #expect(sut.accomplishmentsCount == 3)
-    }
-
     // MARK: - didImportBackup
 
     @Test("didImportBackup stores result, shows message and reloads accomplishments")

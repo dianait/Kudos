@@ -71,6 +71,11 @@ struct ContentView: View {
         .onChange(of: KudoOpenRequest.shared.kudoId) {
             openKudoIfRequested()
         }
+        // kudos://kudo/<id>, from the widget.
+        .onOpenURL { url in
+            guard url.host() == "kudo" else { return }
+            KudoOpenRequest.shared.kudoId = url.lastPathComponent
+        }
         // Kudos can arrive from outside this screen: iCloud from other devices
         // or Siri. The list is a snapshot, so reload it when that happens.
         .onReceive(Self.storeChanges) { _ in
@@ -95,7 +100,12 @@ struct ContentView: View {
     private func refreshWeeklyReminder() {
         guard AppSettings.shared.weeklyReminderEnabled else { return }
         let repository = SwiftDataAccomplishmentRepository(modelContext: modelContext)
-        Task { await WeeklyReminder.refreshIfAuthorized(repository: repository) }
+        // Runs as the app leaves the screen: ask iOS for time to finish.
+        let backgroundTask = UIApplication.shared.beginBackgroundTask()
+        Task {
+            await WeeklyReminder.refreshIfAuthorized(repository: repository)
+            UIApplication.shared.endBackgroundTask(backgroundTask)
+        }
     }
 
     /// The weekly reminder asks for a kudo: tapping it lands on the editor.

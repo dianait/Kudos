@@ -1,4 +1,5 @@
 import ImageIO
+import SwiftData
 import UIKit
 
 /// Decodes photo data off the main thread at the size it is displayed,
@@ -18,5 +19,23 @@ enum ImageDownsampler {
             return PhotoSanitizer.thumbnail(source, maxPixelSize: maxPixelSize)
         }.value
         return cgImage.map { UIImage(cgImage: $0) }
+    }
+
+    /// Photos never change, and the carousel shows the same cards again and again.
+    /// NSCache is thread-safe.
+    nonisolated(unsafe) private static let cache = NSCache<NSString, UIImage>()
+
+    /// Reads a stored kudo's photo off the main thread, then decodes it.
+    static func image(id: String, in container: ModelContainer, maxPixelSize: Int) async -> UIImage? {
+        let key = "\(id)@\(maxPixelSize)" as NSString
+        if let cached = cache.object(forKey: key) { return cached }
+        let data = await Task.detached(priority: .userInitiated) {
+            var descriptor = FetchDescriptor<AccomplishmentEntity>(predicate: #Predicate { $0.id == id })
+            descriptor.fetchLimit = 1
+            return try? ModelContext(container).fetch(descriptor).first?.photoData
+        }.value
+        guard let data, let image = await image(from: data, maxPixelSize: maxPixelSize) else { return nil }
+        cache.setObject(image, forKey: key)
+        return image
     }
 }

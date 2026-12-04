@@ -8,12 +8,23 @@ struct AccomplishmentItem: Identifiable, Equatable, Hashable {
     let date: Date
     let text: String
     let colorHex: String
+    /// Nil in lists, which only need `hasPhoto`; filled for backups and new kudos.
     let photoData: Data?
     /// Nil while untagged: no Apple Intelligence, text not tagged yet, or a photo-only kudo.
     var area: KudoArea? = nil
-    
-    var hasPhoto: Bool {
-        photoData != nil
+    let hasPhoto: Bool
+
+    init(
+        id: String, date: Date, text: String, colorHex: String, photoData: Data?,
+        area: KudoArea? = nil, hasPhoto: Bool? = nil
+    ) {
+        self.id = id
+        self.date = date
+        self.text = text
+        self.colorHex = colorHex
+        self.photoData = photoData
+        self.area = area
+        self.hasPhoto = hasPhoto ?? (photoData != nil)
     }
 
     var hasText: Bool {

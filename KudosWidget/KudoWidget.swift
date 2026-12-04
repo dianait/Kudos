@@ -5,6 +5,7 @@ import WidgetKit
 /// What the widget shows: a kudo of the day, like pulling a note out of the jar.
 struct KudoEntry: TimelineEntry {
     struct Kudo {
+        var id = ""
         let text: String
         let date: Date
         let colorName: String
@@ -56,7 +57,7 @@ struct KudoProvider: TimelineProvider {
             )
             descriptor.propertiesToFetch = [\.text, \.date, \.colorHex, \.id]
             return try ModelContext(container).fetch(descriptor).map {
-                KudoEntry.Kudo(text: $0.text, date: $0.date, colorName: $0.colorHex)
+                KudoEntry.Kudo(id: $0.id, text: $0.text, date: $0.date, colorName: $0.colorHex)
             }
         } catch {
             print("Widget could not read kudos: \(error)")
@@ -98,6 +99,8 @@ struct KudoWidgetView: View {
             }
         }
         .foregroundStyle(ink)
+        // Opens the app on this kudo (ContentView handles the URL).
+        .widgetURL(entry.kudo.flatMap { URL(string: "kudos://kudo/\($0.id)") })
         .containerBackground(for: .widget) {
             AccomplishmentColor(name: entry.kudo?.colorName ?? "yellow").color
         }

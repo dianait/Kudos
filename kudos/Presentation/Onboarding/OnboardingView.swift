@@ -3,6 +3,7 @@ import SwiftUI
 struct OnboardingView: View {
     @Bindable var viewModel: OnboardingViewModel
     @Environment(LocalizationManager.self) private var languageManager
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let supportedLocales: [(code: String, flag: String, a11yLabel: String)] = [
         ("es", "🇪🇸", "Spanish"),
@@ -68,7 +69,7 @@ struct OnboardingView: View {
                 .font(.title2)
                 .opacity(isActive ? 1.0 : 0.35)
                 .scaleEffect(isActive ? 1.0 : 0.85)
-                .animation(.easeInOut(duration: 0.2), value: languageManager.currentLanguage)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: languageManager.currentLanguage)
         }
         .accessibilityLabel(a11yLabel)
         .accessibilityAddTraits(isActive ? .isSelected : [])

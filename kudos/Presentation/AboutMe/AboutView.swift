@@ -34,8 +34,9 @@ struct Headline: View {
             VStack(alignment: .leading, spacing: Space.small) {
                 Text(Copies.AboutMe.title)
                     .font(.system(.largeTitle, design: .rounded))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color("OrangeText"))
                     .accessibilityIdentifier(A11y.MainView.titleIdentifier)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text(Copies.AboutMe.description)
                     .font(.system(.subheadline, design: .rounded))
@@ -48,6 +49,7 @@ struct Headline: View {
             Image(systemName: Icon.sparkles.rawValue)
                 .font(.system(size: CGFloat(Size.extraLarge.rawValue)))
                 .foregroundStyle(.orange)
+                .accessibilityHidden(true)
         }
         .padding(.bottom, Space.small)
     }
@@ -69,7 +71,7 @@ struct LandingLinkCard: View {
                     Text(Copies.AboutMe.Landing.description)
                     Text(landingURL.absoluteString)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Color("OrangeText"))
                 }
             }
         }
@@ -95,6 +97,7 @@ struct SectionCard<Content: View>: View {
                 Image(systemName: icon)
                     .font(.title2)
                     .foregroundStyle(.orange)
+                    .accessibilityHidden(true)
 
                 Text(title)
                     .font(.system(.title3, design: .rounded))

@@ -12,6 +12,9 @@ final class RecapGenerator {
     private let writer: RecapWriting
     private let languageCode: () -> String
     private let calendar: Calendar
+    /// Recaps already written, by language and kudo texts: switching months
+    /// back and forth must not ask the model again.
+    private var written: [String: String] = [:]
 
     init(writer: RecapWriting, languageCode: @escaping () -> String, calendar: Calendar = .current) {
         self.writer = writer
@@ -32,8 +35,15 @@ final class RecapGenerator {
 
         let language = languageCode()
         let instructions = Self.instructions(language: language)
-        let texts = inPeriod.map(\.text)
+        let key = ([language] + inPeriod.map(\.text)).joined(separator: "\n")
+        if let recap = written[key] { return recap }
+        let recap = try await write(inPeriod, instructions: instructions)
+        written[key] = recap
+        return recap
+    }
 
+    private func write(_ inPeriod: [AccomplishmentItem], instructions: String) async throws -> String {
+        let texts = inPeriod.map(\.text)
         if Self.length(of: texts) <= Self.maxPromptCharacters {
             return try await writer.write(prompt: Self.prompt(texts: texts), instructions: instructions)
         }

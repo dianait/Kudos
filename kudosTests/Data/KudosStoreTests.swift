@@ -77,4 +77,23 @@ struct KudosStoreTests {
         #expect(KudosStore.copyStoreIfNeeded(from: source, to: destination))
         #expect(!FileManager.default.fileExists(atPath: destination.path(percentEncoded: false)))
     }
+
+    /// Lists must not open photo files: on disk a big photo lives in external storage.
+    @MainActor @Test func listsSayWhichKudosHavePhotosWithoutTheBytes() async throws {
+        let container = try KudosStore.makeContainer(url: directory.appending(path: "photos.store"), cloudKitDatabase: .none)
+        let repository = SwiftDataAccomplishmentRepository(modelContext: container.mainContext)
+        let big = Data((0..<300_000).map { _ in UInt8.random(in: 0...255) })
+        let small = TestImages.png(width: 4, height: 3)
+        try repository.insert(items: [
+            AccomplishmentItem(id: "big", date: Date(timeIntervalSince1970: 3), text: "", colorHex: "blue", photoData: big),
+            AccomplishmentItem(id: "small", date: Date(timeIntervalSince1970: 2), text: "", colorHex: "blue", photoData: small),
+            AccomplishmentItem(id: "none", date: Date(timeIntervalSince1970: 1), text: "Hi", colorHex: "blue", photoData: nil),
+        ])
+
+        let list = try repository.fetchAllSortedByDateDescending()
+        #expect(list.map(\.hasPhoto) == [true, true, false])
+        #expect(list.allSatisfy { $0.photoData == nil })
+        #expect(try repository.fetchAllSortedByDateDescending(includingPhotos: true).first?.photoData == big)
+        #expect(await ImageDownsampler.image(id: "small", in: container, maxPixelSize: 10) != nil)
+    }
 }

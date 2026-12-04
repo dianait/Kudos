@@ -142,7 +142,7 @@ struct SwiftDataAccomplishmentRepositoryTests {
 
         try sut.updateText(id: "a", text: "Después")
 
-        let item = try #require(try sut.fetchAllSortedByDateDescending().first)
+        let item = try #require(try sut.fetchAllSortedByDateDescending(includingPhotos: true).first)
         #expect(item.text == "Después")
         #expect(item.photoData == photo)
         #expect(item.colorHex == "blue")

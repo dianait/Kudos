@@ -23,15 +23,16 @@ struct HeaderView: View {
             Text(title)
                 .font(.title2)
                 .fontWeight(.bold)
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color("OrangeText"))
                 .multilineTextAlignment(.center)
             Text(description)
                 .font(.subheadline)
-                .foregroundStyle(Color("TextColor"))
+                .foregroundStyle(.primary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: Space.small)

@@ -4,6 +4,13 @@ struct EmptyStateView: View {
     var onAddNew: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     private let iconSize: CGFloat = .init(Size.extraExtraLarge.rawValue)
+    /// Picked once: random values in `body` move the circles on every redraw.
+    @State private var circleOffsets = (0 ..< Dimensions.emptyStateBackgroundCircleCount).map { _ in
+        CGSize(
+            width: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeX),
+            height: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeY)
+        )
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -19,13 +26,7 @@ struct EmptyStateView: View {
     private func cardView(width: CGFloat) -> some View {
         ZStack(alignment: .top) {
             RoundedRectangle(cornerRadius: CGFloat(Size.extraLarge.rawValue))
-                .fill(
-                    LinearGradient(
-                        gradient: Gradient(colors: [Color.orange, Color.orange.opacity(0.8)]),
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(Color("PrimaryButtonBackground"))
                 .overlay(backgroundCircles())
                 .shadow(color: Color.black.opacity(0.2), radius: 15, x: 0, y: 10)
                 .frame(width: width)
@@ -45,14 +46,11 @@ struct EmptyStateView: View {
     }
 
     private func backgroundCircles() -> some View {
-        ForEach(0 ..< Dimensions.emptyStateBackgroundCircleCount, id: \.self) { _ in
+        ForEach(circleOffsets.indices, id: \.self) { index in
             Circle()
                 .fill(Color.white.opacity(0.1))
                 .frame(width: Dimensions.emptyStateBackgroundCircleSize, height: Dimensions.emptyStateBackgroundCircleSize)
-                .offset(
-                    x: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeX),
-                    y: CGFloat.random(in: Dimensions.emptyStateBackgroundCircleRangeY)
-                )
+                .offset(circleOffsets[index])
         }
     }
 
@@ -62,11 +60,13 @@ struct EmptyStateView: View {
                 .font(.system(size: iconSize))
                 .foregroundStyle(.white.opacity(0.8))
                 .padding(.bottom, CGFloat(Size.extraSmall.rawValue))
+                .accessibilityHidden(true)
 
             Text(Copies.Carousel.EmptyState.title)
                 .font(.title2.bold())
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
             Text(Copies.Carousel.EmptyState.description)
                 .font(.body)
@@ -91,6 +91,7 @@ struct EmptyStateView: View {
             Image(systemName: icon)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.white)
+                .accessibilityHidden(true)
 
             Text(text)
                 .font(.callout)
@@ -110,7 +111,7 @@ struct EmptyStateView: View {
             .padding(.horizontal, CGFloat(Size.extraExtraLarge.rawValue))
             .padding(.vertical, CGFloat(Size.mediumSmall.rawValue))
             .background(Capsule().fill(Color.white))
-            .foregroundStyle(.orange)
+            .foregroundStyle(Color("PrimaryButtonBackground"))
             .shadow(color: Color.black.opacity(0.15), radius: 8, x: 0, y: 4)
         }
         .padding(.top, CGFloat(Size.mediumSmall.rawValue))
@@ -134,6 +135,7 @@ struct EmptyStateView: View {
                 .font(.system(size: iconSize, weight: .bold))
                 .foregroundStyle(.orange)
                 .shadow(color: Color.orange.opacity(0.5), radius: 2, x: 0, y: 0)
+                .accessibilityHidden(true)
         }
     }
 }

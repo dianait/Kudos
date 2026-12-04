@@ -1,3 +1,5 @@
 "Add a kudo in ${applicationName}" = "Add a kudo in ${applicationName}";
 "Save a kudo in ${applicationName}" = "Save a kudo in ${applicationName}";
 "New ${applicationName}" = "New ${applicationName}";
+"Open a kudo in ${applicationName}" = "Open a kudo in ${applicationName}";
+"Show a kudo in ${applicationName}" = "Show a kudo in ${applicationName}";

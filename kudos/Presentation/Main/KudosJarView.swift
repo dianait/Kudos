@@ -43,7 +43,6 @@ struct KudosJarView: View {
         .accessibilityElement()
         .accessibilityLabel(A11y.Jar.label(count: count))
         .accessibilityHint(A11y.Jar.hint)
-        .accessibilityAddTraits(.updatesFrequently)
         .accessibilityIdentifier(A11y.Jar.identifier)
         .minimumScaleFactor(0.8)
         .frame(minWidth: Space.extraLarge, minHeight: Space.extraLarge)

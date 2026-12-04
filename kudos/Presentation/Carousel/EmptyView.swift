@@ -70,6 +70,7 @@ struct EmptyStateView: View {
                 .font(.system(size: CGFloat(Size.large.rawValue), weight: .bold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
 
             Text(Copies.Carousel.EmptyState.description)
                 .font(.system(size: CGFloat(Size.medium.rawValue)))

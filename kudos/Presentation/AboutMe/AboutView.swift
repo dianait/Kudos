@@ -39,6 +39,7 @@ struct Headline: View {
                     ))
                     .foregroundStyle(.orange)
                     .accessibilityIdentifier(A11y.MainView.titleIdentifier)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text(Copies.AboutMe.description)
                     .font(.system(.subheadline, design: .rounded))

@@ -65,6 +65,7 @@ struct EmptyStateView: View {
                 .font(.system(size: iconSize))
                 .foregroundStyle(.white.opacity(0.8))
                 .padding(.bottom, CGFloat(Size.extraSmall.rawValue))
+                .accessibilityHidden(true)
 
             Text(Copies.Carousel.EmptyState.title)
                 .font(.system(size: CGFloat(Size.large.rawValue), weight: .bold))
@@ -94,6 +95,7 @@ struct EmptyStateView: View {
             Image(systemName: icon)
                 .font(.system(size: CGFloat(Size.extraSmall.rawValue), weight: .semibold))
                 .foregroundStyle(.white)
+                .accessibilityHidden(true)
 
             Text(text)
                 .font(.system(size: CGFloat(Size.mediumSmall.rawValue)))
@@ -137,6 +139,7 @@ struct EmptyStateView: View {
                 .font(.system(size: iconSize, weight: .bold))
                 .foregroundStyle(.orange)
                 .shadow(color: Color.orange.opacity(0.5), radius: 2, x: 0, y: 0)
+                .accessibilityHidden(true)
         }
     }
 }

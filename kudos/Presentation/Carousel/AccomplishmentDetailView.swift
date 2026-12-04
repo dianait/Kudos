@@ -211,6 +211,7 @@ struct AccomplishmentDetailView: View {
             Image(systemName: "calendar")
                 .font(.title2)
                 .foregroundStyle(.orange)
+                .accessibilityHidden(true)
             
             Text(Copies.AccomplishmentDetail.dateLabel)
                 .font(.caption)

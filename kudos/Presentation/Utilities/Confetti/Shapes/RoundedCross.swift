@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-public struct RoundedCross: Shape {
+struct RoundedCross: Shape {
     public func path(in rect: CGRect) -> Path {
         var path = Path()
 

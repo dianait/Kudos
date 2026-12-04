@@ -11,19 +11,17 @@ struct AccomplishmentColorTests {
         #expect(AccomplishmentColor.availableColorStrings.contains(randomColor))
     }
 
-    @Test("Known color name resolves to a non-fallback color", arguments:
-        AccomplishmentColor.allCases.map { $0.rawValue }
-    )
-    func colorFromKnownString(colorName: String) {
-        let fallbackGray = Color(red: 0.85, green: 0.85, blue: 0.85)
-        #expect(Color.fromString(colorName) != fallbackGray)
+    @Test("Known color name resolves to itself, ignoring case", arguments: AccomplishmentColor.allCases)
+    func knownNameResolves(colorCase: AccomplishmentColor) {
+        #expect(AccomplishmentColor(name: colorCase.rawValue) == colorCase)
+        #expect(AccomplishmentColor(name: colorCase.rawValue.uppercased()) == colorCase)
     }
 
-    @Test("Unknown color string returns fallback gray")
-    func unknownColorStringReturnsFallback() {
-        let fallbackGray = Color(red: 0.85, green: 0.85, blue: 0.85)
-        #expect(Color.fromString("nonexistent") == fallbackGray)
-        #expect(Color.fromString("purple") == fallbackGray)
+    @Test("Unknown color name falls back to yellow")
+    func unknownNameFallsBackToYellow() {
+        #expect(AccomplishmentColor(name: "nonexistent") == .yellow)
+        #expect(AccomplishmentColor(name: "#FFCC00") == .yellow)
+        #expect(AccomplishmentColor(name: "") == .yellow)
     }
 
     @Test("Palette contains exactly six colors")
@@ -44,11 +42,5 @@ struct AccomplishmentColorTests {
         let rgb = colorCase.rgbValues
         let expected = Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
         #expect(colorCase.color == expected)
-    }
-
-    @Test("rawValue round-trip: Color.fromString yields non-fallback color", arguments: AccomplishmentColor.allCases)
-    func colorStringConversion(colorCase: AccomplishmentColor) {
-        let fallbackGray = Color(red: 0.85, green: 0.85, blue: 0.85)
-        #expect(Color.fromString(colorCase.rawValue) != fallbackGray)
     }
 }

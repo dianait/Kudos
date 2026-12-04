@@ -106,13 +106,6 @@ enum Copies {
         }
     }
 
-    enum Colors: String, CaseIterable {
-        case orange
-        case yellow
-        case green
-        case blue
-    }
-
     enum Carousel {
         enum EmptyState {
             static var title: String {
@@ -232,6 +225,7 @@ enum Copies {
 
         static var library: String { "camera_library".localized }
         static var photoLoadFailed: String { "camera_photo_load_failed".localized }
+        static var illustration: String { "camera_illustration".localized }
     }
     
     enum Dictation {
@@ -257,6 +251,19 @@ enum Copies {
         static var body: String { "reminder_body".localized }
         static var deniedTitle: String { "reminder_denied_title".localized }
         static var deniedMessage: String { "reminder_denied_message".localized }
+    }
+
+    enum Recap {
+        static var title: String { "recap_title".localized }
+        static var button: String { "recap_button".localized }
+        static var periodLabel: String { "recap_period_label".localized }
+        static func wholeYear(_ year: Int) -> String {
+            "recap_whole_year".localized.replacingOccurrences(of: "{year}", with: "\(year)")
+        }
+        static var writing: String { "recap_writing".localized }
+        static var empty: String { "recap_empty".localized }
+        static var failed: String { "recap_failed".localized }
+        static var close: String { "recap_close".localized }
     }
 
     enum CarouselFilter {

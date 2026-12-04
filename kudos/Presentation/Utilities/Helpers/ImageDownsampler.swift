@@ -11,22 +11,12 @@ enum ImageDownsampler {
 
     static func image(from data: Data, maxPixelSize: Int) async -> UIImage? {
         let cgImage = await Task.detached(priority: .userInitiated) {
-            thumbnail(from: data, maxPixelSize: maxPixelSize)
+            guard let source = CGImageSourceCreateWithData(
+                data as CFData,
+                [kCGImageSourceShouldCache: false] as CFDictionary
+            ) else { return nil as CGImage? }
+            return PhotoSanitizer.thumbnail(source, maxPixelSize: maxPixelSize)
         }.value
         return cgImage.map { UIImage(cgImage: $0) }
-    }
-
-    private nonisolated static func thumbnail(from data: Data, maxPixelSize: Int) -> CGImage? {
-        guard let source = CGImageSourceCreateWithData(
-            data as CFData,
-            [kCGImageSourceShouldCache: false] as CFDictionary
-        ) else { return nil }
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 }

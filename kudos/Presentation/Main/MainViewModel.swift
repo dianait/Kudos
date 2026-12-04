@@ -19,16 +19,16 @@ final class MainViewModel {
     var accomplishments: [AccomplishmentItem] = []
     var accomplishmentsCount: Int { accomplishments.count }
 
-    private let saveAccomplishmentUseCase: SaveAccomplishmentUseCaseProtocol
+    private let addAccomplishmentUseCase: AddAccomplishmentUseCase
     private let editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol
     private let repository: AccomplishmentRepositoryProtocol
 
     init(
-        saveAccomplishmentUseCase: SaveAccomplishmentUseCaseProtocol,
+        addAccomplishmentUseCase: AddAccomplishmentUseCase,
         editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol,
         repository: AccomplishmentRepositoryProtocol
     ) {
-        self.saveAccomplishmentUseCase = saveAccomplishmentUseCase
+        self.addAccomplishmentUseCase = addAccomplishmentUseCase
         self.editAccomplishmentUseCase = editAccomplishmentUseCase
         self.repository = repository
     }
@@ -52,7 +52,7 @@ final class MainViewModel {
         guard !trimmedText.isEmpty || selectedPhotoData != nil else { return }
 
         do {
-            try saveAccomplishmentUseCase.execute(text: text, photoData: selectedPhotoData)
+            try addAccomplishmentUseCase.execute(text: text, photoData: selectedPhotoData)
             errorMessage = nil
             showSavedMessage = true
             loadAccomplishments()
@@ -114,13 +114,17 @@ final class MainViewModel {
         }
     }
 
-    func imageSelected(_ image: UIImage) {
-        Task {
-            let compressed = await Task.detached(priority: .userInitiated) {
-                CameraHelpers.compressImage(image)
-            }.value
-            selectedPhotoData = compressed
+    /// Photo taken with the camera: goes through the same sanitizer as
+    /// library photos, so both show the same error when it fails.
+    func imageSelected(_ image: UIImage) async {
+        let data = await Task.detached(priority: .userInitiated) {
+            image.jpegData(compressionQuality: 0.9)
+        }.value
+        guard let data else {
+            errorMessage = Copies.Camera.photoLoadFailed
+            return
         }
+        await photoPicked(data)
     }
 
 }

@@ -12,7 +12,7 @@ struct StickiesView: View {
         id: "1",
         date: Date(),
         text: " ",
-        colorHex: Copies.Colors.yellow.rawValue,
+        colorHex: AccomplishmentColor.yellow.rawValue,
         photoData: nil
     )
 
@@ -20,7 +20,7 @@ struct StickiesView: View {
         id: "2",
         date: Date(),
         text: Copies.StickiesView.accomplishmentExample3,
-        colorHex: Copies.Colors.green.rawValue,
+        colorHex: AccomplishmentColor.green.rawValue,
         photoData: nil
     )
 
@@ -28,7 +28,7 @@ struct StickiesView: View {
         id: "3",
         date: Date(),
         text: Copies.StickiesView.accomplishmentExample2,
-        colorHex: Copies.Colors.blue.rawValue,
+        colorHex: AccomplishmentColor.blue.rawValue,
         photoData: nil
     )
 
@@ -36,7 +36,7 @@ struct StickiesView: View {
         id: "4",
         date: Date(),
         text: Copies.StickiesView.accomplishmentExample1,
-        colorHex: Copies.Colors.orange.rawValue,
+        colorHex: AccomplishmentColor.orange.rawValue,
         photoData: nil
     )
 

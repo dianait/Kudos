@@ -28,12 +28,10 @@ struct MainView: View {
                 StickiesViewOverview(viewModel: viewModel)
                 Spacer()
             }
-            .savedConfirmation(isPresented: $viewModel.showSavedMessage, onDismiss: {
-                Task {
-                    try? await Task.sleep(for: .seconds(Timing.savedMessageDismissDelay))
-                    viewModel.hideSavedMessage()
-                }
-            })
+            .savedConfirmation(
+                isPresented: $viewModel.showSavedMessage,
+                onDismiss: { viewModel.hideSavedMessage() }
+            )
             .importedConfirmation(
                 isPresented: $viewModel.showImportedMessage,
                 title: Copies.Backup.importedConfirmationTitle,
@@ -55,7 +53,7 @@ struct MainView: View {
             }
             .onChange(of: selectedImage) { _, newImage in
                 if let image = newImage {
-                    viewModel.imageSelected(image)
+                    Task { await viewModel.imageSelected(image) }
                     selectedImage = nil
                 }
             }

@@ -37,7 +37,7 @@ struct ShareCardView: View {
         }
         .padding(32)
         .frame(width: Self.width)
-        .background(Color.fromString(colorHex))
+        .background(AccomplishmentColor(name: colorHex).color)
         .environment(\.colorScheme, .light)
     }
 

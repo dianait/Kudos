@@ -151,8 +151,8 @@
 "onboarding_page2_subtitle" = "Una pequeña celebración por cada paso que das.";
 "onboarding_page3_title" = "Mira tu tarrito crecer";
 "onboarding_page3_subtitle" = "Cada logro se suma. Mira lo lejos que has llegado.";
-"onboarding_page4_title" = "Solo en tu móvil";
-"onboarding_page4_subtitle" = "Sin cuenta. Sin servidores. Sin rastreo.";
+"onboarding_page4_title" = "Solo en tus dispositivos";
+"onboarding_page4_subtitle" = "Sin cuenta. Sin rastreo. Sincronizado con tu propio iCloud.";
 "onboarding_button_next" = "Siguiente";
 "onboarding_button_start" = "Empezar";
 "onboarding_button_skip" = "Saltar";

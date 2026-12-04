@@ -47,8 +47,6 @@
 		509F51B82F93C9860075353A /* ValidationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509F51A32F93C9860075353A /* ValidationError.swift */; };
 		56110374B5A974038BBA1CB2 /* AccomplishmentColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7961A1285D0067779E75F8 /* AccomplishmentColor.swift */; };
 		50BAC0010000000000000001 /* AccomplishmentBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0010000000000000002 /* AccomplishmentBackup.swift */; };
-		50BAC0020000000000000001 /* ExportBackupUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0020000000000000002 /* ExportBackupUseCaseProtocol.swift */; };
-		50BAC0030000000000000001 /* ImportBackupUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0030000000000000002 /* ImportBackupUseCaseProtocol.swift */; };
 		50BAC0040000000000000001 /* ExportBackupUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0040000000000000002 /* ExportBackupUseCase.swift */; };
 		50BAC0050000000000000001 /* ImportBackupUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0050000000000000002 /* ImportBackupUseCase.swift */; };
 		50BAC0060000000000000001 /* ExportBackupUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */; };
@@ -142,8 +140,6 @@
 		504E5AAF2F9521AD007468F4 /* MainViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModelTests.swift; sourceTree = "<group>"; };
 		509F51A32F93C9860075353A /* ValidationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationError.swift; sourceTree = "<group>"; };
 		50BAC0010000000000000002 /* AccomplishmentBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentBackup.swift; sourceTree = "<group>"; };
-		50BAC0020000000000000002 /* ExportBackupUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCaseProtocol.swift; sourceTree = "<group>"; };
-		50BAC0030000000000000002 /* ImportBackupUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCaseProtocol.swift; sourceTree = "<group>"; };
 		50BAC0040000000000000002 /* ExportBackupUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCase.swift; sourceTree = "<group>"; };
 		50BAC0050000000000000002 /* ImportBackupUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBackupUseCase.swift; sourceTree = "<group>"; };
 		50BAC0060000000000000002 /* ExportBackupUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportBackupUseCaseTests.swift; sourceTree = "<group>"; };
@@ -353,8 +349,6 @@
 			isa = PBXGroup;
 			children = (
 				502ED54B2F943B200076B94F /* AccomplishmentRepositoryProtocol.swift */,
-				50BAC0020000000000000002 /* ExportBackupUseCaseProtocol.swift */,
-				50BAC0030000000000000002 /* ImportBackupUseCaseProtocol.swift */,
 			);
 			path = Protocols;
 			sourceTree = "<group>";
@@ -720,8 +714,6 @@
 				1338C6DE2BB0A2BF0061FBEB /* RoundedCross.swift in Sources */,
 				0BD0AAA0000000000000C002 /* RootView.swift in Sources */,
 				50BAC0010000000000000001 /* AccomplishmentBackup.swift in Sources */,
-				50BAC0020000000000000001 /* ExportBackupUseCaseProtocol.swift in Sources */,
-				50BAC0030000000000000001 /* ImportBackupUseCaseProtocol.swift in Sources */,
 				50BAC0040000000000000001 /* ExportBackupUseCase.swift in Sources */,
 				50BAC0050000000000000001 /* ImportBackupUseCase.swift in Sources */,
 			);

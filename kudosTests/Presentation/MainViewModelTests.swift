@@ -9,13 +9,12 @@ import UIKit
 struct MainViewModelTests {
 
     private func makeSUT(
-        editUseCase: MockEditAccomplishmentUseCase? = nil,
         repository: FakeAccomplishmentRepository? = nil
     ) -> MainViewModel {
         let repository = repository ?? FakeAccomplishmentRepository()
         return MainViewModel(
             addAccomplishmentUseCase: AddAccomplishmentUseCase(repository: repository),
-            editAccomplishmentUseCase: editUseCase ?? MockEditAccomplishmentUseCase(),
+            editAccomplishmentUseCase: EditAccomplishmentUseCase(repository: repository),
             repository: repository
         )
     }
@@ -75,21 +74,21 @@ struct MainViewModelTests {
 
     @Test("edit calls use case, reloads and returns true")
     func editSucceeds() {
-        let editUseCase = MockEditAccomplishmentUseCase()
         let item = makeItem()
-        let sut = makeSUT(editUseCase: editUseCase, repository: .init(items: [item]))
+        let repository = FakeAccomplishmentRepository(items: [item])
+        let sut = makeSUT(repository: repository)
 
         let result = sut.edit(item, newText: "Corregido")
 
         #expect(result)
-        #expect(editUseCase.lastText == "Corregido")
+        #expect(repository.lastTextUpdate?.text == "Corregido")
         #expect(sut.accomplishments.count == 1)
         #expect(sut.errorMessage == nil)
     }
 
     @Test("edit sets errorMessage and returns false on failure")
     func editFails() {
-        let sut = makeSUT(editUseCase: MockEditAccomplishmentUseCase(shouldThrow: true))
+        let sut = makeSUT()
 
         let result = sut.edit(makeItem(), newText: "")
 
@@ -289,17 +288,4 @@ struct MainViewModelTests {
 
 private func makeItem() -> AccomplishmentItem {
     AccomplishmentItem(id: UUID().uuidString, date: Date(), text: "Logro", colorHex: "blue", photoData: nil)
-}
-
-@MainActor
-private final class MockEditAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol {
-    var lastText: String?
-    private let shouldThrow: Bool
-
-    init(shouldThrow: Bool = false) { self.shouldThrow = shouldThrow }
-
-    func execute(item: AccomplishmentItem, newText: String) throws {
-        if shouldThrow { throw TestError.generic }
-        lastText = newText
-    }
 }

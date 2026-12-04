@@ -6,15 +6,16 @@ import Foundation
 @MainActor
 struct BackupViewModelTests {
 
-    private func makeSUT(
-        export: MockExportBackupUseCase? = nil,
-        importer: MockImportBackupUseCase? = nil
-    ) -> BackupViewModel {
+    private func makeSUT(repository: FakeAccomplishmentRepository = .init()) -> BackupViewModel {
         BackupViewModel(
-            exportUseCase: export ?? MockExportBackupUseCase(),
-            importUseCase: importer ?? MockImportBackupUseCase(),
+            exportUseCase: ExportBackupUseCase(repository: repository),
+            importUseCase: ImportBackupUseCase(repository: repository),
             dateProvider: { Date(timeIntervalSince1970: 0) }
         )
+    }
+
+    private func makeItem(id: String = "a", text: String = "Logro") -> AccomplishmentItem {
+        AccomplishmentItem(id: id, date: Date(timeIntervalSince1970: 0), text: text, colorHex: "blue", photoData: nil)
     }
 
     private func writeTempFile(_ data: Data) throws -> URL {
@@ -28,12 +29,13 @@ struct BackupViewModelTests {
     // MARK: - Export
 
     @Test("prepareExport creates a payload with a dated filename")
-    func prepareExportCreatesPayload() async {
-        let sut = makeSUT(export: MockExportBackupUseCase(result: Data("{}".utf8)))
+    func prepareExportCreatesPayload() async throws {
+        let sut = makeSUT(repository: .init(items: [makeItem(text: "Mi logro")]))
 
         await sut.prepareExport()
 
-        #expect(sut.pendingExport?.data == Data("{}".utf8))
+        let data = try #require(sut.pendingExport?.data)
+        #expect(String(decoding: data, as: UTF8.self).contains("Mi logro"))
         #expect(sut.pendingExport?.suggestedFilename.hasSuffix("-1970-01-01.json") == true)
         #expect(sut.isWorking == false)
         #expect(sut.errorMessage == nil)
@@ -41,7 +43,7 @@ struct BackupViewModelTests {
 
     @Test("prepareExport shows an error when the use case fails")
     func prepareExportFailure() async {
-        let sut = makeSUT(export: MockExportBackupUseCase(shouldThrow: true))
+        let sut = makeSUT(repository: .init(fetchThrows: true))
 
         await sut.prepareExport()
 
@@ -54,22 +56,24 @@ struct BackupViewModelTests {
 
     @Test("handleImport passes the file contents and stores the result")
     func handleImportSuccess() async throws {
-        let importer = MockImportBackupUseCase(result: ImportBackupResult(imported: 3, skipped: 1))
-        let sut = makeSUT(importer: importer)
-        let url = try writeTempFile(Data("contenido".utf8))
+        let source = FakeAccomplishmentRepository(items: [makeItem(id: "a"), makeItem(id: "b")])
+        let backup = try await ExportBackupUseCase(repository: source).execute()
+        let target = FakeAccomplishmentRepository(items: [makeItem(id: "b")])
+        let sut = makeSUT(repository: target)
+        let url = try writeTempFile(backup)
         defer { try? FileManager.default.removeItem(at: url) }
 
         await sut.handleImport(from: url)
 
-        #expect(importer.receivedData == Data("contenido".utf8))
-        #expect(sut.importResult == ImportBackupResult(imported: 3, skipped: 1))
+        #expect(target.lastInsertedIDs == ["a"])
+        #expect(sut.importResult == ImportBackupResult(imported: 1, skipped: 1))
         #expect(sut.errorMessage == nil)
         #expect(sut.isWorking == false)
     }
 
     @Test("handleImport maps ImportBackupError to a message")
     func handleImportKnownError() async throws {
-        let sut = makeSUT(importer: MockImportBackupUseCase(error: .invalidFormat))
+        let sut = makeSUT()
         let url = try writeTempFile(Data("x".utf8))
         defer { try? FileManager.default.removeItem(at: url) }
 
@@ -81,47 +85,13 @@ struct BackupViewModelTests {
 
     @Test("handleImport reports a missing file without calling the use case")
     func handleImportMissingFile() async {
-        let importer = MockImportBackupUseCase()
-        let sut = makeSUT(importer: importer)
+        let repository = FakeAccomplishmentRepository()
+        let sut = makeSUT(repository: repository)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("no-existe-\(UUID().uuidString).json")
 
         await sut.handleImport(from: url)
 
-        #expect(importer.receivedData == nil)
+        #expect(repository.lastInserted.isEmpty)
         #expect(sut.errorMessage != nil)
-    }
-}
-
-@MainActor
-private final class MockExportBackupUseCase: ExportBackupUseCaseProtocol {
-    private let result: Data
-    private let shouldThrow: Bool
-
-    init(result: Data = Data(), shouldThrow: Bool = false) {
-        self.result = result
-        self.shouldThrow = shouldThrow
-    }
-
-    func execute() async throws -> Data {
-        if shouldThrow { throw TestError.generic }
-        return result
-    }
-}
-
-@MainActor
-private final class MockImportBackupUseCase: ImportBackupUseCaseProtocol {
-    private let result: ImportBackupResult
-    private let error: ImportBackupError?
-    private(set) var receivedData: Data?
-
-    init(result: ImportBackupResult = ImportBackupResult(imported: 0, skipped: 0), error: ImportBackupError? = nil) {
-        self.result = result
-        self.error = error
-    }
-
-    func execute(data: Data) async throws -> ImportBackupResult {
-        receivedData = data
-        if let error { throw error }
-        return result
     }
 }

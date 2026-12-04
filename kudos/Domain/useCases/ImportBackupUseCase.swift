@@ -69,7 +69,7 @@ final class ImportBackupUseCase: ImportBackupUseCaseProtocol {
             id: backup.id,
             date: backup.date,
             text: text,
-            colorHex: backup.colorHex,
+            colorHex: AccomplishmentColor(name: backup.colorHex).rawValue,
             photoData: photoData
         )
     }

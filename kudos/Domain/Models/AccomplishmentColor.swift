@@ -1,3 +1,5 @@
+import SwiftUI
+
 enum AccomplishmentColor: String, CaseIterable {
     case yellow
     case orange
@@ -25,5 +27,15 @@ enum AccomplishmentColor: String, CaseIterable {
         case .pink:    return (0.95,  0.85,  0.82)
         case .teal:    return (0.75,  0.88,  0.85)
         }
+    }
+
+    /// Unknown names fall back to yellow, the default sticky colour.
+    init(name: String) {
+        self = AccomplishmentColor(rawValue: name.lowercased()) ?? .yellow
+    }
+
+    var color: Color {
+        let rgb = rgbValues
+        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
     }
 }

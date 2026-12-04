@@ -2,327 +2,122 @@
 //  ConfettiSwiftUI.swift
 //  Confetti
 //
-//  Created by Simon Bachmann on 24.11.20.
+//  Trimmed from ConfettiSwiftUI (Simon Bachmann): only the configuration Kudos uses.
 //
 
 import SwiftUI
-import Foundation
 
-public enum ConfettiType: CaseIterable, Hashable {
-    public enum Shape {
-        case circle
-        case triangle
-        case square
-        case slimRectangle
-        case roundedCross
-    }
-
-    case shape(Shape)
-    case text(String)
-    case sfSymbol(symbolName: String)
-    case image(String)
-
-    public var view: AnyView {
-        switch self {
-        case .shape(.square):
-            return AnyView(Rectangle())
-        case .shape(.triangle):
-            return AnyView(Triangle())
-        case .shape(.slimRectangle):
-            return AnyView(SlimRectangle())
-        case .shape(.roundedCross):
-            return AnyView(RoundedCross())
-        case let .text(text):
-            return AnyView(Text(text))
-        case let .sfSymbol(symbolName):
-            return AnyView(Image(systemName: symbolName))
-        case let .image(image):
-            return AnyView(Image(image).resizable())
-        default:
-            return AnyView(Circle())
-        }
-    }
-
-    public static var allCases: [ConfettiType] {
-        return [.shape(.circle), .shape(.triangle), .shape(.square), .shape(.slimRectangle), .shape(.roundedCross)]
-    }
+private enum ConfettiStyle {
+    static let count = 30
+    static let colors: [Color] = [.blue, .red, .green, .yellow, .pink, .orange]
+    static let shapes: [AnyShape] = [
+        AnyShape(Circle()),
+        AnyShape(Rectangle()),
+        AnyShape(Triangle()),
+        AnyShape(SlimRectangle()),
+        AnyShape(RoundedCross())
+    ]
+    static let size: CGFloat = 12
+    static let rainHeight: CGFloat = 600
+    static let openingAngle: Double = 60
+    static let closingAngle: Double = 120
+    static let radius: CGFloat = 300
+    static let explosionDuration = Double(radius / 1300)
+    static let rainDuration = Double((rainHeight + radius) / 200)
+    static let totalDuration = explosionDuration + rainDuration
 }
 
-@available(iOS 14.0, macOS 11.0, watchOS 7, tvOS 14.0, *)
-public struct ConfettiCannon: View {
+struct ConfettiCannon: View {
     @Binding var counter: Int
-    @StateObject private var confettiConfig: ConfettiConfig
 
-    @State var animate: [Bool] = []
-    @State var finishedAnimationCounter = 0
-    @State var firstAppear = false
-
-    /// renders configurable confetti animaiton
-    /// - Parameters:
-    ///   - counter: on any change of this variable the animation is run
-    ///   - num: amount of confettis
-    ///   - colors: list of colors that is applied to the default shapes
-    ///   - confettiSize: size that confettis and emojis are scaled to
-    ///   - rainHeight: vertical distance that confettis pass
-    ///   - fadesOut: reduce opacity towards the end of the animation
-    ///   - opacity: maximum opacity that is reached during the animation
-    ///   - openingAngle: boundary that defines the opening angle in degrees
-    ///   - closingAngle: boundary that defines the closing angle in degrees
-    ///   - radius: explosion radius
-    ///   - repetitions: number of repetitions of the explosion
-    ///   - repetitionInterval: duration between the repetitions
-    public init(counter: Binding<Int>,
-                num: Int = 20,
-                confettis: [ConfettiType] = ConfettiType.allCases,
-                colors: [Color] = [.blue, .red, .green, .yellow, .pink, .orange],
-                confettiSize: CGFloat = 10.0,
-                rainHeight: CGFloat = 600.0,
-                fadesOut: Bool = true,
-                opacity: Double = 1.0,
-                openingAngle: Angle = .degrees(60),
-                closingAngle: Angle = .degrees(120),
-                radius: CGFloat = 300,
-                repetitions: Int = 0,
-                repetitionInterval: Double = 1.0)
-    {
-        _counter = counter
-        var shapes = [AnyView]()
-
-        for confetti in confettis {
-            for color in colors {
-                switch confetti {
-                case .shape:
-                    shapes.append(AnyView(confetti.view.foregroundColor(color).frame(width: confettiSize, height: confettiSize, alignment: .center)))
-                case .image:
-                    shapes.append(AnyView(confetti.view.frame(maxWidth: confettiSize, maxHeight: confettiSize)))
-                default:
-                    shapes.append(AnyView(confetti.view.foregroundColor(color).font(.system(size: confettiSize))))
-                }
-            }
-        }
-
-        _confettiConfig = StateObject(wrappedValue: ConfettiConfig(
-            num: num,
-            shapes: shapes,
-            colors: colors,
-            confettiSize: confettiSize,
-            rainHeight: rainHeight,
-            fadesOut: fadesOut,
-            opacity: opacity,
-            openingAngle: openingAngle,
-            closingAngle: closingAngle,
-            radius: radius,
-            repetitions: repetitions,
-            repetitionInterval: repetitionInterval
-        ))
-    }
-
-    public var body: some View {
-        ZStack {
-            ForEach(finishedAnimationCounter ..< animate.count, id: \.self) { _ in
-                ConfettiContainer(
-                    finishedAnimationCounter: $finishedAnimationCounter,
-                    confettiConfig: confettiConfig
-                )
-            }
-        }
-        .onAppear {
-            firstAppear = true
-        }
-        .onChange(of: counter) { _, newValue in
-            if firstAppear {
-                for i in 0 ... confettiConfig.repetitions {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + confettiConfig.repetitionInterval * Double(i)) {
-                        animate.append(false)
-                        if newValue > 0 && newValue < animate.count {
-                            animate[newValue - 1].toggle()
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@available(iOS 14.0, macOS 11.0, watchOS 7, tvOS 14.0, *)
-struct ConfettiContainer: View {
-    @Binding var finishedAnimationCounter: Int
-    @StateObject var confettiConfig: ConfettiConfig
-    @State var firstAppear = true
+    @State private var bursts = 0
+    @State private var finishedBursts = 0
+    @State private var hasAppeared = false
 
     var body: some View {
         ZStack {
-            ForEach(0 ... confettiConfig.num - 1, id: \.self) { _ in
-                ConfettiView(confettiConfig: confettiConfig)
+            ForEach(finishedBursts ..< bursts, id: \.self) { _ in
+                ConfettiContainer(finishedBursts: $finishedBursts)
             }
         }
-        .onAppear {
-            if firstAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + confettiConfig.animationDuration) {
-                    self.finishedAnimationCounter += 1
-                }
-                firstAppear = false
-            }
+        .onAppear { hasAppeared = true }
+        .onChange(of: counter) {
+            if hasAppeared { bursts += 1 }
         }
     }
 }
 
-@available(iOS 14.0, macOS 11.0, watchOS 7, tvOS 14.0, *)
-struct ConfettiView: View {
-    @State var location: CGPoint = .init(x: 0, y: 0)
-    @State var opacity: Double = 0.0
-    @StateObject var confettiConfig: ConfettiConfig
-
-    func getShape() -> AnyView {
-        // Safe use of randomElement with default value
-        return confettiConfig.shapes.randomElement() ?? AnyView(Circle())
-    }
-
-    func getColor() -> Color {
-        // Safe use of randomElement with default value
-        return confettiConfig.colors.randomElement() ?? .blue
-    }
-
-    func getSpinDirection() -> CGFloat {
-        let spinDirections: [CGFloat] = [-1.0, 1.0]
-        // Safe use of randomElement with default value
-        return spinDirections.randomElement() ?? 1.0
-    }
-
-    func getRandomExplosionTimeVariation() -> CGFloat {
-        CGFloat((0 ... 999).randomElement()!) / 2100
-    }
-
-    func getAnimationDuration() -> CGFloat {
-        return 0.2 + confettiConfig.explosionAnimationDuration + getRandomExplosionTimeVariation()
-    }
-
-    func getAnimation() -> SwiftUI.Animation {
-        return SwiftUI.Animation.timingCurve(0.1, 0.8, 0, 1, duration: getAnimationDuration())
-    }
-
-    func getDistance() -> CGFloat {
-        return pow(CGFloat.random(in: 0.01 ... 1), 2.0 / 7.0) * confettiConfig.radius
-    }
-
-    func getDelayBeforeRainAnimation() -> TimeInterval {
-        confettiConfig.explosionAnimationDuration * 0.1
-    }
+private struct ConfettiContainer: View {
+    @Binding var finishedBursts: Int
 
     var body: some View {
-        ConfettiAnimationView(shape: getShape(), color: getColor(), spinDirX: getSpinDirection(), spinDirZ: getSpinDirection())
-            .offset(x: location.x, y: location.y)
-            .opacity(opacity)
-            .onAppear {
-                withAnimation(getAnimation()) {
-                    opacity = confettiConfig.opacity
-
-                    let randomAngle: CGFloat
-                    if confettiConfig.openingAngle.degrees <= confettiConfig.closingAngle.degrees {
-                        randomAngle = CGFloat
-                            .random(in: CGFloat(confettiConfig.openingAngle.degrees) ... CGFloat(confettiConfig.closingAngle.degrees))
-                    } else {
-                        randomAngle = CGFloat
-                            .random(in: CGFloat(confettiConfig.openingAngle.degrees) ... CGFloat(confettiConfig.closingAngle.degrees + 360))
-                            .truncatingRemainder(dividingBy: 360)
-                    }
-
-                    let distance = getDistance()
-
-                    location.x = distance * cos(deg2rad(randomAngle))
-                    location.y = -distance * sin(deg2rad(randomAngle))
-                }
-
-                DispatchQueue.main.asyncAfter(deadline: .now() + getDelayBeforeRainAnimation()) {
-                    withAnimation(SwiftUI.Animation.timingCurve(0.12, 0, 0.39, 0, duration: confettiConfig.rainAnimationDuration)) {
-                        location.y += confettiConfig.rainHeight
-                        opacity = confettiConfig.fadesOut ? 0 : confettiConfig.opacity
-                    }
-                }
+        ZStack {
+            ForEach(0 ..< ConfettiStyle.count, id: \.self) { _ in
+                ConfettiView()
             }
-    }
-
-    func deg2rad(_ number: CGFloat) -> CGFloat {
-        return number * CGFloat.pi / 180
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(ConfettiStyle.totalDuration))
+            guard !Task.isCancelled else { return }
+            finishedBursts += 1
+        }
     }
 }
 
-struct ConfettiAnimationView: View {
-    @State var shape: AnyView
-    @State var color: Color
-    @State var spinDirX: CGFloat
-    @State var spinDirZ: CGFloat
-    @State var firstAppear = true
+private struct ConfettiView: View {
+    @State private var location: CGPoint = .zero
+    @State private var opacity = 0.0
 
-    @State var move = false
-    @State var xSpeed: Double = .random(in: 0.501 ... 2.201)
+    var body: some View {
+        ConfettiAnimationView(
+            shape: ConfettiStyle.shapes.randomElement() ?? AnyShape(Circle()),
+            color: ConfettiStyle.colors.randomElement() ?? .blue,
+            spinDirX: [-1.0, 1.0].randomElement() ?? 1,
+            spinDirZ: [-1.0, 1.0].randomElement() ?? 1
+        )
+        .offset(x: location.x, y: location.y)
+        .opacity(opacity)
+        .onAppear {
+            let variation = CGFloat((0 ... 999).randomElement() ?? 0) / 2100
+            let duration = 0.2 + ConfettiStyle.explosionDuration + variation
+            withAnimation(.timingCurve(0.1, 0.8, 0, 1, duration: duration)) {
+                opacity = 1
+                let angle = CGFloat.random(in: ConfettiStyle.openingAngle ... ConfettiStyle.closingAngle) * .pi / 180
+                let distance = pow(CGFloat.random(in: 0.01 ... 1), 2.0 / 7.0) * ConfettiStyle.radius
+                location.x = distance * cos(angle)
+                location.y = -distance * sin(angle)
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(ConfettiStyle.explosionDuration * 0.1))
+            guard !Task.isCancelled else { return }
+            withAnimation(.timingCurve(0.12, 0, 0.39, 0, duration: ConfettiStyle.rainDuration)) {
+                location.y += ConfettiStyle.rainHeight
+                opacity = 0
+            }
+        }
+    }
+}
 
-    @State var zSpeed = Double.random(in: 0.501 ... 2.201)
-    @State var anchor = CGFloat.random(in: 0 ... 1).rounded()
+private struct ConfettiAnimationView: View {
+    let shape: AnyShape
+    let color: Color
+    let spinDirX: CGFloat
+    let spinDirZ: CGFloat
+
+    @State private var move = false
+    @State private var xSpeed: Double = .random(in: 0.501 ... 2.201)
+    @State private var zSpeed: Double = .random(in: 0.501 ... 2.201)
+    @State private var anchor = CGFloat.random(in: 0 ... 1).rounded()
 
     var body: some View {
         shape
-            .foregroundColor(color)
+            .fill(color)
+            .frame(width: ConfettiStyle.size, height: ConfettiStyle.size)
             .rotation3DEffect(.degrees(move ? 360 : 0), axis: (x: spinDirX, y: 0, z: 0))
-            .animation(SwiftUI.Animation.linear(duration: xSpeed).repeatCount(10, autoreverses: false), value: move)
+            .animation(.linear(duration: xSpeed).repeatCount(10, autoreverses: false), value: move)
             .rotation3DEffect(.degrees(move ? 360 : 0), axis: (x: 0, y: 0, z: spinDirZ), anchor: UnitPoint(x: anchor, y: anchor))
-            .animation(SwiftUI.Animation.linear(duration: zSpeed).repeatForever(autoreverses: false), value: move)
-            .onAppear {
-                if firstAppear {
-                    move = true
-
-                }
-            }
-    }
-}
-
-class ConfettiConfig: ObservableObject {
-    init(
-        num: Int,
-        shapes: [AnyView],
-        colors: [Color],
-        confettiSize: CGFloat,
-        rainHeight: CGFloat,
-        fadesOut: Bool,
-        opacity: Double,
-        openingAngle: Angle,
-        closingAngle: Angle,
-        radius: CGFloat,
-        repetitions: Int,
-        repetitionInterval: Double
-    ) {
-        self.num = num
-        self.shapes = shapes
-        self.colors = colors
-        self.confettiSize = confettiSize
-        self.rainHeight = rainHeight
-        self.fadesOut = fadesOut
-        self.opacity = opacity
-        self.openingAngle = openingAngle
-        self.closingAngle = closingAngle
-        self.radius = radius
-        self.repetitions = repetitions
-        self.repetitionInterval = repetitionInterval
-        explosionAnimationDuration = Double(radius / 1300)
-        rainAnimationDuration = Double((rainHeight + radius) / 200)
-    }
-
-    @Published var num: Int
-    @Published var shapes: [AnyView]
-    @Published var colors: [Color]
-    @Published var confettiSize: CGFloat
-    @Published var rainHeight: CGFloat
-    @Published var fadesOut: Bool
-    @Published var opacity: Double
-    @Published var openingAngle: Angle
-    @Published var closingAngle: Angle
-    @Published var radius: CGFloat
-    @Published var repetitions: Int
-    @Published var repetitionInterval: Double
-    @Published var explosionAnimationDuration: Double
-    @Published var rainAnimationDuration: Double
-
-    var animationDuration: Double {
-        return explosionAnimationDuration + rainAnimationDuration
+            .animation(.linear(duration: zSpeed).repeatForever(autoreverses: false), value: move)
+            .onAppear { move = true }
     }
 }

@@ -19,6 +19,7 @@ enum Icon: String {
     case camera = "camera.fill"
     case photo = "photo.fill"
     case photoLibrary = "photo.on.rectangle"
+    case illustration = "apple.image.playground"
     case xmark = "xmark.circle.fill"
     case heart = "heart.fill"
     case globe = "globe"

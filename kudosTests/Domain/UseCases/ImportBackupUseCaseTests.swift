@@ -228,14 +228,29 @@ struct ImportBackupUseCaseTests {
         }
     }
 
+    @Test("execute normalises an unknown colour to yellow and keeps a known one")
+    func normalisesColours() async throws {
+        let backup = makeFile([
+            makeBackup(id: "unknown", colorHex: "#FFCC00"),
+            makeBackup(id: "known", colorHex: "Teal")
+        ])
+        let repository = FakeAccomplishmentRepository(items: [])
+
+        _ = try await ImportBackupUseCase(repository: repository).execute(data: encode(backup))
+
+        let inserted = repository.lastInserted
+        #expect(inserted.first(where: { $0.id == "unknown" })?.colorHex == "yellow")
+        #expect(inserted.first(where: { $0.id == "known" })?.colorHex == "teal")
+    }
+
     // MARK: - Helpers
 
-    private func makeBackup(id: String, text: String = "logro", photoBase64: String? = nil) -> AccomplishmentBackup {
+    private func makeBackup(id: String, text: String = "logro", colorHex: String = "#FFCC00", photoBase64: String? = nil) -> AccomplishmentBackup {
         AccomplishmentBackup(
             id: id,
             date: Date(timeIntervalSince1970: 0),
             text: text,
-            colorHex: "#FFCC00",
+            colorHex: colorHex,
             photoBase64: photoBase64
         )
     }

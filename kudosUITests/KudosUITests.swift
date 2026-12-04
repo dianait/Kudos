@@ -1,10 +1,11 @@
 import XCTest
 
+@MainActor
 final class KudosUITests: XCTestCase {
     var app: XCUIApplication!
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-UITesting"]

@@ -37,7 +37,7 @@ struct Headline: View {
                         size: CGFloat(Size.extraLarge.rawValue),
                         design: .rounded
                     ))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color("OrangeText"))
                     .accessibilityIdentifier(A11y.MainView.titleIdentifier)
 
                 Text(Copies.AboutMe.description)
@@ -72,7 +72,7 @@ struct LandingLinkCard: View {
                     Text(Copies.AboutMe.Landing.description)
                     Text(landingURL.absoluteString)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Color("OrangeText"))
                 }
             }
         }

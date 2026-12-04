@@ -15,7 +15,8 @@ struct CarouselView: View {
     @State private var selectedYear: Int? = nil
     @State private var selectedArea: KudoArea? = nil
     @State private var recapYear: Int?
-    private let recapGenerator = RecapGenerator(
+    /// Static: a stored property would be rebuilt on every parent re-render.
+    private static let recapGenerator = RecapGenerator(
         writer: OnDeviceRecapWriter(),
         languageCode: { LocalizationManager.shared.currentLanguage }
     )
@@ -70,19 +71,10 @@ struct CarouselView: View {
         accomplishments.filter { matches($0, year: selectedYear, area: selectedArea) }
     }
 
-    private var visibleRange: Range<Int> {
-        let windowSize = Limits.carouselWindowSize
-        let halfWindow = windowSize / 2
-        let start = max(0, currentIndex - halfWindow)
-        let end = min(filteredAccomplishments.count, start + windowSize)
-        return start..<end
-    }
-
-    private var visibleItems: [(index: Int, item: AccomplishmentItem)] {
-        visibleRange.compactMap { index -> (Int, AccomplishmentItem)? in
-            guard index < filteredAccomplishments.count else { return nil }
-            return (index, filteredAccomplishments[index])
-        }
+    private func visibleItems(of filtered: [AccomplishmentItem]) -> [(index: Int, item: AccomplishmentItem)] {
+        let start = max(0, currentIndex - Limits.carouselWindowSize / 2)
+        let end = min(filtered.count, start + Limits.carouselWindowSize)
+        return (start..<max(start, end)).map { ($0, filtered[$0]) }
     }
 
     private var showsAreaPicker: Bool {
@@ -105,7 +97,9 @@ struct CarouselView: View {
     }
 
     private var carousel: some View {
-        VStack(spacing: 0) {
+        // Once per body: dragging re-runs it on every frame.
+        let filtered = filteredAccomplishments
+        return VStack(spacing: 0) {
             if !accomplishments.isEmpty {
                 Picker(A11y.CarouselView.yearFilterLabel, selection: $selectedYear) {
                     Text(Copies.CarouselFilter.all).tag(Int?.none)
@@ -132,15 +126,15 @@ struct CarouselView: View {
                 .padding(.bottom, Space.medium)
             }
 
-            if filteredAccomplishments.isEmpty {
+            if filtered.isEmpty {
                 EmptyStateView(onAddNew: onAddNew)
             } else {
                 ZStack {
                     Color("MainBackground")
                         .ignoresSafeArea()
 
-                    ForEach(visibleItems, id: \.item.id) { index, item in
-                        cardView(for: item, at: index)
+                    ForEach(visibleItems(of: filtered), id: \.item.id) { index, item in
+                        cardView(for: item, at: index, of: filtered.count)
                     }
                 }
                 .highPriorityGesture(dragGesture)
@@ -149,7 +143,7 @@ struct CarouselView: View {
         }
         .background(Color("MainBackground").ignoresSafeArea())
         .toolbar {
-            if recapGenerator.isAvailable, let year = selectedYear ?? availableYears.last {
+            if Self.recapGenerator.isAvailable, let year = selectedYear ?? availableYears.last {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { recapYear = year } label: {
                         Label(Copies.Recap.button, systemImage: Icon.sparkles.rawValue)
@@ -160,7 +154,7 @@ struct CarouselView: View {
         }
         .sheet(isPresented: Binding(get: { recapYear != nil }, set: { if !$0 { recapYear = nil } })) {
             if let year = recapYear {
-                RecapView(viewModel: RecapViewModel(generator: recapGenerator, items: accomplishments, year: year))
+                RecapView(viewModel: RecapViewModel(generator: Self.recapGenerator, items: accomplishments, year: year))
             }
         }
         .navigationDestination(item: $selectedItem) { item in
@@ -208,12 +202,12 @@ struct CarouselView: View {
     }
 
     @ViewBuilder
-    private func cardView(for item: AccomplishmentItem, at index: Int) -> some View {
+    private func cardView(for item: AccomplishmentItem, at index: Int, of totalCount: Int) -> some View {
         StickyView(item: item, delete: index == currentIndex ? { itemToDelete = item } : nil)
         .modifier(CarouselCardModifier(
             index: index,
             currentIndex: currentIndex,
-            totalCount: filteredAccomplishments.count,
+            totalCount: totalCount,
             translation: translation,
             isDragging: isDragging,
             canTap: canTap,

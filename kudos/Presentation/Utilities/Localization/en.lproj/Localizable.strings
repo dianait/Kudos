@@ -222,6 +222,17 @@
 "intent_add_kudo_text" = "Achievement";
 "intent_add_kudo_prompt" = "What did you achieve?";
 "intent_add_kudo_done" = "Saved in your jar! 🎉";
+"intent_kudo_type" = "Kudo";
+"intent_kudo_text" = "Text";
+"intent_kudo_date" = "Date";
+"intent_kudo_photo_only" = "Photo kudo";
+"intent_find_kudos_title" = "Find kudos";
+"intent_find_kudos_description" = "Find the kudos saved between two dates.";
+"intent_find_kudos_from" = "From";
+"intent_find_kudos_to" = "To";
+"intent_open_kudo_title" = "Open kudo";
+"intent_open_kudo_description" = "Open a kudo in your Kudos jar.";
+"intent_open_kudo_kudo" = "Kudo";
 
 /* Dictation */
 "dictation_button_label" = "Dictate your achievement";

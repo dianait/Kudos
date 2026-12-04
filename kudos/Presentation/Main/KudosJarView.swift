@@ -17,7 +17,7 @@ struct KudosJarImageView: View {
                     .font(.system(size: CGFloat(Size.medium.rawValue), weight: .bold))
                     .foregroundStyle(.white)
                     .padding(Dimensions.kudosJarBadgePadding)
-                    .background(reduceTransparency ? Color.orange : Color.orange.opacity(0.9))
+                    .background(Color("PrimaryButtonBackground").opacity(reduceTransparency ? 1 : 0.9))
                     .clipShape(Circle())
                     .overlay(Circle().stroke(Color.white, lineWidth: Dimensions.kudosJarBadgeStrokeWidth))
                     .offset(x: Dimensions.kudosJarBadgeOffsetX, y: CGFloat(Size.mediumLarge.rawValue))

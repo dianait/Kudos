@@ -22,13 +22,7 @@ struct EmptyStateView: View {
     private func cardView(width: CGFloat) -> some View {
         ZStack(alignment: .top) {
             RoundedRectangle(cornerRadius: CGFloat(Size.extraLarge.rawValue))
-                .fill(
-                    LinearGradient(
-                        gradient: Gradient(colors: [Color.orange, Color.orange.opacity(0.8)]),
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(Color("PrimaryButtonBackground"))
                 .overlay(backgroundCircles())
                 .shadow(color: Color.black.opacity(0.2), radius: 15, x: 0, y: 10)
                 .frame(width: width)
@@ -115,7 +109,7 @@ struct EmptyStateView: View {
             .padding(.horizontal, CGFloat(Size.extraExtraLarge.rawValue))
             .padding(.vertical, CGFloat(Size.mediumSmall.rawValue))
             .background(Capsule().fill(Color.white))
-            .foregroundStyle(.orange)
+            .foregroundStyle(Color("PrimaryButtonBackground"))
             .shadow(color: Color.black.opacity(0.15), radius: 8, x: 0, y: 4)
         }
         .padding(.top, CGFloat(Size.mediumSmall.rawValue))

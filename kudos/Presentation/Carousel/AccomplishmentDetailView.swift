@@ -164,6 +164,7 @@ struct AccomplishmentDetailView: View {
                 .shadow(color: Color.black.opacity(0.2), radius: 8, x: 0, y: 4)
                 .padding(.horizontal)
                 .padding(.top, Space.extraLarge)
+                .accessibilityLabel(A11y.StickyView.photoOnly)
         }
     }
 

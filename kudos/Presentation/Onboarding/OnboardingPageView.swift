@@ -26,6 +26,7 @@ struct OnboardingPageView: View {
                     .font(.system(size: CGFloat(Size.extraLarge.rawValue), weight: .bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Color("TextColor"))
+                    .accessibilityAddTraits(.isHeader)
 
                 if let subtitleKey = page.subtitleKey {
                     Text(subtitleKey.localized)

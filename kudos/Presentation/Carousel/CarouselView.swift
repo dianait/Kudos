@@ -206,6 +206,7 @@ struct CarouselView: View {
         StickyView(item: item, delete: index == currentIndex ? { itemToDelete = item } : nil)
         .modifier(CarouselCardModifier(
             index: index,
+            date: item.date,
             currentIndex: currentIndex,
             totalCount: totalCount,
             translation: translation,
@@ -220,6 +221,7 @@ struct CarouselView: View {
 
     private struct CarouselCardModifier: ViewModifier {
         let index: Int
+        let date: Date
         let currentIndex: Int
         let totalCount: Int
         let translation: CGFloat
@@ -241,8 +243,10 @@ struct CarouselView: View {
                 .opacity(cardOpacity)
                 .accessibilityElement(children: .combine)
                 // Label comes from the combined sticky (it includes the kudo text);
-                // the position goes in the value: "<text>, 2 of 5".
-                .accessibilityValue(A11y.CarouselView.itemLabel(index: index, total: totalCount))
+                // date and position go in the value: "<text>, Saved on 4 Dec 2026, 2 of 5".
+                .accessibilityValue(
+                    A11y.StickyView.dateLabel(date: date) + ", "
+                        + A11y.CarouselView.itemLabel(index: index, total: totalCount))
                 .accessibilityIdentifier(A11y.CarouselView.itemIdentifier(index: index + 1))
                 .accessibilityAddTraits(index == currentIndex ? .isButton : [])
                 // VoiceOver: only the front card is focusable; swipe up/down

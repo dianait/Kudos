@@ -32,6 +32,7 @@ struct HeaderView: View {
                 .padding(.horizontal)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: Space.small)

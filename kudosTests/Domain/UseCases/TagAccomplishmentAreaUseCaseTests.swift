@@ -64,6 +64,19 @@ struct TagAccomplishmentAreaUseCaseTests {
         #expect(repository.items.first?.area == nil)
     }
 
+    @Test("a text the model failed on is not sent again in the same session")
+    func failureNotRetried() async throws {
+        let repository = FakeAccomplishmentRepository(items: [item("1", text: "Falla")])
+        let tagger = FakeAreaTagger()
+        tagger.failingTexts = ["Falla"]
+        let sut = TagAccomplishmentAreaUseCase(repository: repository, tagger: tagger)
+
+        try await sut.tagUntagged()
+        try await sut.tagUntagged()
+
+        #expect(tagger.taggedTexts == ["Falla"])
+    }
+
     @Test("a text the model fails on stays untagged and the others still get tagged")
     func failureIsSkipped() async throws {
         let repository = FakeAccomplishmentRepository(items: [

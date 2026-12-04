@@ -14,6 +14,10 @@ protocol AreaTagging {
 final class TagAccomplishmentAreaUseCase {
     private let repository: AccomplishmentRepositoryProtocol
     private let tagger: AreaTagging
+    /// Launch and every return to the app start a run: never two at once.
+    private var isRunning = false
+    /// Texts the model failed on, not retried until the next launch.
+    private var failedTexts: Set<String> = []
 
     init(repository: AccomplishmentRepositoryProtocol, tagger: AreaTagging) {
         self.repository = repository
@@ -23,16 +27,21 @@ final class TagAccomplishmentAreaUseCase {
     var isAvailable: Bool { tagger.isAvailable }
 
     /// Tags every kudo that has text and no area yet (new, edited or old ones).
-    /// A text the model fails on is skipped and tried again next time.
+    /// A text the model fails on is skipped and tried again on the next launch.
     /// Returns how many kudos got an area.
     @discardableResult
     func tagUntagged() async throws -> Int {
-        guard tagger.isAvailable else { return 0 }
+        guard tagger.isAvailable, !isRunning else { return 0 }
+        isRunning = true
+        defer { isRunning = false }
         let pending = try repository.fetchAllSortedByDateDescending()
-            .filter { $0.area == nil && $0.hasText }
+            .filter { $0.area == nil && $0.hasText && !failedTexts.contains($0.text) }
         var tagged = 0
         for item in pending {
-            guard let area = try? await tagger.area(for: item.text) else { continue }
+            guard let area = try? await tagger.area(for: item.text) else {
+                failedTexts.insert(item.text)
+                continue
+            }
             try repository.updateArea(id: item.id, area: area)
             tagged += 1
         }

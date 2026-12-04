@@ -7,7 +7,7 @@ enum KudosStore {
     static let appGroupID = "group.dev.dianait.kudosapp"
     static let cloudKitContainerID = "iCloud.dev.dianait.kudosapp"
 
-    static var schema: Schema { Schema(versionedSchema: KudosSchemaV2.self) }
+    static var schema: Schema { Schema(versionedSchema: KudosSchemaV3.self) }
 
     /// The store before the widget existed: SwiftData's default location.
     static var legacyStoreURL: URL {

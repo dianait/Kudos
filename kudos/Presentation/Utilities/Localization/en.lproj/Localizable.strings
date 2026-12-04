@@ -215,6 +215,15 @@
 "dictation_error_failed" = "Couldn't listen. Try again.";
 "dictation_nothing_heard" = "I didn't hear anything. Try again?";
 
+"area_work" = "Work";
+"area_health" = "Health";
+"area_learning" = "Learning";
+"area_people" = "People";
+"area_creativity" = "Creativity";
+"area_other" = "Other";
+"area_none" = "No area";
+"area_menu_label" = "Area";
+"carousel_area_filter_label" = "Filter by area";
 "recap_title" = "Recap";
 "recap_button" = "Recap";
 "recap_period_label" = "Period";

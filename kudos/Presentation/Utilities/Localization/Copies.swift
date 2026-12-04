@@ -253,6 +253,12 @@ enum Copies {
         static var deniedMessage: String { "reminder_denied_message".localized }
     }
 
+    enum Area {
+        static func title(_ area: KudoArea) -> String { "area_\(area.rawValue)".localized }
+        static var none: String { "area_none".localized }
+        static var menuLabel: String { "area_menu_label".localized }
+    }
+
     enum Recap {
         static var title: String { "recap_title".localized }
         static var button: String { "recap_button".localized }

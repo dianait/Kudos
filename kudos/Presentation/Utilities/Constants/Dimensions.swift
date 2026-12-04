@@ -2,9 +2,6 @@ import SwiftUI
 
 enum Dimensions {
     // Text editor dimensions
-    static let textEditorWidth: CGFloat = 220
-    static let textEditorHeight: CGFloat = 150
-    static let counterFrameWidth: CGFloat = 250
     /// Square the editor's controls sit in, inside the sticky's edges.
     static let stickyEditorSize: CGFloat = 232
 

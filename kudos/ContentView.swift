@@ -79,10 +79,19 @@ struct ContentView: View {
                 viewModel?.loadAccomplishments()
             case .background:
                 WidgetCenter.shared.reloadAllTimelines()
+                refreshWeeklyReminder()
             default:
                 break
             }
         }
+    }
+
+    /// The reminder text is fixed when scheduled: rewrite it with this week's
+    /// kudos each time the app leaves the screen.
+    private func refreshWeeklyReminder() {
+        guard AppSettings.shared.weeklyReminderEnabled else { return }
+        let repository = SwiftDataAccomplishmentRepository(modelContext: modelContext)
+        Task { await WeeklyReminder.refreshIfAuthorized(repository: repository) }
     }
 
     /// The weekly reminder asks for a kudo: tapping it lands on the editor.

@@ -6,7 +6,6 @@ struct SettingsView: View {
     @Environment(AppSettings.self) var appSettings
     @Environment(\.modelContext) private var modelContext
 
-    @State private var showTipJar = false
     @State private var onboardingPresentation: OnboardingPresentation?
     @State private var backupViewModel: BackupViewModel?
     @State private var showFileImporter = false
@@ -76,7 +75,7 @@ struct SettingsView: View {
         .task(id: languageManager.currentLanguage) {
             icloudStatus = ICloudSyncStatus.current()
             if appSettings.weeklyReminderEnabled {
-                await WeeklyReminder.refreshIfAuthorized()
+                await WeeklyReminder.refreshIfAuthorized(repository: SwiftDataAccomplishmentRepository(modelContext: modelContext))
             }
             if backupViewModel == nil {
                 backupViewModel = AppFactory.makeBackupViewModel(modelContext: modelContext)
@@ -153,7 +152,7 @@ struct SettingsView: View {
 
     private func setWeeklyReminder(_ enabled: Bool) async {
         if enabled {
-            let granted = await WeeklyReminder.enable()
+            let granted = await WeeklyReminder.enable(repository: SwiftDataAccomplishmentRepository(modelContext: modelContext))
             appSettings.weeklyReminderEnabled = granted
             showNotificationsDenied = !granted
         } else {

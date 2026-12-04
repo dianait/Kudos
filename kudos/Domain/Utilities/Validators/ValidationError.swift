@@ -6,7 +6,4 @@ import Foundation
 enum ValidationError: Error, Equatable {
     case emptyText
     case textTooLong(maxLength: Int)
-    case invalidColor
-    case emptyPhoto
-    case emptyContent
 }

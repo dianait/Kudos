@@ -17,7 +17,6 @@ final class MainViewModel {
     var showCamera: Bool = false
     var errorMessage: String?
     var accomplishments: [AccomplishmentItem] = []
-    var accomplishmentsCount: Int { accomplishments.count }
 
     private let addAccomplishmentUseCase: AddAccomplishmentUseCase
     private let editAccomplishmentUseCase: EditAccomplishmentUseCase

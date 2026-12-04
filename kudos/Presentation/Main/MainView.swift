@@ -57,10 +57,11 @@ struct MainView: View {
                     selectedImage = nil
                 }
             }
-            .onChange(of: viewModel.accomplishmentsCount) { oldValue, newValue in
+            .onChange(of: viewModel.showSavedMessage) { _, saved in
+                // Only for a kudo saved here, not for ones from iCloud, a backup or Siri.
                 // Confetti uses a repeatForever animation, which keeps the app
                 // from going idle and blocks XCUITest queries: skip it in UI tests.
-                if newValue > oldValue && !reduceMotion && !Self.isUITesting {
+                if saved && !reduceMotion && !Self.isUITesting {
                     confettiCounter += 1
                 }
             }

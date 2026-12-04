@@ -39,7 +39,7 @@ struct OnboardingView: View {
             if !viewModel.isLastPage {
                 Button(action: viewModel.skip) {
                     Text("onboarding_button_skip".localized)
-                        .font(.system(size: CGFloat(Size.smallMedium.rawValue), weight: .medium))
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color("TextColor").opacity(0.6))
                 }
                 .padding(.trailing, Space.mediumLarge)
@@ -65,7 +65,7 @@ struct OnboardingView: View {
             languageManager.setLanguage(code)
         } label: {
             Text(flag)
-                .font(.system(size: CGFloat(Size.large.rawValue)))
+                .font(.title2)
                 .opacity(isActive ? 1.0 : 0.35)
                 .scaleEffect(isActive ? 1.0 : 0.85)
                 .animation(.easeInOut(duration: 0.2), value: languageManager.currentLanguage)
@@ -80,7 +80,7 @@ struct OnboardingView: View {
             withAnimation(.easeInOut) { viewModel.primaryButtonTapped() }
         }) {
             Text(viewModel.primaryButtonKey.localized)
-                .font(.system(size: CGFloat(Size.medium.rawValue), weight: .semibold))
+                .font(.headline)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Space.medium)

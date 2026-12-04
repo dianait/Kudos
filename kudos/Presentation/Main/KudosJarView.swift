@@ -14,7 +14,9 @@ struct KudosJarImageView: View {
                     .frame(width: Dimensions.kudosJarWidth, height: Dimensions.kudosJarHeight)
 
                 Text("\(count)")
-                    .font(.system(size: CGFloat(Size.medium.rawValue), weight: .bold))
+                    .font(.headline)
+                    // The badge sits on the jar image: grow, but not past it.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .foregroundStyle(.white)
                     .padding(Dimensions.kudosJarBadgePadding)
                     .background(reduceTransparency ? Color.orange : Color.orange.opacity(0.9))

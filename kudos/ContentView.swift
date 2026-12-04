@@ -71,6 +71,11 @@ struct ContentView: View {
         .onChange(of: KudoOpenRequest.shared.kudoId) {
             openKudoIfRequested()
         }
+        // kudos://kudo/<id>, from the widget.
+        .onOpenURL { url in
+            guard url.host() == "kudo" else { return }
+            KudoOpenRequest.shared.kudoId = url.lastPathComponent
+        }
         // Kudos can arrive from outside this screen: iCloud from other devices
         // or Siri. The list is a snapshot, so reload it when that happens.
         .onReceive(Self.storeChanges) { _ in

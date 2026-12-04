@@ -20,12 +20,12 @@ final class MainViewModel {
     var accomplishmentsCount: Int { accomplishments.count }
 
     private let addAccomplishmentUseCase: AddAccomplishmentUseCase
-    private let editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol
+    private let editAccomplishmentUseCase: EditAccomplishmentUseCase
     private let repository: AccomplishmentRepositoryProtocol
 
     init(
         addAccomplishmentUseCase: AddAccomplishmentUseCase,
-        editAccomplishmentUseCase: EditAccomplishmentUseCaseProtocol,
+        editAccomplishmentUseCase: EditAccomplishmentUseCase,
         repository: AccomplishmentRepositoryProtocol
     ) {
         self.addAccomplishmentUseCase = addAccomplishmentUseCase

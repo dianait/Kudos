@@ -1,7 +1,7 @@
 import Foundation
 
 @MainActor
-final class ExportBackupUseCase: ExportBackupUseCaseProtocol {
+final class ExportBackupUseCase {
     private let repository: AccomplishmentRepositoryProtocol
     private let appVersion: String?
     private let dateProvider: () -> Date

@@ -7,12 +7,29 @@ Run them from anywhere; they find the repo themselves. To use a specific Xcode, 
 |---|---|
 | `scripts/testflight.sh` | Unit tests → build number + 1 → archive → upload to TestFlight |
 | `scripts/appstore.sh notes.txt` | Newest TestFlight build of the current version → "What's New" from `notes.txt` → App Review. Goes live once Apple approves it |
-| `scripts/test.sh` | Unit tests (`kudosTests`) on the newest iPhone simulator. `SIMULATOR="iPhone 17"` to pick one |
+| `scripts/test.sh` | Unit tests (`kudosTests`) on the newest iPhone simulator. `SIMULATOR="iPhone 17"` to pick one. Worktree-friendly: see below |
 | `scripts/bump-build.sh [n]` | Build number of every target: highest + 1, or exactly `n` |
 | `scripts/set-version.sh x.y[.z]` | Version (`MARKETING_VERSION`) of every target |
 | `scripts/install-device.sh` | Build, install and open the app on your iPhone. With more than one paired iPhone, it lists them: rerun with `DEVICE_ID=<udid>` |
 
 Build output goes to `build/` (ignored by git).
+
+## Tests from several worktrees at once
+
+`scripts/test.sh` can run in several git worktrees at the same time (for example, one coding agent per branch)
+without the builds or the simulators getting in each other's way:
+
+- Each checkout builds into its own `build/`, so they never share DerivedData.
+- In a linked worktree, the first run starts from an APFS clone of the main checkout's
+  `build/DerivedData-tests` (instant and takes no extra disk until files change), so resolved
+  Swift packages and cached modules are reused instead of rebuilt. Run the tests once in the main checkout for this to kick in.
+- Each linked worktree gets its own simulator, `Kudos-<folder name>`, created on the first run.
+  Delete it when you remove the worktree: `xcrun simctl delete "Kudos-<folder name>"`.
+
+```sh
+git worktree add ../Kudos-fix-x -b fix-x
+cd ../Kudos-fix-x && scripts/test.sh
+```
 
 ## Shipping a TestFlight build
 

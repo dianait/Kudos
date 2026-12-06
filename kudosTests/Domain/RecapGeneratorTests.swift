@@ -70,6 +70,18 @@ struct RecapGeneratorTests {
         #expect(writer.prompts.isEmpty)
     }
 
+    @Test("Instructions ask for short emoji lines and ban cheesy phrases")
+    func playfulInstructions() {
+        let instructions = RecapGenerator.instructions(language: "es")
+
+        #expect(instructions.contains("emoji"))
+        #expect(instructions.contains("3 to 5 short lines"))
+        #expect(instructions.contains("Lo logré"))
+        #expect(instructions.contains("celebramos cada paso"))
+        #expect(instructions.contains("never invent"))
+        #expect(instructions.contains("\"es\""))
+    }
+
     @Test("Writer errors are passed on")
     func writerFails() async {
         let (sut, _) = makeSUT(writer: FakeRecapWriter(fails: true))

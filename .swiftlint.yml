@@ -13,7 +13,6 @@ included:
 
 only_rules:
   - custom_rules
-  - force_try
   - force_cast
 
 custom_rules:
@@ -72,6 +71,12 @@ custom_rules:
     name: "Animation needs a value"
     regex: '^(?![ \t]*//)[^\n]*?\.animation\(\s*(\.[A-Za-z]+(\([^()]*\))?|nil|\.none)\s*\)'
     message: "Use .animation(_:value:): without value it animates every change, and the variant is deprecated."
+    severity: error
+
+  no_force_try:
+    name: "No try!"
+    regex: '^(?![ \t]*//)[^\n]*?\btry!'
+    message: "try! crashes the app on any error. Use do/catch or try? with a fallback. (SwiftLint's force_try doesn't fire in the Linux image.)"
     severity: error
 
   localized_outside_copies:

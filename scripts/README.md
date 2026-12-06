@@ -33,8 +33,12 @@ cd ../Kudos-fix-x && scripts/test.sh
 
 ## Shipping a TestFlight build
 
+**After every App Store release, raise the version before the next TestFlight build.** Once Apple approves a
+version, App Store Connect takes no more builds for it. `testflight.sh` checks this first and stops with the
+number to use.
+
 ```sh
-scripts/set-version.sh 1.11     # only when the version changes
+scripts/set-version.sh 1.11     # after each App Store release (and whenever the version changes)
 git commit -am "Version 1.11"
 scripts/testflight.sh           # --skip-tests, --no-bump
 git commit -am "Build 3"        # the script prints the exact line

@@ -1,0 +1,53 @@
+name: App Store
+
+# Started by hand (Actions tab, or the API): sends the newest TestFlight build
+# of the current version to App Review, like scripts/appstore.sh on the Mac.
+# Waits for the build if App Store Connect is still processing it. The version
+# goes live as soon as Apple approves it. Same secrets as the TestFlight
+# workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "What's New (same text for every language)"
+        required: true
+        type: string
+
+concurrency:
+  group: appstore
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: App Review
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          chmod 600 "$KEY"
+          echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+
+      - name: Send to App Review
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: |
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.txt"
+          # Starting the workflow is the confirmation appstore.rb asks for.
+          echo y | scripts/appstore.sh "$RUNNER_TEMP/notes.txt"
+
+      - name: Clean up
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

@@ -28,6 +28,7 @@ struct CarouselView: View {
     @State private var dragSessionId: UUID?
     @State private var lastDragEndTime: Date = .distantPast
     @State private var dragResetTask: Task<Void, Never>?
+    @State private var catalogCache = CarouselCatalogCache()
 
     private var isDragging: Bool {
         dragSessionId != nil
@@ -44,18 +45,18 @@ struct CarouselView: View {
         )
     }
 
+    private var catalog: CarouselCatalog { catalogCache.catalog(for: accomplishments) }
+
     private var availableYears: [Int] {
-        let years = Set(accomplishments.map { Calendar.current.component(.year, from: $0.date) })
-        return years.sorted()
+        catalog.years
     }
 
     private func count(for year: Int) -> Int {
-        accomplishments.filter { Calendar.current.component(.year, from: $0.date) == year }.count
+        catalog.count(for: year)
     }
 
     private var availableAreas: [KudoArea] {
-        let used = Set(accomplishments.compactMap(\.area))
-        return KudoArea.allCases.filter(used.contains)
+        catalog.areas
     }
 
     private var areaOptions: [ChipPicker<KudoArea?>.Option] {
@@ -64,7 +65,7 @@ struct CarouselView: View {
     }
 
     private func count(for area: KudoArea) -> Int {
-        accomplishments.filter { $0.area == area }.count
+        catalog.count(for: area)
     }
 
     private func matches(_ item: AccomplishmentItem, year: Int?, area: KudoArea?) -> Bool {
@@ -74,7 +75,7 @@ struct CarouselView: View {
     }
 
     private var filteredAccomplishments: [AccomplishmentItem] {
-        accomplishments.filter { matches($0, year: selectedYear, area: selectedArea) }
+        catalogCache.filtered(accomplishments, year: selectedYear, area: selectedArea)
     }
 
     private func visibleItems(of filtered: [AccomplishmentItem]) -> [(index: Int, item: AccomplishmentItem)] {

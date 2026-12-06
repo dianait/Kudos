@@ -10,6 +10,9 @@ enum KudosStore {
 
     private static let cloudKitActive = OSAllocatedUnfairLock(initialState: false)
 
+    /// Points of Interest for profiling launch and data access in Instruments.
+    static let signposter = OSSignposter(subsystem: "dev.dianait.kudosapp", category: .pointsOfInterest)
+
     /// Whether the app's store opened with iCloud sync (false after the fallback).
     static var isCloudKitActive: Bool { cloudKitActive.withLock { $0 } }
 
@@ -40,6 +43,9 @@ enum KudosStore {
     /// store. A build without the iCloud entitlement doesn't get that far:
     /// CloudKit traps the process, so unsigned builds must not call this.
     static func makeAppContainer() throws -> ModelContainer {
+        // Part of every cold launch: shows up in Instruments' Points of Interest.
+        let interval = signposter.beginInterval("Open store")
+        defer { signposter.endInterval("Open store", interval) }
         var url = legacyStoreURL
         if let sharedURL = sharedStoreURL, copyStoreIfNeeded(from: legacyStoreURL, to: sharedURL) {
             url = sharedURL

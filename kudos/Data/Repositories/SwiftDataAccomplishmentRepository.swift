@@ -16,6 +16,8 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
     }
     
     func fetchAllSortedByDateDescending(includingPhotos: Bool) throws -> [AccomplishmentItem] {
+        let interval = KudosStore.signposter.beginInterval("Fetch kudos")
+        defer { KudosStore.signposter.endInterval("Fetch kudos", interval) }
         let descriptor = FetchDescriptor<AccomplishmentEntity>(
             sortBy: [SortDescriptor(\.date, order: .reverse)])
         let entities = try modelContext.fetch(descriptor)

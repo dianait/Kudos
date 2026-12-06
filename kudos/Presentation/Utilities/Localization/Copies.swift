@@ -292,6 +292,10 @@ enum Copies {
                 .replacingOccurrences(of: "{days}", with: "\(days)")
                 .replacingOccurrences(of: "{photos}", with: "\(photos)")
         }
+        static var photosEyebrow: String { "wrapped_photos_eyebrow".localized }
+        static func photosCaption(count: Int) -> String {
+            "wrapped_photos_caption".localized.replacingOccurrences(of: "{count}", with: "\(count)")
+        }
         static var monthEyebrow: String { "wrapped_month_eyebrow".localized }
         static func monthCaption(count: Int) -> String {
             "wrapped_month_caption".localized.replacingOccurrences(of: "{count}", with: "\(count)")

@@ -90,4 +90,54 @@ struct WrappedStatsTests {
 
         #expect(sut.firstText == "first")
     }
+
+    @Test func noPhotosMeansNoPhotoIDs() {
+        let sut = stats([item(month: 1), item(month: 2)])
+
+        #expect(sut.photoIDs.isEmpty)
+        #expect(sut.firstPhotoID == nil)
+        #expect(sut.topMonthPhotoID == nil)
+    }
+
+    @Test func firstPhotoIsTheFirstKudoWithTextOnlyWhenItHasAPhoto() {
+        let withPhoto = item("first", month: 1, photo: true)
+        #expect(stats([withPhoto, item("later", month: 2, photo: true)]).firstPhotoID == withPhoto.id)
+
+        // The first kudo with text has no photo: no background, even if a later one has.
+        #expect(stats([item("first", month: 1), item("later", month: 2, photo: true)]).firstPhotoID == nil)
+    }
+
+    @Test func topMonthPhotoIsTheEarliestPhotoOfThatMonth() {
+        let early = item(month: 7, day: 2, photo: true)
+        let sut = stats([
+            item(month: 3, photo: true),
+            item(month: 7, day: 1),
+            early,
+            item(month: 7, day: 20, photo: true),
+        ])
+
+        #expect(sut.topMonth == 7)
+        #expect(sut.topMonthPhotoID == early.id)
+    }
+
+    @Test func photosAreSpreadOverMonthsInDateOrder() {
+        // Twelve photos in March and one in each of May and October.
+        let march = (1...12).map { item(month: 3, day: $0, photo: true) }
+        let may = item(month: 5, photo: true)
+        let october = item(month: 10, photo: true)
+
+        let sut = stats(march + [october, may, item(month: 6)])
+
+        #expect(sut.photoIDs.count == WrappedStats.maxPhotos)
+        #expect(sut.photoIDs.contains(may.id))
+        #expect(sut.photoIDs.contains(october.id))
+        // The rest are March's earliest, and everything is in date order.
+        #expect(sut.photoIDs == march.prefix(7).map(\.id) + [may.id, october.id])
+    }
+
+    @Test func photosFromOtherYearsAreLeftOut() {
+        let sut = stats([item(year: 2025, photo: true), item(year: 2026, photo: true)])
+
+        #expect(sut.photoIDs.count == 1)
+    }
 }

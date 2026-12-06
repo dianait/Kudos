@@ -20,6 +20,15 @@ struct WrappedStats: Equatable {
     let areas: [AreaCount]
     /// The first kudo of the year that has text.
     let firstText: String?
+    /// That first kudo's id when it also has a photo, for the page background.
+    let firstPhotoID: String?
+    /// The earliest kudo with a photo in the top month.
+    let topMonthPhotoID: String?
+    /// Up to `maxPhotos` kudos with a photo, spread over the months of the
+    /// year and in date order, for the "year in photos" page.
+    let photoIDs: [String]
+
+    static let maxPhotos = 9
 
     var isEmpty: Bool { total == 0 }
 
@@ -47,6 +56,32 @@ struct WrappedStats: Equatable {
             .compactMap { area in perArea[area].map { AreaCount(area: area, count: $0) } }
             .sorted { $0.count > $1.count }
 
-        firstText = inYear.first(where: \.hasText)?.text
+        let first = inYear.first(where: \.hasText)
+        firstText = first?.text
+        firstPhotoID = first?.hasPhoto == true ? first?.id : nil
+
+        let withPhotos = inYear.filter(\.hasPhoto)
+        topMonthPhotoID = withPhotos.first { calendar.component(.month, from: $0.date) == top?.key }?.id
+        photoIDs = Self.spreadOverMonths(withPhotos, calendar: calendar).map(\.id)
+    }
+
+    /// Takes the first photo of each month, then the second of each, and so
+    /// on, so one busy month doesn't fill the whole page. Input and output
+    /// are in date order.
+    private static func spreadOverMonths(
+        _ items: [AccomplishmentItem], calendar: Calendar
+    ) -> [AccomplishmentItem] {
+        let months = Dictionary(grouping: items) { calendar.component(.month, from: $0.date) }
+            .sorted { $0.key < $1.key }
+            .map(\.value)
+        var picked = [AccomplishmentItem]()
+        var round = 0
+        while picked.count < maxPhotos, months.contains(where: { $0.count > round }) {
+            for month in months where month.count > round && picked.count < maxPhotos {
+                picked.append(month[round])
+            }
+            round += 1
+        }
+        return picked.sorted { $0.date < $1.date }
     }
 }

@@ -12,6 +12,8 @@ enum ImageDownsampler {
 
     static func image(from data: Data, maxPixelSize: Int) async -> UIImage? {
         let cgImage = await Task.detached(priority: .userInitiated) {
+            let interval = KudosStore.signposter.beginInterval("Decode photo")
+            defer { KudosStore.signposter.endInterval("Decode photo", interval) }
             guard let source = CGImageSourceCreateWithData(
                 data as CFData,
                 [kCGImageSourceShouldCache: false] as CFDictionary

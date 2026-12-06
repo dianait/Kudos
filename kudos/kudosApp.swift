@@ -18,6 +18,14 @@ struct KudosApp: App {
     /// app must not open the real store.
     private static let isUnitTesting =
         ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    /// Profiling with a heavy in-memory data set (Debug only, see PerformanceSeed).
+    private static var isPerformanceSeed: Bool {
+        #if DEBUG
+        return PerformanceSeed.isRequested
+        #else
+        return false
+        #endif
+    }
 
     init() {
         let schema = KudosStore.schema
@@ -34,6 +42,15 @@ struct KudosApp: App {
                 let configuration = ModelConfiguration(
                     schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
                 container = try ModelContainer(for: schema, configurations: [configuration])
+            } else if Self.isPerformanceSeed {
+                #if DEBUG
+                let configuration = ModelConfiguration(
+                    schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+                container = try ModelContainer(for: schema, configurations: [configuration])
+                try PerformanceSeed.fill(container)
+                #else
+                container = try KudosStore.appContainer.get()
+                #endif
             } else {
                 // Shared with App Intents (Siri), which can run in this process.
                 container = try KudosStore.appContainer.get()

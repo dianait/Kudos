@@ -11,12 +11,13 @@ struct WrappedView: View {
     @State private var revealed = false
 
     enum Page: Hashable, CaseIterable {
-        case intro, total, month, areas, firstKudo, outro
+        case intro, total, photos, month, areas, firstKudo, outro
     }
 
     private var pages: [Page] {
         Page.allCases.filter { page in
             switch page {
+            case .photos: return !stats.photoIDs.isEmpty
             case .month: return stats.topMonth != nil
             case .areas: return !stats.areas.isEmpty
             case .firstKudo: return stats.firstText != nil
@@ -117,13 +118,34 @@ struct WrappedView: View {
         let colors: [Color] = switch page {
         case .intro: [Color(red: 0.70, green: 0.30, blue: 0.00), Color(red: 0.95, green: 0.55, blue: 0.20)]
         case .total: [Color(red: 0.20, green: 0.45, blue: 0.75), Color(red: 0.45, green: 0.70, blue: 0.90)]
+        case .photos: [Color(red: 0.85, green: 0.35, blue: 0.30), Color(red: 0.95, green: 0.60, blue: 0.35)]
         case .month: [Color(red: 0.35, green: 0.55, blue: 0.35), Color(red: 0.55, green: 0.75, blue: 0.50)]
         case .areas: [Color(red: 0.55, green: 0.25, blue: 0.55), Color(red: 0.85, green: 0.45, blue: 0.60)]
         case .firstKudo: [Color(red: 0.75, green: 0.55, blue: 0.10), Color(red: 0.90, green: 0.75, blue: 0.30)]
         case .outro: [Color(red: 0.70, green: 0.30, blue: 0.00), Color(red: 0.55, green: 0.25, blue: 0.55)]
         }
         return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+            .overlay {
+                // A kudo's own photo behind its page, darkened so the white text stays readable.
+                if let id = backgroundPhotoID(for: page) {
+                    WrappedPhotoView(id: id)
+                        .blur(radius: 4)
+                        .overlay(
+                            LinearGradient(
+                                colors: [.black.opacity(0.35), .black.opacity(0.6)],
+                                startPoint: .top, endPoint: .bottom))
+                        .transition(.opacity)
+                }
+            }
             .overlay(.black.opacity(0.12))
+    }
+
+    private func backgroundPhotoID(for page: Page) -> String? {
+        switch page {
+        case .month: stats.topMonthPhotoID
+        case .firstKudo: stats.firstPhotoID
+        default: nil
+        }
     }
 
     // MARK: - Pages
@@ -144,6 +166,8 @@ struct WrappedView: View {
                 spokenBig: "\(stats.total)",
                 caption: Copies.Wrapped.totalCaption(days: stats.activeDays, photos: stats.withPhoto)
             )
+        case .photos:
+            photosPage
         case .month:
             story(
                 eyebrow: Copies.Wrapped.monthEyebrow,
@@ -192,6 +216,40 @@ struct WrappedView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([eyebrow, spokenBig ?? big, caption].compactMap { $0 }.joined(separator: ", "))
     }
+
+    private var photosPage: some View {
+        let columns = Array(repeating: GridItem(.flexible(), spacing: Space.medium), count: 3)
+        return VStack(spacing: Space.mediumLarge) {
+            Text(Copies.Wrapped.photosEyebrow)
+                .font(.title3.weight(.semibold))
+                .opacity(0.9)
+            LazyVGrid(columns: columns, spacing: Space.medium) {
+                ForEach(Array(stats.photoIDs.enumerated()), id: \.element) { offset, id in
+                    WrappedPhotoView(id: id)
+                        .aspectRatio(1, contentMode: .fit)
+                        .padding(4)
+                        .background(.white)
+                        .shadow(color: .black.opacity(0.25), radius: 6, y: 4)
+                        // Polaroids tossed on a table, landing one after another.
+                        .rotationEffect(.degrees(revealed || reduceMotion ? Self.tilts[offset % Self.tilts.count] : 0))
+                        .scaleEffect(revealed || reduceMotion ? 1 : 0.4)
+                        .opacity(revealed ? 1 : 0)
+                        .animation(
+                            reduceMotion ? nil : .spring(duration: 0.6).delay(Double(offset) * 0.07),
+                            value: revealed)
+                }
+            }
+            .frame(maxWidth: 360)
+            Text(Copies.Wrapped.photosCaption(count: stats.withPhoto))
+                .font(.title3)
+                .opacity(revealed ? 0.95 : 0)
+        }
+        .multilineTextAlignment(.center)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Copies.Wrapped.photosEyebrow + ", " + Copies.Wrapped.photosCaption(count: stats.withPhoto))
+    }
+
+    private static let tilts: [Double] = [-4, 3, -2, 5, -3, 2, -5, 4, -1]
 
     private var areasPage: some View {
         let top = stats.areas.first?.count ?? 1

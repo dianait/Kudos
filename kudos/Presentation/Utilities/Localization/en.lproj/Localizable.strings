@@ -244,6 +244,8 @@
 "wrapped_total_eyebrow" = "This year you saved";
 "wrapped_total_caption" = "kudos on {days} different days";
 "wrapped_total_caption_photos" = "kudos on {days} different days, {photos} with a photo";
+"wrapped_photos_eyebrow" = "Your year in photos";
+"wrapped_photos_caption" = "{count} wins worth a picture";
 "wrapped_month_eyebrow" = "Your brightest month";
 "wrapped_month_caption" = "{count} kudos in a single month";
 "wrapped_areas_eyebrow" = "Where you shone most";

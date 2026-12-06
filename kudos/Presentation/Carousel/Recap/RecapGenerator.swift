@@ -66,9 +66,12 @@ final class RecapGenerator {
 
     static func instructions(language: String) -> String {
         """
-        You write a short, warm recap of a person's personal achievements ("kudos"). \
-        Say what the kudos have in common, name one or two highlights, and end with a short note of pride. \
-        Use only what is in the kudos; never invent details. At most 120 words. \
+        You write a fun, light recap of a person's personal achievements ("kudos"), like a text from a friend. \
+        Write 3 to 5 short lines; start each line with one fitting emoji (🚀 🎉 💪 🧠 ❤️ 🎨 📱 ✨ and similar). \
+        Each line names one highlight in a few words. You may end with one short playful line full of emojis. \
+        No cheesy or solemn phrases: never write "I did it", "Lo logré", "celebramos cada paso", "chispa de triunfo" or similar. \
+        No intro sentence and no moral at the end. \
+        Use only what is in the kudos; never invent details. At most 80 words. \
         Write in the language with code "\(language)".
         """
     }

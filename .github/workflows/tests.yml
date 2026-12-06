@@ -49,27 +49,40 @@ jobs:
       # the two test schemes. They share DerivedData: the app builds once.
       # kudosTests goes last: it embeds kudosTests.xctest in the app's
       # PlugIns, and building the UI scheme afterwards would drop it.
+      # Each scheme logs to its own file with a Build Timing Summary. The
+      # slowest phases are posted as a notice annotation, readable from the
+      # public API without downloading the log artifact.
       - name: Build for testing
         run: |
           for SCHEME in kudosUITests kudosTests; do
+          LOG="build-$SCHEME.log"
+          START=$SECONDS
           xcodebuild build-for-testing \
             -project kudos.xcodeproj \
             -scheme "$SCHEME" \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -derivedDataPath DerivedData \
+            -showBuildTimingSummary \
             CODE_SIGNING_ALLOWED=NO \
-            >> build.log 2>&1 || {
-              grep -E "error:" build.log | sort -u | head -40 | while IFS= read -r line; do
+            > "$LOG" 2>&1 || {
+              grep -E "error:" "$LOG" | sort -u | head -40 | while IFS= read -r line; do
                 f=$(echo "$line" | sed -nE "s#^$GITHUB_WORKSPACE/([^:]+\.swift):([0-9]+):.*#\1#p")
                 l=$(echo "$line" | sed -nE "s#^$GITHUB_WORKSPACE/[^:]+\.swift:([0-9]+):.*#\1#p")
                 msg=$(echo "$line" | sed -E 's/.*error: //' | cut -c1-900)
                 if [ -n "$f" ]; then echo "::error file=$f,line=$l::$msg"; else echo "::error::$msg"; fi
               done
-              tail -50 build.log
+              tail -50 "$LOG"
               exit 1
             }
+          WALL=$((SECONDS - START))
+          # Summary lines look like "SwiftCompile (90 tasks) | 123.456 seconds".
+          TOP=$(sed -n '/Build Timing Summary/,$p' "$LOG" \
+            | grep -E '\| *[0-9.]+ seconds' \
+            | awk -F'|' '{ s = $2; gsub(/[^0-9.]/, "", s); print s "\t" $0 }' \
+            | sort -rn | head -15 | cut -f2- | awk '{ printf "%s%%0A", $0 }')
+          echo "::notice title=Build timing: $SCHEME (${WALL}s wall clock)::${TOP:-no timing summary found}"
           done
-          grep -E "\*\* (BUILD|TEST BUILD)" build.log || true
+          grep -hE "\*\* (BUILD|TEST BUILD)" build-*.log || true
 
       - name: Wait for simulator
         run: |

@@ -3,9 +3,6 @@ name: Tests
 on:
   push:
     branches: ['**']
-    paths-ignore:
-      - '**/*.md'
-      - 'LICENSE'
   workflow_dispatch:
 
 concurrency:
@@ -15,8 +12,32 @@ concurrency:
 # One macOS job: build once, then run unit and UI tests without rebuilding.
 # Half the runner queueing and no duplicated build compared to a matrix.
 jobs:
+  # "Tests" is a required check, so it must report on every branch. When a
+  # branch only changes docs, the macOS job is skipped, which GitHub counts as
+  # passing; it's still one check, so a docs result can't race a real run.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ] || [ "${{ github.event_name }}" != "push" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          BASE=$(git merge-base origin/main HEAD)
+          CODE=$(git diff --name-only "$BASE" HEAD | grep -vE '(\.md|^LICENSE)$' || true)
+          echo "Changed outside docs:"; echo "${CODE:-  (none)}"
+          if [ -n "$CODE" ]; then echo "code=true"; else echo "code=false"; fi >> "$GITHUB_OUTPUT"
+
   test:
     name: Tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: macos-26
     timeout-minutes: 60
     steps:

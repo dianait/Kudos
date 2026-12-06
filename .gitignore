@@ -10,7 +10,9 @@
 xcuserdata/
 agents.md
 .agents/
-.claude/
+# Claude: share the project skills, keep local settings out
+.claude/*
+!.claude/skills/
 docs/
 CLAUDE.md
 

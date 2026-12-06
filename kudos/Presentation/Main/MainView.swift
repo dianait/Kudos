@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -5,6 +6,8 @@ struct MainView: View {
     @Bindable var viewModel: MainViewModel
     @Environment(LocalizationManager.self) var languageManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.requestReview) private var requestReview
+    @AppStorage("reviewPromptVersion") private var reviewPromptVersion = ""
     @State private var selectedImage: UIImage?
     @State private var confettiCounter: Int = 0
     let onShowMyKudos: () -> Void
@@ -64,6 +67,9 @@ struct MainView: View {
                 if saved && !reduceMotion && !Self.isUITesting {
                     confettiCounter += 1
                 }
+                if saved && !Self.isUITesting {
+                    askForReviewIfDue()
+                }
             }
             .alert(Copies.ErrorAlert.title, isPresented: Binding(
                 get: { viewModel.errorMessage != nil },
@@ -74,6 +80,22 @@ struct MainView: View {
                 Text(viewModel.errorMessage ?? "")
             }
             .background(Color("MainBackground"))
+        }
+    }
+
+    /// A happy moment: a kudo was just saved here. See ReviewPrompt for the rules.
+    private func askForReviewIfDue() {
+        let version = ReviewPrompt.currentVersion
+        guard ReviewPrompt.shouldAsk(
+            kudoCount: viewModel.accomplishments.count,
+            lastAskedVersion: reviewPromptVersion,
+            currentVersion: version
+        ) else { return }
+        reviewPromptVersion = version
+        Task {
+            // After the confetti and the saved message, not on top of them.
+            try? await Task.sleep(for: .seconds(2))
+            requestReview()
         }
     }
 }

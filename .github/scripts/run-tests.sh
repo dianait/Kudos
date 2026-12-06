@@ -22,7 +22,7 @@ xcodebuild test-without-building \
   -test-timeouts-enabled YES \
   -default-test-execution-time-allowance "$ALLOW" \
   -maximum-test-execution-time-allowance "$MAX" \
-  "${RETRY[@]}" \
+  ${RETRY[@]+"${RETRY[@]}"} \
   > "$TARGET.log" 2>&1 || status=$?
 
 grep -E "error:|failed|passed|\*\* TEST" "$TARGET.log" | tail -100 || true

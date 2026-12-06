@@ -5,7 +5,7 @@ Run them from anywhere; they find the repo themselves. To use a specific Xcode, 
 
 | Script | What it does |
 |---|---|
-| `scripts/testflight.sh` | Unit tests → build number + 1 → archive → upload to TestFlight |
+| `scripts/testflight.sh` | Unit tests → next build number (highest of the project and App Store Connect, + 1) → archive → upload to TestFlight |
 | `scripts/appstore.sh notes.txt` | Newest TestFlight build of the current version → "What's New" from `notes.txt` → App Review. Goes live once Apple approves it |
 | `scripts/test.sh` | Unit tests (`kudosTests`) on the newest iPhone simulator. `SIMULATOR="iPhone 17"` to pick one. Worktree-friendly: see below |
 | `scripts/bump-build.sh [n]` | Build number of every target: highest + 1, or exactly `n` |
@@ -41,6 +41,16 @@ git commit -am "Build 3"        # the script prints the exact line
 ```
 
 `testflight.sh` refuses to run with uncommitted changes, so every upload matches a commit.
+The build number is one more than the highest of the project and of the builds already in App Store Connect,
+so builds from the Mac and from CI never clash.
+
+### From GitHub, without the Mac
+
+The **TestFlight** workflow (Actions tab → TestFlight → Run workflow) does the same on a GitHub Mac runner,
+from `main`, without running the tests again (`main` only gets code through PRs whose Tests check passed).
+It doesn't commit the build number. It needs three repository secrets from the API key below:
+`ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` (the whole `.p8` file, `BEGIN`/`END` lines included).
+Xcode creates a development certificate on every run; the workflow revokes it at the end.
 After the upload, App Store Connect processes the build for a while before it shows in TestFlight.
 
 ## Publishing on the App Store

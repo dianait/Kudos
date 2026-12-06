@@ -33,10 +33,17 @@ enum Copies {
         }
     }
 
+    enum Onboarding {
+        static var skip: String { "onboarding_button_skip".localized }
+    }
+
     enum SettingsView {
         static var generalSection: String { "settings_general_section".localized }
         static var appearanceSection: String { "settings_appearance_section".localized }
         static var colorSchemeLabel: String { "settings_color_scheme_label".localized }
+        static var colorSchemeSystem: String { "settings_color_scheme_system".localized }
+        static var colorSchemeLight: String { "settings_color_scheme_light".localized }
+        static var colorSchemeDark: String { "settings_color_scheme_dark".localized }
         static var showOnboarding: String { "settings_show_onboarding".localized }
         static var dataSection: String { "settings_data_section".localized }
         static var dataSectionFooter: String { "settings_data_section_footer".localized }

@@ -16,9 +16,9 @@ enum AppColorScheme: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .system: return "settings_color_scheme_system".localized
-        case .light: return "settings_color_scheme_light".localized
-        case .dark: return "settings_color_scheme_dark".localized
+        case .system: return Copies.SettingsView.colorSchemeSystem
+        case .light: return Copies.SettingsView.colorSchemeLight
+        case .dark: return Copies.SettingsView.colorSchemeDark
         }
     }
 

@@ -46,6 +46,7 @@ struct EmptyStateView: View {
     }
 
     private func backgroundCircles() -> some View {
+        // swiftlint:disable:next foreach_indices - fixed set of decorative circles, never changes
         ForEach(circleOffsets.indices, id: \.self) { index in
             Circle()
                 .fill(Color.white.opacity(0.1))

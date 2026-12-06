@@ -50,6 +50,7 @@ struct WrappedView: View {
                             .contentShape(Rectangle())
                             // Like stories: the left third goes back, the rest goes on.
                             // VoiceOver swipes page by page through the TabView instead.
+                            // swiftlint:disable:next on_tap_gesture - VoiceOver pages with the TabView swipe
                             .onTapGesture { location in
                                 move(by: location.x < proxy.size.width / 3 ? -1 : 1)
                             }
@@ -78,7 +79,7 @@ struct WrappedView: View {
     private var header: some View {
         VStack(spacing: Space.small) {
             HStack(spacing: Space.extraSmall) {
-                ForEach(pages.indices, id: \.self) { i in
+                ForEach(Array(pages.enumerated()), id: \.element) { i, _ in
                     Capsule()
                         .fill(.white.opacity(i <= index ? 0.95 : 0.3))
                         .frame(height: 4)
@@ -262,7 +263,7 @@ struct WrappedView: View {
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
             VStack(alignment: .leading, spacing: Space.small) {
-                ForEach(Array(stats.areas.prefix(4).enumerated()), id: \.offset) { offset, entry in
+                ForEach(Array(stats.areas.prefix(4).enumerated()), id: \.element.area) { offset, entry in
                     VStack(alignment: .leading, spacing: Space.extraSmall) {
                         HStack {
                             Text(Copies.Area.title(entry.area))

@@ -3,4 +3,6 @@ enum CustomImage: String {
     case github
     case twitter
     case linkedin
+    /// Also named in Info.plist (`UILaunchScreen`).
+    case launchIcon = "LaunchIcon"
 }

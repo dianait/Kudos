@@ -17,8 +17,8 @@ Swift 6 language mode, `SWIFT_STRICT_CONCURRENCY = complete`. View models, use c
 - `@preconcurrency import`, `@unchecked Sendable` and `nonisolated(unsafe)` need a comment stating the safety invariant and when it can be removed.
 - Default argument values are evaluated nonisolated: `func makeSUT(mock: Mock = Mock())` with a `@MainActor` mock doesn't compile; use `Mock? = nil` and build it in the body.
 
-## Known debt
+## Callbacks the SDK marks @Sendable but calls synchronously
 
-`kudos/Data/Dictation/OnDeviceDictation.swift` warns in every build: a non-Sendable `AVAudioPCMBuffer` captured in the audio tap's `@Sendable` closure, and a captured `var consumed` read and mutated there (a real race). See issue #118.
+Some SDK blocks are `@Sendable` although they run synchronously on the caller's thread (e.g. `AVAudioConverter`'s input block). Don't capture mutable vars or non-Sendable values in them: put them in a small box whose `@unchecked Sendable` states that invariant (see `SingleBufferInput` in `OnDeviceDictation.swift`).
 
 Sources: [Swift Concurrency Agent Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) by Antoine van der Lee (MIT), fast path and smallest-safe-fix rules, adapted.

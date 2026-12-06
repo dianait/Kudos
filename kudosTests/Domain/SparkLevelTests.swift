@@ -21,6 +21,21 @@ struct SparkLevelTests {
         #expect(SparkLevel.allOut.styleInstruction?.contains("emojis") == true)
     }
 
+    @Test(arguments: [SparkLevel.spark, .allOut])
+    func livelierLevelsAskForEmojisAndBanCheesyPhrases(_ level: SparkLevel) throws {
+        let instruction = try #require(level.styleInstruction)
+
+        #expect(instruction.contains("emojis"))
+        #expect(!instruction.contains("No emojis"))
+        #expect(instruction.contains("Lo logré"))
+        #expect(instruction.contains("Do not"))
+    }
+
+    @Test func allOutAsksForMoreEmojisThanSpark() throws {
+        #expect(try #require(SparkLevel.spark.styleInstruction).contains("one or two"))
+        #expect(try #require(SparkLevel.allOut.styleInstruction).contains("three to five"))
+    }
+
     @Test func levelsAreOrderedFromPlainToFestive() {
         #expect(SparkLevel.allCases == [.asIs, .touch, .spark, .allOut])
         #expect(SparkLevel.asIs < SparkLevel.allOut)

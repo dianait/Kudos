@@ -57,6 +57,13 @@ enum A11y {
         static let text = "Recap Text"
     }
 
+    enum Wrapped {
+        static let button = "Wrapped Button"
+        static let view = "Wrapped View"
+        static let close = "Wrapped Close"
+        static let done = "Wrapped Done"
+    }
+
     enum CarouselView {
         static var label: String { "carousel_view_label".localized }
         static var hint: String { "carousel_view_hint".localized }

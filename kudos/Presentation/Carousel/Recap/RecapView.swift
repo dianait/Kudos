@@ -13,16 +13,20 @@ struct RecapView: View {
         return calendar.monthSymbols
     }
 
+    private var periodOptions: [ChipPicker<Int?>.Option] {
+        [.init(value: nil, title: Copies.Recap.wholeYear(viewModel.year))]
+            + (1...12).map { .init(value: $0, title: monthNames[$0 - 1].capitalized) }
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                Picker(Copies.Recap.periodLabel, selection: $viewModel.month) {
-                    Text(Copies.Recap.wholeYear(viewModel.year)).tag(Int?.none)
-                    ForEach(1...12, id: \.self) { month in
-                        Text(monthNames[month - 1].capitalized).tag(Int?.some(month))
-                    }
-                }
-                .pickerStyle(.menu)
+                ChipPicker(
+                    label: Copies.Recap.periodLabel,
+                    options: periodOptions,
+                    selection: $viewModel.month
+                )
+                .padding(.horizontal, -16)
                 .accessibilityIdentifier(A11y.Recap.periodPicker)
 
                 content

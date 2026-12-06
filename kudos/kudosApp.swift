@@ -12,7 +12,7 @@ struct KudosApp: App {
     @State private var isUsingInMemoryFallback: Bool = false
     @State private var showInMemoryWarning: Bool = false
 
-    private static let isUITesting = CommandLine.arguments.contains("-UITesting")
+    nonisolated private static let isUITesting = CommandLine.arguments.contains("-UITesting")
     /// Unit tests run inside the app. Their builds are unsigned on CI, and
     /// CloudKit traps (not throws) without the iCloud entitlement, so the host
     /// app must not open the real store.
@@ -68,7 +68,7 @@ struct KudosApp: App {
                     .environment(appSettings)
                     .modelContainer(modelContainer)
                     .preferredColorScheme(appSettings.colorSchemePreference.colorScheme)
-                    .transaction { transaction in
+                    .transaction { @Sendable transaction in
                         if Self.isUITesting { transaction.disablesAnimations = true }
                     }
                     .alert(Copies.InMemoryWarning.title, isPresented: $showInMemoryWarning) {

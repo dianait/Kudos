@@ -280,6 +280,28 @@ enum Copies {
         static var close: String { "recap_close".localized }
     }
 
+    enum Wrapped {
+        static var button: String { "wrapped_button".localized }
+        static var close: String { "wrapped_close".localized }
+        static var introEyebrow: String { "wrapped_intro_eyebrow".localized }
+        static var introCaption: String { "wrapped_intro_caption".localized }
+        static var totalEyebrow: String { "wrapped_total_eyebrow".localized }
+        static func totalCaption(days: Int, photos: Int) -> String {
+            let key = photos > 0 ? "wrapped_total_caption_photos" : "wrapped_total_caption"
+            return key.localized
+                .replacingOccurrences(of: "{days}", with: "\(days)")
+                .replacingOccurrences(of: "{photos}", with: "\(photos)")
+        }
+        static var monthEyebrow: String { "wrapped_month_eyebrow".localized }
+        static func monthCaption(count: Int) -> String {
+            "wrapped_month_caption".localized.replacingOccurrences(of: "{count}", with: "\(count)")
+        }
+        static var areasEyebrow: String { "wrapped_areas_eyebrow".localized }
+        static var firstEyebrow: String { "wrapped_first_eyebrow".localized }
+        static var outroCaption: String { "wrapped_outro_caption".localized }
+        static var outroButton: String { "wrapped_outro_button".localized }
+    }
+
     enum CarouselFilter {
         static var all: String { "carousel_filter_all".localized }
     }

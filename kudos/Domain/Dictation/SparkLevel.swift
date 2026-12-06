@@ -23,9 +23,9 @@ enum SparkLevel: Int, CaseIterable, Comparable, Sendable {
         case .touch:
             return "Fix punctuation and capitalization, remove filler words and repetitions. Keep the same words and tone otherwise. No emojis."
         case .spark:
-            return "Make it upbeat and celebratory, like a short note of pride to oneself. You may add one fitting emoji."
+            return "Make it upbeat and playful, short and natural. Add one or two fitting emojis. Do not start with or add cheesy phrases like \"I did it\" or \"¡Lo logré!\"."
         case .allOut:
-            return "Make it enthusiastic and festive, celebrating the achievement out loud. Add two or three fitting emojis."
+            return "Make it fun and festive with lots of fitting emojis (three to five), spread through the text, not only at the end. Do not start with or add cheesy phrases like \"I did it\" or \"¡Lo logré!\"."
         }
     }
 

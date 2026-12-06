@@ -58,6 +58,9 @@ Xcode creates a development certificate on every run; the workflow revokes it at
 
 The **App Store** workflow (Actions tab → App Store → Run workflow, with the "What’s New" text) sends the newest
 TestFlight build of the current version to App Review, like `appstore.sh`. If that build is still processing, it waits.
+
+Each TestFlight build is tagged `build/N` on the commit it was made from, and sending to review creates
+the tag `vX.Y` on that same commit plus a GitHub release with the What’s New text.
 After the upload, App Store Connect processes the build for a while before it shows in TestFlight.
 
 ## Publishing on the App Store

@@ -199,18 +199,36 @@ private final class BufferConverter: @unchecked Sendable {
         let ratio = outputFormat.sampleRate / buffer.format.sampleRate
         let capacity = AVAudioFrameCount((Double(buffer.frameLength) * ratio).rounded(.up)) + 1
         guard let output = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: capacity) else { return nil }
-        var consumed = false
+        let input = SingleBufferInput(buffer)
         var error: NSError?
         let status = converter.convert(to: output, error: &error) { _, inputStatus in
-            if consumed {
+            guard let next = input.next() else {
                 inputStatus.pointee = .noDataNow
                 return nil
             }
-            consumed = true
             inputStatus.pointee = .haveData
-            return buffer
+            return next
         }
         guard status != .error, error == nil, output.frameLength > 0 else { return nil }
         return output
+    }
+}
+
+/// Hands the converter one microphone buffer, then reports no more data.
+/// AVAudioConverter's input block is @Sendable, but the converter calls it
+/// synchronously inside convert(to:error:withInputFrom:), on the caller's
+/// thread, before that call returns; each conversion gets its own instance.
+// swiftlint:disable:next unsafe_concurrency_escape - only used synchronously within one convert call
+private final class SingleBufferInput: @unchecked Sendable {
+    private var buffer: AVAudioPCMBuffer?
+
+    init(_ buffer: AVAudioPCMBuffer) {
+        self.buffer = buffer
+    }
+
+    /// The buffer the first time, nil afterwards.
+    func next() -> AVAudioPCMBuffer? {
+        defer { buffer = nil }
+        return buffer
     }
 }

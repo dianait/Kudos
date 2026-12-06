@@ -44,6 +44,7 @@ iOS 26 or later. Spark ✨, areas, recap and illustrations need an iPhone with A
 ## For developers
 
 ```sh
+scripts/lint.sh            # Kudos guardrails (SwiftLint rules)
 scripts/test.sh            # unit tests on a simulator
 scripts/install-device.sh  # build and install on your iPhone
 scripts/testflight.sh      # tests, next build number, upload to TestFlight

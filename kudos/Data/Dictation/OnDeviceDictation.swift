@@ -184,6 +184,7 @@ final class OnDeviceDictation: SpeechDictating {
 /// @unchecked Sendable: AVAudioConverter isn't Sendable, but this object is
 /// only used from the input tap, which AVAudioEngine calls serially on one
 /// audio thread, so the converter is never touched concurrently.
+// swiftlint:disable:next unsafe_concurrency_escape - invariant documented above
 private final class BufferConverter: @unchecked Sendable {
     private let converter: AVAudioConverter?
     private let outputFormat: AVAudioFormat

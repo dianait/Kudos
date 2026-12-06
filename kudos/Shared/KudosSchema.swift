@@ -9,6 +9,7 @@ enum KudosSchemaV1: VersionedSchema {
 
     @Model
     final class AccomplishmentEntity {
+        // swiftlint:disable:next cloudkit_unique_constraint - shipped V1 schema, must stay as it was for migration
         @Attribute(.unique) var id: String
         var date: Date
         var text: String

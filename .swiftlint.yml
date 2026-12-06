@@ -1,0 +1,108 @@
+# Kudos guardrails: only rules that encode how this app is written (see
+# .claude/skills/kudos-ios). Not SwiftLint's default style rules.
+#
+# Errors fail CI. Warnings show on the PR. An exception is allowed with a
+# reason on the line before:
+#   // swiftlint:disable:next <rule> - <why this one is fine>
+
+included:
+  - kudos
+  - KudosWidget
+
+only_rules:
+  - custom_rules
+  - force_try
+  - force_cast
+
+custom_rules:
+  image_decode_main_thread:
+    name: "Decode images with ImageDownsampler"
+    regex: 'UIImage\(data:'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "UIImage(data:) decodes at full size, usually on the main thread. Use ImageDownsampler.image(from:maxPixelSize:) (display) or PhotoSanitizer (untrusted input)."
+    severity: error
+
+  localized_static_let:
+    name: "Localized strings are computed"
+    regex: 'static\s+let\s[^\n]*\.localized'
+    message: "static let freezes the language at first use; the app switches language at runtime. Use static var x: String { \"key\".localized }."
+    severity: error
+
+  text_literal_not_localized:
+    name: "No user-facing literals in Text"
+    regex: 'Text\("[A-Za-zÁÉÍÓÚÑáéíóúñ¿¡][^"\\\n]*"\)'
+    included: '/kudos/'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "Text(\"…\") isn't translated when the in-app language changes. Add the key to both Localizable.strings and use Copies."
+    severity: error
+
+  domain_framework_import:
+    name: "Domain is plain Swift"
+    regex: '^import\s+(SwiftUI|SwiftData|UIKit)\b'
+    included: '/kudos/Domain/'
+    message: "Domain must not depend on UI or persistence frameworks. Keep the type in Presentation or Data, or pass plain values."
+    severity: error
+
+  cloudkit_unique_constraint:
+    name: "No unique constraints (CloudKit)"
+    regex: '@Attribute\(\.unique\)|#Unique'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "CloudKit sync doesn't support unique constraints, and the store fails to open locally too. See references/swiftdata.md."
+    severity: error
+
+  query_outside_views:
+    name: "@Query only in views"
+    regex: '@Query\b'
+    included: '/(kudos/(Data|Domain|Shared|Intents)|KudosWidget)/'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "@Query only works inside SwiftUI views. Use a FetchDescriptor on a ModelContext."
+    severity: error
+
+  observable_object:
+    name: "Use @Observable"
+    regex: '\bObservableObject\b|@StateObject\b|@ObservedObject\b|@Published\b'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "Kudos uses the Observation framework: @Observable models owned with @State, @Bindable for bindings."
+    severity: error
+
+  unsafe_concurrency_escape:
+    name: "Justify unsafe concurrency escapes"
+    regex: '@unchecked\s+Sendable|nonisolated\(unsafe\)'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "Document why it's safe and disable this rule for the line: // swiftlint:disable:next unsafe_concurrency_escape - <invariant>"
+    severity: error
+
+  animation_without_value:
+    name: "Animation needs a value"
+    regex: '\.animation\(\s*(\.[A-Za-z]+(\([^()]*\))?|nil|\.none)\s*\)'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "Use .animation(_:value:): without value it animates every change, and the variant is deprecated."
+    severity: error
+
+  localized_outside_copies:
+    name: "Strings through Copies and A11y"
+    regex: '"[a-z0-9_]+"\.localized'
+    excluded: '/Localization/'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "Add a computed property in Copies (or A11y) instead of using the key here."
+    severity: warning
+
+  foreach_indices:
+    name: "Stable ForEach identity"
+    regex: 'ForEach\([^\n]*\.indices'
+    message: "Indices change when the array changes. Use a stable id from the element."
+    severity: warning
+
+  on_tap_gesture:
+    name: "Prefer Button"
+    regex: '\.onTapGesture\b'
+    excluded_match_kinds: [comment, doc_comment]
+    message: "VoiceOver and Voice Control don't see a tap gesture as a button. Use Button, or add .accessibilityAddTraits(.isButton) and a label."
+    severity: warning
+
+  no_print:
+    name: "Logger, not print"
+    regex: '(?<![\w.])(print|debugPrint)\('
+    excluded_match_kinds: [comment, doc_comment, string]
+    message: "print is lost on device. Use os.Logger with the app subsystem."
+    severity: warning

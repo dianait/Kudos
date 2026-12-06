@@ -198,6 +198,10 @@
 "intent_open_kudo_title" = "Abrir kudo";
 "intent_open_kudo_description" = "Abre un kudo de tu tarrito de Kudos.";
 "intent_open_kudo_kudo" = "Kudo";
+"intent_count_kudos_title" = "Contar kudos";
+"intent_count_kudos_description" = "Cuántos kudos has guardado este año.";
+"intent_count_kudos_done %lld" = "Kudos este año: %lld. ¡Sigue así!";
+"intent_count_kudos_none" = "Aún no tienes kudos este año. ¿Qué has conseguido hoy?";
 
 /* Dictation */
 "dictation_button_label" = "Dictar el logro";

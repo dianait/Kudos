@@ -37,4 +37,16 @@ struct KudoSearchTests {
     @Test func idsKeepTheRequestedOrderAndSkipMissing() {
         #expect(KudoSearch.withIds(["b", "zzz", "a"], in: items).map(\.id) == ["b", "a"])
     }
+
+    @Test func countsOnlyTheCurrentYear() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let date = { (y: Int, m: Int, d: Int) in calendar.date(from: DateComponents(year: y, month: m, day: d))! }
+        let kudos = [date(2025, 12, 31), date(2026, 1, 1), date(2026, 7, 15), date(2026, 12, 31)].enumerated().map {
+            AccomplishmentItem(id: "\($0.offset)", date: $0.element, text: "k", colorHex: "yellow", photoData: nil)
+        }
+        #expect(KudoSearch.countInYear(of: date(2026, 3, 1), kudos, calendar: calendar) == 3)
+        #expect(KudoSearch.countInYear(of: date(2027, 1, 1), kudos, calendar: calendar) == 0)
+        #expect(KudoSearch.countInYear(of: date(2026, 3, 1), [], calendar: calendar) == 0)
+    }
 }

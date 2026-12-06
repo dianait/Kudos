@@ -3,3 +3,5 @@
 "New ${applicationName}" = "New ${applicationName}";
 "Open a kudo in ${applicationName}" = "Open a kudo in ${applicationName}";
 "Show a kudo in ${applicationName}" = "Show a kudo in ${applicationName}";
+"How many kudos this year in ${applicationName}" = "How many kudos this year in ${applicationName}";
+"Count my ${applicationName}" = "Count my ${applicationName}";

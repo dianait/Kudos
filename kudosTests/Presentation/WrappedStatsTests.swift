@@ -12,7 +12,7 @@ struct WrappedStatsTests {
 
     private func item(
         _ text: String = "kudo",
-        _ year: Int = 2026, _ month: Int = 1, _ day: Int = 10, hour: Int = 12,
+        year: Int = 2026, month: Int = 1, day: Int = 10, hour: Int = 12,
         area: KudoArea? = nil, photo: Bool = false
     ) -> AccomplishmentItem {
         let date = calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour))!
@@ -38,7 +38,7 @@ struct WrappedStatsTests {
     }
 
     @Test func countsOnlyTheRequestedYear() {
-        let sut = stats([item(year: 2025), item(year: 2026), item(year: 2026, 2), item(year: 2027)])
+        let sut = stats([item(year: 2025), item(year: 2026), item(year: 2026, month: 2), item(year: 2027)])
 
         #expect(sut.year == 2026)
         #expect(sut.total == 2)
@@ -56,14 +56,14 @@ struct WrappedStatsTests {
     }
 
     @Test func topMonthIsTheBusiestOne() {
-        let sut = stats([item(2026, 3), item(2026, 7), item(2026, 7, 11), item(2026, 7, 12)])
+        let sut = stats([item(month: 3), item(month: 7), item(month: 7, day: 11), item(month: 7, day: 12)])
 
         #expect(sut.topMonth == 7)
         #expect(sut.topMonthCount == 3)
     }
 
     @Test func topMonthTieGoesToTheEarliest() {
-        let sut = stats([item(2026, 9), item(2026, 4), item(2026, 9, 11), item(2026, 4, 11)])
+        let sut = stats([item(month: 9), item(month: 4), item(month: 9, day: 11), item(month: 4, day: 11)])
 
         #expect(sut.topMonth == 4)
         #expect(sut.topMonthCount == 2)
@@ -83,9 +83,9 @@ struct WrappedStatsTests {
 
     @Test func firstTextIsTheEarliestKudoWithText() {
         let sut = stats([
-            item("second", 2026, 5),
-            item("   ", 2026, 1, photo: true),
-            item("first", 2026, 2),
+            item("second", month: 5),
+            item("   ", month: 1, photo: true),
+            item("first", month: 2),
         ])
 
         #expect(sut.firstText == "first")

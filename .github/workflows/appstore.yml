@@ -12,6 +12,10 @@ on:
         description: "What's New (same text for every language)"
         required: true
         type: string
+      build:
+        description: "Build number to send (empty: the newest). Use it right after an upload"
+        required: false
+        type: string
 
 concurrency:
   group: appstore
@@ -43,10 +47,11 @@ jobs:
       - name: Send to App Review
         env:
           NOTES: ${{ inputs.notes }}
+          BUILD: ${{ inputs.build }}
         run: |
           printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.txt"
           # Starting the workflow is the confirmation appstore.rb asks for.
-          echo y | scripts/appstore.sh "$RUNNER_TEMP/notes.txt"
+          echo y | scripts/appstore.sh "$RUNNER_TEMP/notes.txt" $BUILD
 
       - name: Clean up
         if: always()

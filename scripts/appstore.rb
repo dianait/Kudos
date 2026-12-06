@@ -1,29 +1,35 @@
 # Sends a TestFlight build to App Review. Called by scripts/appstore.sh.
-# Usage: ruby appstore.rb <bundle id> <version> <notes file>
+# Usage: ruby appstore.rb <bundle id> <version> <notes file> [build number]
+# With a build number it waits for that build: right after an upload it takes
+# a few minutes to show in App Store Connect, and then it is still processing.
 require_relative 'asc'
 
-BUNDLE_ID, VERSION, NOTES_FILE = ARGV
+BUNDLE_ID, VERSION, NOTES_FILE, BUILD = ARGV
 NOTES = File.read(NOTES_FILE).strip
+# Apple refuses emoji in "What's New", and only after everything else is set up.
+emoji = NOTES.scan(/[🀀-🿿☀-➿️]/).uniq
+fail!("\"What's New\" can't contain emoji: #{emoji.join(' ')}") unless emoji.empty?
 
 rel = ->(type, id) { { data: { type: type, id: id } } }
 
 app = app_for(BUNDLE_ID)
 
 step "Build"
-# The newest upload of this version. Right after an upload it is still
-# processing: wait for it rather than sending an older build to review.
+# The newest upload of this version (or the given build), once processed.
 newest = lambda do
   api('GET', "/builds?filter[app]=#{app['id']}&filter[preReleaseVersion.version]=#{VERSION}" \
              "&filter[expired]=false&sort=-uploadedDate&limit=1&fields[builds]=version,processingState").first
 end
 build = newest.call
-build or fail!("No TestFlight build of #{VERSION}. Run scripts/testflight.sh first")
+waiting = ->(b) { b.nil? || (BUILD && b['attributes']['version'] != BUILD) || b['attributes']['processingState'] == 'PROCESSING' }
 40.times do
-  break unless build['attributes']['processingState'] == 'PROCESSING'
-  puts "#{VERSION} (#{build['attributes']['version']}) is still processing, waiting…"
+  break unless waiting.(build)
+  puts "Waiting for #{VERSION} (#{BUILD || build['attributes']['version']}) to finish processing…"
   sleep 60
   build = newest.call
 end
+build or fail!("No TestFlight build of #{VERSION}. Run scripts/testflight.sh first")
+fail!("Build #{BUILD} of #{VERSION} didn't show up in App Store Connect") if BUILD && build['attributes']['version'] != BUILD
 processing = build['attributes']['processingState']
 fail!("#{VERSION} (#{build['attributes']['version']}) is #{processing}, not ready for review") unless processing == 'VALID'
 puts "#{VERSION} (#{build['attributes']['version']})"

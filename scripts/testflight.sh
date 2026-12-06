@@ -44,7 +44,11 @@ trap restore_build_number EXIT
 
 if [[ $BUMP == 1 ]]; then
     step "Build number"
-    "$ROOT/scripts/bump-build.sh"
+    # Higher than both the project and anything already uploaded, so a build
+    # from CI (which doesn't commit its number) and one from the Mac never clash.
+    UPLOADED="$(ruby "$ROOT/scripts/uploaded-build.rb" "$BUNDLE_ID")"
+    LOCAL="$(current_build)"
+    "$ROOT/scripts/bump-build.sh" "$(( (UPLOADED > LOCAL ? UPLOADED : LOCAL) + 1 ))"
     BUMPED=1
 fi
 

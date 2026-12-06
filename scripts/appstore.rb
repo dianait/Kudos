@@ -10,9 +10,22 @@ rel = ->(type, id) { { data: { type: type, id: id } } }
 app = app_for(BUNDLE_ID)
 
 step "Build"
-build = api('GET', "/builds?filter[app]=#{app['id']}&filter[preReleaseVersion.version]=#{VERSION}" \
-                   "&filter[processingState]=VALID&filter[expired]=false&sort=-uploadedDate&limit=1").first
-build or fail!("No processed TestFlight build of #{VERSION}. Run scripts/testflight.sh first")
+# The newest upload of this version. Right after an upload it is still
+# processing: wait for it rather than sending an older build to review.
+newest = lambda do
+  api('GET', "/builds?filter[app]=#{app['id']}&filter[preReleaseVersion.version]=#{VERSION}" \
+             "&filter[expired]=false&sort=-uploadedDate&limit=1&fields[builds]=version,processingState").first
+end
+build = newest.call
+build or fail!("No TestFlight build of #{VERSION}. Run scripts/testflight.sh first")
+40.times do
+  break unless build['attributes']['processingState'] == 'PROCESSING'
+  puts "#{VERSION} (#{build['attributes']['version']}) is still processing, waiting…"
+  sleep 60
+  build = newest.call
+end
+processing = build['attributes']['processingState']
+fail!("#{VERSION} (#{build['attributes']['version']}) is #{processing}, not ready for review") unless processing == 'VALID'
 puts "#{VERSION} (#{build['attributes']['version']})"
 
 step "App Store version #{VERSION}"

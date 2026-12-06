@@ -55,6 +55,9 @@ from `main`, without running the tests again (`main` only gets code through PRs 
 It doesn't commit the build number. It needs three repository secrets from the API key below:
 `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` (the whole `.p8` file, `BEGIN`/`END` lines included).
 Xcode creates a development certificate on every run; the workflow revokes it at the end.
+
+The **App Store** workflow (Actions tab → App Store → Run workflow, with the "What’s New" text) sends the newest
+TestFlight build of the current version to App Review, like `appstore.sh`. If that build is still processing, it waits.
 After the upload, App Store Connect processes the build for a while before it shows in TestFlight.
 
 ## Publishing on the App Store

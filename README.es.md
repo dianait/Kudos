@@ -44,6 +44,7 @@ iOS 26 o posterior. La chispa ✨, las áreas, el resumen y las ilustraciones ne
 ## Para desarrolladores
 
 ```sh
+scripts/lint.sh            # barandillas de Kudos (reglas de SwiftLint)
 scripts/test.sh            # tests unitarios en un simulador
 scripts/install-device.sh  # compila e instala en tu iPhone
 scripts/testflight.sh      # tests, siguiente build, subida a TestFlight

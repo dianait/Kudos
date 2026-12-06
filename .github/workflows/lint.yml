@@ -1,0 +1,28 @@
+name: Lint
+
+# Kudos guardrails (.swiftlint.yml): seconds on Ubuntu, findings show on the
+# PR diff. Run them on the Mac with scripts/lint.sh.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: SwiftLint
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work ghcr.io/realm/swiftlint:0.65.1 \
+            swiftlint lint --quiet --reporter github-actions-logging

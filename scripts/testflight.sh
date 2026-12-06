@@ -29,6 +29,9 @@ if [[ -n "$(git -C "$ROOT" status --porcelain)" ]]; then
     fail "Uncommitted changes. Commit or stash them first, so the build matches a commit."
 fi
 
+step "Version"
+ruby "$ROOT/scripts/version-open.rb" "$BUNDLE_ID" "$(current_version)"
+
 [[ $RUN_TESTS == 1 ]] && "$ROOT/scripts/test.sh"
 # A failed or cancelled run puts the build number back, so the tree stays
 # clean and the next run isn't refused for uncommitted changes.

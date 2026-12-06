@@ -50,3 +50,5 @@ api('POST', '/reviewSubmissionItems', {
 api('PATCH', "/reviewSubmissions/#{submission['id']}",
     { type: 'reviewSubmissions', id: submission['id'], attributes: { submitted: true } })
 puts "Kudos #{VERSION} is waiting for review. It goes live on the App Store once Apple approves it"
+next_version = VERSION.split('.').map(&:to_i).tap { |parts| parts[-1] += 1 }.join('.')
+puts "Next TestFlight builds need a new version: scripts/set-version.sh #{next_version} (in a PR)"

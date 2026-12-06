@@ -137,7 +137,9 @@ struct WrappedView: View {
                         .transition(.opacity)
                 }
             }
-            .overlay(.black.opacity(0.12))
+            // Keeps white text readable on the light end of every gradient:
+            // at the center ≥ 5:1, at the lightest corner ≥ 4:1 (big numbers need 3:1).
+            .overlay(.black.opacity(0.35))
     }
 
     private func backgroundPhotoID(for page: Page) -> String? {

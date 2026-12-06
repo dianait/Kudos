@@ -235,7 +235,7 @@ struct StickiesViewOverview: View {
         ZStack(alignment: .topLeading) {
             if viewModel.text.isEmpty {
                 Text(isListening ? Copies.Dictation.listeningHint : Copies.StickiesViewOverView.textEditorPlaceHolder)
-                    .foregroundStyle(.black.opacity(0.6))
+                    .foregroundStyle(.black.opacity(0.7))
                     .font(.body)
                     .padding(.horizontal, Space.extraSmall)
                     .padding(.top, 8)
@@ -272,7 +272,9 @@ struct StickiesViewOverview: View {
              ? Copies.StickiesViewOverView.textTruncated(max: maxCharacters)
              : "\(characterCount)/\(maxCharacters)")
             .font(.caption2)
-            .foregroundStyle(wasTruncated ? .red : .black.opacity(0.6))
+            // Dark red and 70% black keep ≥ 4.5:1 on every sticky color
+            // (system red was 1.8:1 on orange).
+            .foregroundStyle(wasTruncated ? Color(red: 0.55, green: 0, blue: 0) : .black.opacity(0.7))
             .lineLimit(1)
             .accessibilityLabel(
                 A11y.StickiesViewOverview.charCounterLabel(

@@ -15,6 +15,7 @@ struct CarouselView: View {
     @State private var selectedYear: Int? = nil
     @State private var selectedArea: KudoArea? = nil
     @State private var recapYear: Int?
+    @State private var wrappedYear: Int?
     /// Static: a stored property would be rebuilt on every parent re-render.
     private static let recapGenerator = RecapGenerator(
         writer: OnDeviceRecapWriter(),
@@ -55,6 +56,11 @@ struct CarouselView: View {
     private var availableAreas: [KudoArea] {
         let used = Set(accomplishments.compactMap(\.area))
         return KudoArea.allCases.filter(used.contains)
+    }
+
+    private var areaOptions: [ChipPicker<KudoArea?>.Option] {
+        [.init(value: nil, title: Copies.CarouselFilter.all)]
+            + availableAreas.map { .init(value: $0, title: Copies.Area.title($0), count: count(for: $0)) }
     }
 
     private func count(for area: KudoArea) -> Int {
@@ -114,15 +120,12 @@ struct CarouselView: View {
             }
 
             if showsAreaPicker {
-                Picker(A11y.CarouselView.areaFilterLabel, selection: $selectedArea) {
-                    Text(Copies.CarouselFilter.all).tag(KudoArea?.none)
-                    ForEach(availableAreas, id: \.self) { area in
-                        Text("\(Copies.Area.title(area)) (\(count(for: area)))").tag(KudoArea?.some(area))
-                    }
-                }
-                .pickerStyle(.menu)
+                ChipPicker(
+                    label: A11y.CarouselView.areaFilterLabel,
+                    options: areaOptions,
+                    selection: $selectedArea
+                )
                 .accessibilityIdentifier("carousel_area_filter")
-                .padding(.horizontal)
                 .padding(.bottom, Space.medium)
             }
 
@@ -143,6 +146,14 @@ struct CarouselView: View {
         }
         .background(Color("MainBackground").ignoresSafeArea())
         .toolbar {
+            if let year = selectedYear ?? availableYears.last {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { wrappedYear = year } label: {
+                        Label(Copies.Wrapped.button, systemImage: "gift")
+                    }
+                    .accessibilityIdentifier(A11y.Wrapped.button)
+                }
+            }
             if Self.recapGenerator.isAvailable, let year = selectedYear ?? availableYears.last {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { recapYear = year } label: {
@@ -155,6 +166,11 @@ struct CarouselView: View {
         .sheet(isPresented: Binding(get: { recapYear != nil }, set: { if !$0 { recapYear = nil } })) {
             if let year = recapYear {
                 RecapView(viewModel: RecapViewModel(generator: Self.recapGenerator, items: accomplishments, year: year))
+            }
+        }
+        .fullScreenCover(isPresented: Binding(get: { wrappedYear != nil }, set: { if !$0 { wrappedYear = nil } })) {
+            if let year = wrappedYear {
+                WrappedView(stats: WrappedStats(items: accomplishments, year: year))
             }
         }
         .navigationDestination(item: $selectedItem) { item in

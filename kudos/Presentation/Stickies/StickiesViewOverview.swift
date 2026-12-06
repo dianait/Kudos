@@ -15,6 +15,8 @@ struct StickiesViewOverview: View {
     @State private var libraryItem: PhotosPickerItem?
     @State private var showsLibrary = false
     @State private var showsIllustration = false
+    @State private var showsSparkLevels = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.supportsImagePlayground) private var supportsImagePlayground
     /// Created on first appearance; reset after every save or cancel.
     @State private var dictation: DictationViewModel?
@@ -209,6 +211,12 @@ struct StickiesViewOverview: View {
                 closeButton
             }
             textEditor
+                .overlay(alignment: .top) {
+                    if showsSparkLevels, let dictation, dictation.showsSpark {
+                        sparkLevels(dictation)
+                            .transition(reduceMotion ? .opacity : .scale(scale: 0.9, anchor: .topLeading).combined(with: .opacity))
+                    }
+                }
             HStack(alignment: .bottom, spacing: Space.small) {
                 if let previewImage {
                     photoThumbnail(previewImage)
@@ -362,17 +370,10 @@ struct StickiesViewOverview: View {
             .accessibilityElement(children: .contain)
     }
 
-    /// ✨ in the corner: the levels in a menu, the current one checked.
+    /// ✨ in the corner: opens the levels on the sticky itself.
     private func sparkMenu(_ dictation: DictationViewModel) -> some View {
-        Menu {
-            Picker(Copies.Dictation.sparkLabel, selection: Binding(
-                get: { dictation.level },
-                set: { dictation.selectLevel($0) }
-            )) {
-                ForEach(SparkLevel.allCases, id: \.self) { level in
-                    Text(Self.levelName(level)).tag(level)
-                }
-            }
+        Button {
+            withAnimation(reduceMotion ? nil : .snappy) { showsSparkLevels.toggle() }
         } label: {
             Group {
                 if dictation.isRewriting {
@@ -381,7 +382,7 @@ struct StickiesViewOverview: View {
                     Text("✨").font(.system(size: 20))
                 }
             }
-            .stickyIcon(fill: .white.opacity(0.7), size: 36)
+            .stickyIcon(fill: .white.opacity(showsSparkLevels ? 1 : 0.7), size: 36)
         }
         .frame(width: 44, height: 44)
         .disabled(dictation.isRewriting || isListening)
@@ -389,6 +390,39 @@ struct StickiesViewOverview: View {
         .accessibilityValue(dictation.isRewriting ? Copies.Dictation.rewriting : Self.levelName(dictation.level))
         .accessibilityIdentifier(A11y.Dictation.sparkMenu)
     }
+
+    /// The four levels as pills in a 2×2 grid over the text; the current one filled.
+    private func sparkLevels(_ dictation: DictationViewModel) -> some View {
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Space.extraSmall) {
+            ForEach(SparkLevel.allCases, id: \.self) { level in
+                let isSelected = dictation.level == level
+                Button {
+                    withAnimation(reduceMotion ? nil : .snappy) { showsSparkLevels = false }
+                    dictation.selectLevel(level)
+                } label: {
+                    Text(Self.levelName(level))
+                        .font(.subheadline.weight(isSelected ? .semibold : .regular))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .foregroundStyle(isSelected ? .white : .black)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(Capsule().fill(isSelected ? Self.sparkAccent : .white.opacity(0.8)))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+        .padding(Space.small)
+        .background(RoundedRectangle(cornerRadius: 18).fill(Color(red: 1, green: 0.96, blue: 0.78)))
+        .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Copies.Dictation.sparkLabel)
+        .accessibilityAction(.escape) { showsSparkLevels = false }
+    }
+
+    /// Fixed, not the asset: the sticky is always light, even in dark mode.
+    private static let sparkAccent = Color(red: 0.70, green: 0.30, blue: 0)
 
     private static func levelName(_ level: SparkLevel) -> String {
         switch level {

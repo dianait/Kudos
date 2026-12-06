@@ -236,3 +236,17 @@
 "settings_icloud_on" = "On";
 "settings_icloud_signed_out" = "Sign in to iCloud in Settings";
 "settings_icloud_unavailable" = "Not available right now";
+
+"wrapped_button" = "Your year";
+"wrapped_close" = "Close";
+"wrapped_intro_eyebrow" = "Your year in Kudos";
+"wrapped_intro_caption" = "A year of wins worth celebrating";
+"wrapped_total_eyebrow" = "This year you saved";
+"wrapped_total_caption" = "kudos on {days} different days";
+"wrapped_total_caption_photos" = "kudos on {days} different days, {photos} with a photo";
+"wrapped_month_eyebrow" = "Your brightest month";
+"wrapped_month_caption" = "{count} kudos in a single month";
+"wrapped_areas_eyebrow" = "Where you shone most";
+"wrapped_first_eyebrow" = "It all started with…";
+"wrapped_outro_caption" = "Every step counts. Keep celebrating.";
+"wrapped_outro_button" = "Keep celebrating";

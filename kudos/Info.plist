@@ -17,6 +17,13 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchIcon</string>
+	</dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Kudos uses the microphone so you can dictate your achievements. Your voice is turned into text on your iPhone and no audio is saved.</string>
 </dict>

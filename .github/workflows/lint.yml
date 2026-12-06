@@ -30,3 +30,7 @@ jobs:
       - name: Xcode project
         if: ${{ !cancelled() }}
         run: bash scripts/check-project.sh
+
+      - name: Strings
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-strings.sh

@@ -45,5 +45,14 @@ struct KudosShortcuts: AppShortcutsProvider {
             shortTitle: "intent_open_kudo_title",
             systemImageName: "rectangle.stack.fill"
         )
+        AppShortcut(
+            intent: CountKudosIntent(),
+            phrases: [
+                "How many kudos this year in \(.applicationName)",
+                "Count my \(.applicationName)",
+            ],
+            shortTitle: "intent_count_kudos_title",
+            systemImageName: "number"
+        )
     }
 }

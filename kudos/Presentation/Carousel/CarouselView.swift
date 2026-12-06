@@ -270,6 +270,7 @@ struct CarouselView: View {
                 // on it moves to the next/previous kudo.
                 .accessibilityHidden(index != currentIndex)
                 .accessibilityAdjustableAction(onAdjust)
+                // swiftlint:disable:next on_tap_gesture - the front card gets .isButton above
                 .onTapGesture {
                     if index == currentIndex && !isDragging && canTap {
                         onTap()

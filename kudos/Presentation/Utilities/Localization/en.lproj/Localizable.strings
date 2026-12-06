@@ -198,6 +198,10 @@
 "intent_open_kudo_title" = "Open kudo";
 "intent_open_kudo_description" = "Open a kudo in your Kudos jar.";
 "intent_open_kudo_kudo" = "Kudo";
+"intent_count_kudos_title" = "Count kudos";
+"intent_count_kudos_description" = "How many kudos you have saved this year.";
+"intent_count_kudos_done %lld" = "Kudos this year: %lld. Keep going!";
+"intent_count_kudos_none" = "No kudos yet this year. What have you achieved today?";
 
 /* Dictation */
 "dictation_button_label" = "Dictate your achievement";

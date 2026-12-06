@@ -38,7 +38,7 @@ jobs:
     name: Tests
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: macos-26
+    runs-on: xcode-27 # macOS 27 + Xcode 27 (iOS 27 SDK, required for uploads from April 2027)
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -55,9 +55,13 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           data = json.load(sys.stdin)["devices"]
+          # Runtime keys look like ...SimRuntime.iOS-27-2, sometimes with a
+          # suffix after the version (...iOS-27-2-iPhone19): sort by the numbers only.
+          import re
+          version = lambda key: [int(x) for x in re.search(r"\.iOS-(\d+(?:-\d+)*)", key).group(1).split("-")]
           ios = [(k, v) for k, v in data.items() if ".iOS-" in k and v]
-          ios.sort(key=lambda kv: [int(x) for x in kv[0].split(".iOS-")[1].split("-")])
-          phones = [d for d in ios[-1][1] if d["name"].startswith("iPhone")]
+          newest = max(version(k) for k, _ in ios)
+          phones = [d for k, v in ios if version(k) == newest for d in v if d["name"].startswith("iPhone")]
           print(phones[0]["udid"])
           ')
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
@@ -115,10 +119,10 @@ jobs:
       - name: Unit tests
         run: ./.github/scripts/run-tests.sh kudosTests "${{ steps.sim.outputs.udid }}" 60 120
 
-      # Report UI test failures without blocking: hosted simulators are flaky.
+      # Required like unit tests. A failing UI test is retried once (see
+      # run-tests.sh): hosted simulators sometimes fail to launch the app.
       - name: UI tests
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: ./.github/scripts/run-tests.sh kudosUITests "${{ steps.sim.outputs.udid }}" 180 300
 
       - name: Upload results

@@ -46,6 +46,12 @@ enum KudoSearch {
         items.filter { $0.date >= start && $0.date <= end }.sorted { $0.date > $1.date }
     }
 
+    /// Kudos dated in the same calendar year as `now`.
+    static func countInYear(of now: Date, _ items: [AccomplishmentItem], calendar: Calendar = .current) -> Int {
+        let year = calendar.component(.year, from: now)
+        return items.filter { calendar.component(.year, from: $0.date) == year }.count
+    }
+
     static func withIds(_ ids: [String], in items: [AccomplishmentItem]) -> [AccomplishmentItem] {
         let byId = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         return ids.compactMap { byId[$0] }
@@ -100,6 +106,22 @@ struct FindKudosIntent: AppIntent {
         let end = Calendar.current.date(byAdding: .day, value: 1, to: endDay) ?? to
         let found = KudoSearch.matching(items, from: start, to: end)
         return .result(value: found.map(KudoEntity.init(item:)))
+    }
+}
+
+/// "How many kudos this year?": Siri answers without opening the app, and
+/// Shortcuts gets the number.
+struct CountKudosIntent: AppIntent {
+    static let title: LocalizedStringResource = "intent_count_kudos_title"
+    static let description = IntentDescription("intent_count_kudos_description")
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<Int> & ProvidesDialog {
+        let container = try KudosStore.appContainer.get()
+        let repository = SwiftDataAccomplishmentRepository(modelContext: container.mainContext)
+        let count = KudoSearch.countInYear(of: .now, try repository.fetchAllSortedByDateDescending())
+        guard count > 0 else { return .result(value: 0, dialog: "intent_count_kudos_none") }
+        return .result(value: count, dialog: "intent_count_kudos_done \(count)")
     }
 }
 

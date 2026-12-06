@@ -7,6 +7,7 @@ Run them from anywhere; they find the repo themselves. To use a specific Xcode, 
 |---|---|
 | `scripts/testflight.sh` | Unit tests → next build number (highest of the project and App Store Connect, + 1) → archive → upload to TestFlight |
 | `scripts/appstore.sh notes.txt` | Newest TestFlight build of the current version → "What's New" from `notes.txt` → App Review. Goes live once Apple approves it |
+| `scripts/lint.sh` | Kudos guardrails (`.swiftlint.yml`), same as the Lint check on every push. Needs `brew install swiftlint` (or Docker) |
 | `scripts/test.sh` | Unit tests (`kudosTests`) on the newest iPhone simulator. `SIMULATOR="iPhone 17"` to pick one. Worktree-friendly: see below |
 | `scripts/bump-build.sh [n]` | Build number of every target: highest + 1, or exactly `n` |
 | `scripts/set-version.sh x.y[.z]` | Version (`MARKETING_VERSION`) of every target |
@@ -58,6 +59,9 @@ Xcode creates a development certificate on every run; the workflow revokes it at
 
 The **App Store** workflow (Actions tab → App Store → Run workflow, with the "What’s New" text) sends the newest
 TestFlight build of the current version to App Review, like `appstore.sh`. If that build is still processing, it waits.
+
+Each TestFlight build is tagged `build/N` on the commit it was made from, and sending to review creates
+the tag `vX.Y` on that same commit plus a GitHub release with the What’s New text.
 After the upload, App Store Connect processes the build for a while before it shows in TestFlight.
 
 ## Publishing on the App Store

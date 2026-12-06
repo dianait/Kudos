@@ -1,3 +1,4 @@
+// swiftlint:disable:next domain_framework_import - known debt: maps sticky colors to SwiftUI.Color
 import SwiftUI
 
 enum AccomplishmentColor: String, CaseIterable {

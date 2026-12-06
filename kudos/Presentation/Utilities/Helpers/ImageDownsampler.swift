@@ -25,6 +25,7 @@ enum ImageDownsampler {
 
     /// Photos never change, and the carousel shows the same cards again and again.
     /// NSCache is thread-safe.
+    // swiftlint:disable:next unsafe_concurrency_escape - NSCache is thread-safe and the reference never changes
     nonisolated(unsafe) private static let cache = NSCache<NSString, UIImage>()
 
     /// Reads a stored kudo's photo off the main thread, then decodes it.

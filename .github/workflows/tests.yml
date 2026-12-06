@@ -3,9 +3,6 @@ name: Tests
 on:
   push:
     branches: ['**']
-    paths-ignore:
-      - '**/*.md'
-      - 'LICENSE'
   workflow_dispatch:
 
 concurrency:
@@ -15,12 +12,36 @@ concurrency:
 # One macOS job: build once, then run unit and UI tests without rebuilding.
 # Half the runner queueing and no duplicated build compared to a matrix.
 jobs:
+  # "Tests" is a required check, so it must report on every branch. When a
+  # branch only changes docs, the macOS job is skipped, which GitHub counts as
+  # passing; it's still one check, so a docs result can't race a real run.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ] || [ "${{ github.event_name }}" != "push" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          BASE=$(git merge-base origin/main HEAD)
+          CODE=$(git diff --name-only "$BASE" HEAD | grep -vE '(\.md|^LICENSE)$' || true)
+          echo "Changed outside docs:"; echo "${CODE:-  (none)}"
+          if [ -n "$CODE" ]; then echo "code=true"; else echo "code=false"; fi >> "$GITHUB_OUTPUT"
+
   test:
     name: Tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: xcode-27 # macOS 27 + Xcode 27 (iOS 27 SDK, required for uploads from April 2027)
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Select latest Xcode
         run: |
@@ -34,9 +55,13 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           data = json.load(sys.stdin)["devices"]
+          # Runtime keys look like ...SimRuntime.iOS-27-2, sometimes with a
+          # suffix after the version (...iOS-27-2-iPhone19): sort by the numbers only.
+          import re
+          version = lambda key: [int(x) for x in re.search(r"\.iOS-(\d+(?:-\d+)*)", key).group(1).split("-")]
           ios = [(k, v) for k, v in data.items() if ".iOS-" in k and v]
-          ios.sort(key=lambda kv: [int(x) for x in kv[0].split(".iOS-")[1].split("-")])
-          phones = [d for d in ios[-1][1] if d["name"].startswith("iPhone")]
+          newest = max(version(k) for k, _ in ios)
+          phones = [d for k, v in ios if version(k) == newest for d in v if d["name"].startswith("iPhone")]
           print(phones[0]["udid"])
           ')
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
@@ -102,7 +127,7 @@ jobs:
 
       - name: Upload results
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: TestResults
           path: |

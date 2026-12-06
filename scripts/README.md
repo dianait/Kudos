@@ -8,6 +8,7 @@ Run them from anywhere; they find the repo themselves. To use a specific Xcode, 
 | `scripts/testflight.sh` | Unit tests → next build number (highest of the project and App Store Connect, + 1) → archive → upload to TestFlight |
 | `scripts/appstore.sh notes.txt` | Newest TestFlight build of the current version → "What's New" from `notes.txt` → App Review. Goes live once Apple approves it |
 | `scripts/lint.sh` | Kudos guardrails (`.swiftlint.yml`), same as the Lint check on every push. Needs `brew install swiftlint` (or Docker) |
+| `scripts/check-strings.sh` | Every localization key in English and Spanish, no duplicates, every key used in code defined. Part of the Lint check |
 | `scripts/test.sh` | Unit tests (`kudosTests`) on the newest iPhone simulator. `SIMULATOR="iPhone 17"` to pick one. Worktree-friendly: see below |
 | `scripts/bump-build.sh [n]` | Build number of every target: highest + 1, or exactly `n` |
 | `scripts/set-version.sh x.y[.z]` | Version (`MARKETING_VERSION`) of every target |

@@ -12,6 +12,7 @@ enum KudosStore {
 
     /// Points of Interest for profiling launch and data access in Instruments.
     static let signposter = OSSignposter(subsystem: "dev.dianait.kudosapp", category: .pointsOfInterest)
+    private static let logger = Logger(subsystem: "dev.dianait.kudosapp", category: "Store")
 
     /// Whether the app's store opened with iCloud sync (false after the fallback).
     static var isCloudKitActive: Bool { cloudKitActive.withLock { $0 } }
@@ -56,7 +57,7 @@ enum KudosStore {
             return container
         } catch {
             cloudKitActive.withLock { $0 = false }
-            print("iCloud sync unavailable, opening the store locally: \(error)")
+            logger.error("iCloud sync unavailable, opening the store locally: \(error.localizedDescription, privacy: .public)")
             return try makeContainer(url: url, cloudKitDatabase: .none)
         }
     }
@@ -106,7 +107,7 @@ enum KudosStore {
             try fileManager.moveItem(atPath: temporaryPath, toPath: destinationPath)
             return true
         } catch {
-            print("Could not copy the store to the App Group: \(error)")
+            logger.error("Could not copy the store to the App Group: \(error.localizedDescription, privacy: .public)")
             for path in sidecars.map({ destinationPath + $0 }) + [temporaryPath] {
                 try? fileManager.removeItem(atPath: path)
             }

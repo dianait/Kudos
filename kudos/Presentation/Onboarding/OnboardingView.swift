@@ -39,7 +39,7 @@ struct OnboardingView: View {
 
             if !viewModel.isLastPage {
                 Button(action: viewModel.skip) {
-                    Text("onboarding_button_skip".localized)
+                    Text(Copies.Onboarding.skip)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color("TextColor").opacity(0.6))
                 }

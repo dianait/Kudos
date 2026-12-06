@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # push the build/N tag
 
 jobs:
   upload:
@@ -67,6 +67,15 @@ jobs:
           scripts/testflight.sh --skip-tests
           source scripts/common.sh
           echo "::notice title=TestFlight::Kudos $(current_version) ($(current_build)) uploaded. It shows in TestFlight once App Store Connect finishes processing it."
+
+      # The commit each build was made from, so the App Store workflow can
+      # tag the version on the code that actually shipped.
+      - name: Tag the build
+        run: |
+          source scripts/common.sh
+          TAG="build/$(current_build)"
+          git tag "$TAG" && git push --quiet origin "$TAG"
+          echo "::notice title=Tag::$TAG on $(git rev-parse --short HEAD)"
 
       - name: Revoke this run's development certificates
         if: always()

@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # tag and GitHub release
 
 jobs:
   review:
@@ -52,6 +52,25 @@ jobs:
           printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.txt"
           # Starting the workflow is the confirmation appstore.rb asks for.
           echo y | scripts/appstore.sh "$RUNNER_TEMP/notes.txt" $BUILD
+
+      # vX.Y on the commit the build was made from (build/N tag from the
+      # TestFlight workflow), with What's New as the GitHub release notes.
+      - name: Tag the version
+        env:
+          NOTES: ${{ inputs.notes }}
+          BUILD: ${{ inputs.build }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source scripts/common.sh
+          VERSION="$(current_version)"
+          git fetch --quiet --tags origin
+          BUILD="${BUILD:-$(git tag -l 'build/*' | sed 's|build/||' | sort -n | tail -1)}"
+          COMMIT=$(git rev-list -n 1 "build/$BUILD" 2>/dev/null || git rev-parse HEAD)
+          if gh release create "v$VERSION" --target "$COMMIT" --title "Kudos $VERSION" --notes "$NOTES"; then
+            echo "::notice title=Release::v$VERSION (build $BUILD) on ${COMMIT:0:7}"
+          else
+            echo "::warning title=Release::v$VERSION already exists (sent to review again?): left as it was"
+          fi
 
       - name: Clean up
         if: always()

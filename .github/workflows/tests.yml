@@ -94,10 +94,10 @@ jobs:
       - name: Unit tests
         run: ./.github/scripts/run-tests.sh kudosTests "${{ steps.sim.outputs.udid }}" 60 120
 
-      # Report UI test failures without blocking: hosted simulators are flaky.
+      # Required like unit tests. A failing UI test is retried once (see
+      # run-tests.sh): hosted simulators sometimes fail to launch the app.
       - name: UI tests
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: ./.github/scripts/run-tests.sh kudosUITests "${{ steps.sim.outputs.udid }}" 180 300
 
       - name: Upload results

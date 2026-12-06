@@ -6,6 +6,11 @@ set -u
 TARGET="$1"; UDID="$2"; ALLOW="$3"; MAX="$4"
 RESULT="TestResults-$TARGET.xcresult"
 
+# UI tests get one retry: hosted simulators sometimes fail to launch the app.
+# A real failure fails both times.
+RETRY=()
+[ "$TARGET" = kudosUITests ] && RETRY=(-retry-tests-on-failure -test-iterations 2)
+
 status=0
 xcodebuild test-without-building \
   -project kudos.xcodeproj \
@@ -17,6 +22,7 @@ xcodebuild test-without-building \
   -test-timeouts-enabled YES \
   -default-test-execution-time-allowance "$ALLOW" \
   -maximum-test-execution-time-allowance "$MAX" \
+  "${RETRY[@]}" \
   > "$TARGET.log" 2>&1 || status=$?
 
 grep -E "error:|failed|passed|\*\* TEST" "$TARGET.log" | tail -100 || true
@@ -25,7 +31,7 @@ xcrun xcresulttool get test-results summary --path "$RESULT" --format json > "su
 python3 - "$TARGET" "$status" <<'PY'
 import json, sys
 target, status = sys.argv[1], sys.argv[2]
-level = "error" if target == "kudosTests" else "warning"
+level = "error"
 try:
     s = json.load(open(f"summary-{target}.json"))
 except Exception as e:

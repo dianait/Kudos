@@ -3,3 +3,9 @@
 "widget_empty_title" = "Tu tarrito está vacío";
 "widget_empty_message" = "Añade tu primer kudo en la app.";
 "widget_sample_text" = "Terminé mi primera maratón";
+
+"intent_new_kudo_title" = "Nuevo kudo";
+"intent_new_kudo_description" = "Abre Kudos listo para escribir un kudo.";
+"widget_new_kudo" = "Nuevo kudo";
+"control_new_kudo_title" = "Nuevo kudo";
+"control_new_kudo_description" = "Abre Kudos listo para escribir un kudo.";

@@ -76,17 +76,20 @@ struct KudoWidgetView: View {
     var body: some View {
         Group {
             if let kudo = entry.kudo {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(kudo.text)
-                        .font(family == .systemSmall ? .callout : .title3)
-                        .fontWeight(.medium)
-                        .minimumScaleFactor(0.7)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    Text(kudo.date, format: .dateTime.day().month().year())
-                        .font(.caption2)
-                        .opacity(0.7)
+                HStack(alignment: .bottom, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(kudo.text)
+                            .font(family == .systemSmall ? .callout : .title3)
+                            .fontWeight(.medium)
+                            .minimumScaleFactor(0.7)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        Text(kudo.date, format: .dateTime.day().month().year())
+                            .font(.caption2)
+                            .opacity(0.7)
+                    }
+                    .accessibilityElement(children: .combine)
+                    if family == .systemMedium { newKudoButton }
                 }
-                .accessibilityElement(children: .combine)
             } else {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("widget_empty_title")
@@ -94,6 +97,10 @@ struct KudoWidgetView: View {
                     Text("widget_empty_message")
                         .font(.caption)
                         .opacity(0.8)
+                    if family == .systemMedium {
+                        Spacer()
+                        newKudoButton
+                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
@@ -104,6 +111,18 @@ struct KudoWidgetView: View {
         .containerBackground(for: .widget) {
             AccomplishmentColor(name: entry.kudo?.colorName ?? "yellow").color
         }
+    }
+}
+
+private extension KudoWidgetView {
+    /// Runs in the app: opens it on the editor, ready to write.
+    var newKudoButton: some View {
+        Button(intent: NewKudoIntent()) {
+            Label("widget_new_kudo", systemImage: "plus")
+                .font(.caption.weight(.semibold))
+        }
+        .buttonStyle(.bordered)
+        .tint(ink)
     }
 }
 
@@ -122,6 +141,7 @@ struct KudoWidget: Widget {
 struct KudosWidgetBundle: WidgetBundle {
     var body: some Widget {
         KudoWidget()
+        NewKudoControl()
     }
 }
 

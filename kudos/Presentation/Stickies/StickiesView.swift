@@ -51,7 +51,8 @@ struct StickiesView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .accessibilityElement(children: .combine)
+            // .ignore, not .combine: the background notes are decoration.
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(A11y.StickiesView.label(lastMessage: lastMessage))
             .accessibilityHint(A11y.StickiesView.hint)
             .accessibilityAddTraits([.isButton])

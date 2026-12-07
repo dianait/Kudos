@@ -24,6 +24,7 @@
 		1338C6E12BB0A2BF0061FBEB /* ConfettiSwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1338C6DC2BB0A2BF0061FBEB /* ConfettiSwiftUI.swift */; };
 		1366E97A2D7DAC29008FE4BE /* ColorUtilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1366E9792D7DAC28008FE4BE /* ColorUtilityTests.swift */; };
 		C4A7A1000000000000000002 /* CarouselCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7A1000000000000000001 /* CarouselCatalogTests.swift */; };
+		C4A7A1000000000000000008 /* FeedbackMailTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7A1000000000000000007 /* FeedbackMailTests.swift */; };
 		C4A7A1000000000000000004 /* ReviewPromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7A1000000000000000003 /* ReviewPromptTests.swift */; };
 		1366E97C2D7DAC5A008FE4BE /* AccessibilityTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1366E97B2D7DAC58008FE4BE /* AccessibilityTextTests.swift */; };
 		1366E97E2D7DAC7C008FE4BE /* SwiftDataIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1366E97D2D7DAC7B008FE4BE /* SwiftDataIntegrationTests.swift */; };
@@ -125,6 +126,7 @@
 		1338C6ED2BB0ACAB0061FBEB /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		1366E9792D7DAC28008FE4BE /* ColorUtilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorUtilityTests.swift; sourceTree = "<group>"; };
 		C4A7A1000000000000000001 /* CarouselCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarouselCatalogTests.swift; sourceTree = "<group>"; };
+		C4A7A1000000000000000007 /* FeedbackMailTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackMailTests.swift; sourceTree = "<group>"; };
 		C4A7A1000000000000000003 /* ReviewPromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptTests.swift; sourceTree = "<group>"; };
 		1366E97B2D7DAC58008FE4BE /* AccessibilityTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityTextTests.swift; sourceTree = "<group>"; };
 		1366E97D2D7DAC7B008FE4BE /* SwiftDataIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataIntegrationTests.swift; sourceTree = "<group>"; };
@@ -474,6 +476,7 @@
 				1366E9792D7DAC28008FE4BE /* ColorUtilityTests.swift */,
 				C4A7A1000000000000000001 /* CarouselCatalogTests.swift */,
 				C4A7A1000000000000000003 /* ReviewPromptTests.swift */,
+				C4A7A1000000000000000007 /* FeedbackMailTests.swift */,
 				0BD0AAA0000000000000E001 /* OnboardingViewModelTests.swift */,
 				0BD0AAA0000000000000F001 /* LocalizationManagerTests.swift */,
 				D1C7A0020000000000000001 /* DictationViewModelTests.swift */,
@@ -755,6 +758,7 @@
 				1366E97A2D7DAC29008FE4BE /* ColorUtilityTests.swift in Sources */,
 				C4A7A1000000000000000002 /* CarouselCatalogTests.swift in Sources */,
 				C4A7A1000000000000000004 /* ReviewPromptTests.swift in Sources */,
+				C4A7A1000000000000000008 /* FeedbackMailTests.swift in Sources */,
 				1366E97E2D7DAC7C008FE4BE /* SwiftDataIntegrationTests.swift in Sources */,
 				4B1D9E000000000000000009 /* KudosStoreTests.swift in Sources */,
 				1C10D0000000000000000002 /* ICloudSyncStatusTests.swift in Sources */,

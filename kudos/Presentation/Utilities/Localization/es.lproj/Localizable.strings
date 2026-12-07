@@ -157,6 +157,8 @@
 "onboarding_button_start" = "Empezar";
 "onboarding_button_skip" = "Saltar";
 "settings_show_onboarding" = "Ver introducción";
+"settings_send_feedback" = "Enviar comentarios";
+"settings_send_feedback_hint" = "Abre un correo para la desarrolladora en tu app de correo";
 
 // Backup
 "settings_data_section" = "Tus datos";

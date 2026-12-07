@@ -21,6 +21,10 @@ enum A11y {
         static let titleIdentifier = "About me Title"
     }
 
+    enum SettingsView {
+        static var sendFeedbackHint: String { "settings_send_feedback_hint".localized }
+    }
+
     enum ConfirmationView {
         static var label: String { "confirmation_view_label".localized }
         static var hint: String { "confirmation_view_hint".localized }

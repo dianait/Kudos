@@ -45,6 +45,7 @@ enum Copies {
         static var colorSchemeLight: String { "settings_color_scheme_light".localized }
         static var colorSchemeDark: String { "settings_color_scheme_dark".localized }
         static var showOnboarding: String { "settings_show_onboarding".localized }
+        static var sendFeedback: String { "settings_send_feedback".localized }
         static var dataSection: String { "settings_data_section".localized }
         static var dataSectionFooter: String { "settings_data_section_footer".localized }
         static var exportBackup: String { "settings_export_backup".localized }

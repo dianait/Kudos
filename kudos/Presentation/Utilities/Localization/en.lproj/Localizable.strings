@@ -157,6 +157,8 @@
 "onboarding_button_start" = "Get started";
 "onboarding_button_skip" = "Skip";
 "settings_show_onboarding" = "View introduction";
+"settings_send_feedback" = "Send feedback";
+"settings_send_feedback_hint" = "Opens an email to the developer in your mail app";
 
 // Backup
 "settings_data_section" = "Your data";

@@ -66,6 +66,14 @@ struct SettingsView: View {
                     Label(Copies.SettingsView.showOnboarding, systemImage: "sparkles")
                         .foregroundStyle(.primary)
                 }
+
+                if let feedbackURL = FeedbackMail.current {
+                    Link(destination: feedbackURL) {
+                        Label(Copies.SettingsView.sendFeedback, systemImage: "envelope")
+                            .foregroundStyle(.primary)
+                    }
+                    .accessibilityHint(A11y.SettingsView.sendFeedbackHint)
+                }
             }
 
             backupSection

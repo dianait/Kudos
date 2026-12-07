@@ -61,12 +61,15 @@ struct ContentView: View {
             let vm = AppFactory.makeMainViewModel(modelContext: modelContext)
             vm.loadAccomplishments()
             viewModel = vm
-            openEditorIfReminderTapped()
+            openEditorIfRequested()
             openKudoIfRequested()
             await vm.tagAreas()
         }
         .onChange(of: ReminderTapHandler.shared.opensEditor) {
-            openEditorIfReminderTapped()
+            openEditorIfRequested()
+        }
+        .onChange(of: EditorOpenRequest.shared.isPending) {
+            openEditorIfRequested()
         }
         .onChange(of: KudoOpenRequest.shared.kudoId) {
             openKudoIfRequested()
@@ -108,11 +111,14 @@ struct ContentView: View {
         }
     }
 
-    /// The weekly reminder asks for a kudo: tapping it lands on the editor.
-    /// Called again once the view model exists, for taps that launched the app.
-    private func openEditorIfReminderTapped() {
-        guard ReminderTapHandler.shared.opensEditor, let viewModel else { return }
+    /// The weekly reminder, the widget button and the Control Center control
+    /// ask for a kudo: they land on the editor. Called again once the view
+    /// model exists, for requests that launched the app.
+    private func openEditorIfRequested() {
+        guard ReminderTapHandler.shared.opensEditor || EditorOpenRequest.shared.isPending,
+              let viewModel else { return }
         ReminderTapHandler.shared.opensEditor = false
+        EditorOpenRequest.shared.isPending = false
         selectedTab = 0
         viewModel.mode = .edit
     }

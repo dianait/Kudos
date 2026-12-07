@@ -258,3 +258,6 @@
 "wrapped_first_eyebrow" = "It all started with…";
 "wrapped_outro_caption" = "Every step counts. Keep celebrating.";
 "wrapped_outro_button" = "Keep celebrating";
+
+"intent_new_kudo_title" = "New kudo";
+"intent_new_kudo_description" = "Opens Kudos ready to write a kudo.";

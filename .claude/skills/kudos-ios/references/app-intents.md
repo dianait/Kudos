@@ -14,4 +14,8 @@ Today: `AddKudoIntent` ("Add a kudo in Kudos"), `OpenKudoIntent`, `FindKudosInte
 - An intent can fire before the UI exists (cold launch, splash): queue navigation until the root view is ready.
 - Kudo entities searchable in Spotlight: `IndexedEntity`. "Open this kudo": `OpenIntent`.
 
+## Widget and Control Center
+
+`NewKudoIntent` (in `kudos/Shared`, compiled into the app and the widget) opens the app on the editor through `EditorOpenRequest`. It is behind the medium widget's "New kudo" button and the `NewKudoControl` control. An intent that opens the app from the widget extension must be in both targets; its strings go in both `Localizable.strings` tables.
+
 Sources: [App Intents Agent Skill](https://github.com/n0an/App-Intents-Agent-Skill) by Anton Novoselov (MIT), rules adapted.

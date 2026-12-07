@@ -2,7 +2,7 @@
 
 - Unit tests: Swift Testing (`import Testing`, `@Test`, `#expect`) in `kudosTests/{Domain,Data,Presentation}`. New files there need manual pbxproj registration (see SKILL.md).
 - UI tests: XCTest in `kudosUITests`, launched with `-UITesting` (in-memory store, no onboarding, splash or confetti). They find elements by fixed accessibility identifiers.
-- CI runs both on every push; the UI job is `continue-on-error` until it is reliable.
+- CI runs both on every push and both are required; a failing UI test is retried once.
 
 ## Rules
 

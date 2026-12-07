@@ -37,6 +37,19 @@ final class KudosUITests: XCTestCase {
         XCTAssert(accomplishmentText.waitForExistence(timeout: 5), "accomplishmentText not found")
     }
 
+    // MARK: - Control Center control
+
+    func testAddURLOpensEditor() {
+        XCTAssert(app.buttons["Main Stickie"].waitForExistence(timeout: 5), "stickie not found")
+        app.open(URL(string: "kudos://add")!)
+
+        // The simulator may ask before opening the URL.
+        let open = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Open"]
+        if open.waitForExistence(timeout: 3) { open.tap() }
+
+        XCTAssert(app.textViews["Text Editor"].waitForExistence(timeout: 5), "editor not opened")
+    }
+
     // MARK: - Save via button
 
     func testSaveAccomplishmentViaSaveButton() {

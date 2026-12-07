@@ -71,10 +71,13 @@ struct ContentView: View {
         .onChange(of: KudoOpenRequest.shared.kudoId) {
             openKudoIfRequested()
         }
-        // kudos://kudo/<id>, from the widget.
+        // kudos://kudo/<id> from the widget, kudos://add from the Control Center control.
         .onOpenURL { url in
-            guard url.host() == "kudo" else { return }
-            KudoOpenRequest.shared.kudoId = url.lastPathComponent
+            switch url.host() {
+            case "kudo": KudoOpenRequest.shared.kudoId = url.lastPathComponent
+            case "add": ReminderTapHandler.shared.opensEditor = true
+            default: break
+            }
         }
         // Kudos can arrive from outside this screen: iCloud from other devices
         // or Siri. The list is a snapshot, so reload it when that happens.

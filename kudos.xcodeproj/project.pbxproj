@@ -63,6 +63,7 @@
 		D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000001 /* DictationViewModelTests.swift */; };
 		D1C7A0020000000000000012 /* WeeklyReminderComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000011 /* WeeklyReminderComposerTests.swift */; };
 		D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C7A0020000000000000003 /* SparkLevelTests.swift */; };
+		C4A7A1000000000000000006 /* AccomplishmentValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7A1000000000000000005 /* AccomplishmentValidatorTests.swift */; };
 		E7A1C0DE0000000000000002 /* RecapGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1C0DE0000000000000001 /* RecapGeneratorTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -164,6 +165,7 @@
 		D1C7A0020000000000000001 /* DictationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationViewModelTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000011 /* WeeklyReminderComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyReminderComposerTests.swift; sourceTree = "<group>"; };
 		D1C7A0020000000000000003 /* SparkLevelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkLevelTests.swift; sourceTree = "<group>"; };
+		C4A7A1000000000000000005 /* AccomplishmentValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccomplishmentValidatorTests.swift; sourceTree = "<group>"; };
 		E7A1C0DE0000000000000001 /* RecapGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapGeneratorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -430,6 +432,7 @@
 			children = (
 				504E5A792F951AC8007468F4 /* UseCases */,
 				D1C7A0020000000000000003 /* SparkLevelTests.swift */,
+				C4A7A1000000000000000005 /* AccomplishmentValidatorTests.swift */,
 				1C10D0000000000000000001 /* ICloudSyncStatusTests.swift */,
 				D1C7A0020000000000000011 /* WeeklyReminderComposerTests.swift */,
 				E7A1C0DE0000000000000001 /* RecapGeneratorTests.swift */,
@@ -765,6 +768,7 @@
 				A7A9ED000000000000000002 /* WrappedStatsTests.swift in Sources */,
 				A0D17C00000000000000000A /* BackupViewModelTests.swift in Sources */,
 				D1C7A0020000000000000004 /* SparkLevelTests.swift in Sources */,
+				C4A7A1000000000000000006 /* AccomplishmentValidatorTests.swift in Sources */,
 				D1C7A0020000000000000012 /* WeeklyReminderComposerTests.swift in Sources */,
 				E7A1C0DE0000000000000002 /* RecapGeneratorTests.swift in Sources */,
 				D1C7A0020000000000000002 /* DictationViewModelTests.swift in Sources */,

@@ -18,6 +18,11 @@ struct KudoSearchTests {
         [item("a", "Finished the thesis", day: 10), item("b", "Ran a 10K", day: 30), item("c", "", day: 20)]
     }
 
+    @Test func spotlightSkipsKudosWithoutText() {
+        let blank = item("d", "  \n", day: 5)
+        #expect(KudoSearch.indexable(items + [blank]).map(\.id) == ["a", "b"])
+    }
+
     @Test func emptySearchReturnsAllNewestFirst() {
         #expect(KudoSearch.matching(items, text: "  ").map(\.id) == ["b", "c", "a"])
     }

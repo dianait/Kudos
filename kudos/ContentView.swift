@@ -89,6 +89,7 @@ struct ContentView: View {
             case .background:
                 WidgetCenter.shared.reloadAllTimelines()
                 refreshWeeklyReminder()
+                refreshSpotlight()
             default:
                 break
             }
@@ -104,6 +105,17 @@ struct ContentView: View {
         let backgroundTask = UIApplication.shared.beginBackgroundTask()
         Task {
             await WeeklyReminder.refreshIfAuthorized(repository: repository)
+            UIApplication.shared.endBackgroundTask(backgroundTask)
+        }
+    }
+
+    /// Spotlight shows kudos as they were when the app last left the screen.
+    private func refreshSpotlight() {
+        let repository = SwiftDataAccomplishmentRepository(modelContext: modelContext)
+        guard let items = try? repository.fetchAllSortedByDateDescending() else { return }
+        let backgroundTask = UIApplication.shared.beginBackgroundTask()
+        Task {
+            await KudoSpotlight.reindex(items)
             UIApplication.shared.endBackgroundTask(backgroundTask)
         }
     }

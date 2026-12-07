@@ -1,6 +1,6 @@
 # App Intents in Kudos
 
-Today: `AddKudoIntent` ("Add a kudo in Kudos"), `OpenKudoIntent`, `FindKudosIntent`, `CountKudosIntent` ("How many kudos this year in Kudos") and `KudoEntity` (a `struct` mirror of a kudo) in `kudos/Intents/`, with their own `en`/`es` strings. Intents can run in the app process and share `KudosStore.appContainer`.
+Today: `AddKudoIntent` ("Add a kudo in Kudos"), `OpenKudoIntent`, `FindKudosIntent`, `CountKudosIntent` ("How many kudos this year in Kudos") and `KudoEntity` (a `struct` mirror of a kudo, an `IndexedEntity` in Spotlight, rebuilt by `KudoSpotlight` each time the app goes to the background; `OpenKudoIntent` is its `OpenIntent`) in `kudos/Intents/`, with their own `en`/`es` strings. Intents can run in the app process and share `KudosStore.appContainer`.
 
 ## Rules
 

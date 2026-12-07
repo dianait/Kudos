@@ -3,3 +3,5 @@
 "widget_empty_title" = "Your jar is empty";
 "widget_empty_message" = "Add your first kudo in the app.";
 "widget_sample_text" = "Finished my first marathon";
+"control_add_kudo" = "Add a kudo";
+"control_add_kudo_description" = "Opens Kudos ready to write a new kudo.";

@@ -122,6 +122,7 @@ struct KudoWidget: Widget {
 struct KudosWidgetBundle: WidgetBundle {
     var body: some Widget {
         KudoWidget()
+        AddKudoControl()
     }
 }
 

@@ -1,0 +1,13 @@
+name: kudos
+version: 1.0.0
+description: Agent skills for the Kudos app
+targets:
+- claude
+dependencies:
+  apm:
+  - dadederk/iOS-Accessibility-Agent-Skill#dcc3a36ce1d0099341d545c1af4eb5a8c989bf66
+  - git: AvdLee/Xcode-Build-Optimization-Agent-Skill
+    ref: 6bd7b596cd688b1127ded00e812b1b6937ec35d6
+    skills: ["*"]
+  mcp: []
+includes: auto

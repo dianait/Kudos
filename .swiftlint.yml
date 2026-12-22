@@ -1,5 +1,5 @@
 # Kudos guardrails: only rules that encode how this app is written (see
-# .claude/skills/kudos-ios). Not SwiftLint's default style rules.
+# .apm/skills/kudos-ios). Not SwiftLint's default style rules.
 #
 # Regexes start with ^(?![ \t]*//) so comment lines don't count
 # (excluded_match_kinds silently disables a rule in the Linux image).

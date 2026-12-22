@@ -1,0 +1,878 @@
+lockfile_version: '4'
+apm_version: 1.0.0
+manifest_targets:
+- claude
+dependencies:
+- repo_url: avdlee/xcode-build-optimization-agent-skill
+  materialization_repo_url: AvdLee/Xcode-Build-Optimization-Agent-Skill
+  name: xcode-build-skills
+  host: github.com
+  resolved_commit: 6bd7b596cd688b1127ded00e812b1b6937ec35d6
+  resolved_ref: 6bd7b596cd688b1127ded00e812b1b6937ec35d6
+  version: 1.0.1
+  package_type: marketplace_plugin
+  deployed_files:
+  - .claude/skills/spm-build-analysis
+  - .claude/skills/spm-build-analysis/LICENSE
+  - .claude/skills/spm-build-analysis/SKILL.md
+  - .claude/skills/spm-build-analysis/references/build-optimization-sources.md
+  - .claude/skills/spm-build-analysis/references/recommendation-format.md
+  - .claude/skills/spm-build-analysis/references/spm-analysis-checks.md
+  - .claude/skills/spm-build-analysis/scripts/check_spm_pins.py
+  - .claude/skills/xcode-build-benchmark
+  - .claude/skills/xcode-build-benchmark/LICENSE
+  - .claude/skills/xcode-build-benchmark/SKILL.md
+  - .claude/skills/xcode-build-benchmark/references/benchmark-artifacts.md
+  - .claude/skills/xcode-build-benchmark/references/benchmarking-workflow.md
+  - .claude/skills/xcode-build-benchmark/schemas/build-benchmark.schema.json
+  - .claude/skills/xcode-build-benchmark/scripts/benchmark_builds.py
+  - .claude/skills/xcode-build-fixer
+  - .claude/skills/xcode-build-fixer/LICENSE
+  - .claude/skills/xcode-build-fixer/SKILL.md
+  - .claude/skills/xcode-build-fixer/references/build-settings-best-practices.md
+  - .claude/skills/xcode-build-fixer/references/fix-patterns.md
+  - .claude/skills/xcode-build-fixer/references/recommendation-format.md
+  - .claude/skills/xcode-build-fixer/scripts/benchmark_builds.py
+  - .claude/skills/xcode-build-orchestrator
+  - .claude/skills/xcode-build-orchestrator/LICENSE
+  - .claude/skills/xcode-build-orchestrator/SKILL.md
+  - .claude/skills/xcode-build-orchestrator/references/benchmark-artifacts.md
+  - .claude/skills/xcode-build-orchestrator/references/build-settings-best-practices.md
+  - .claude/skills/xcode-build-orchestrator/references/orchestration-report-template.md
+  - .claude/skills/xcode-build-orchestrator/references/recommendation-format.md
+  - .claude/skills/xcode-build-orchestrator/scripts/benchmark_builds.py
+  - .claude/skills/xcode-build-orchestrator/scripts/diagnose_compilation.py
+  - .claude/skills/xcode-build-orchestrator/scripts/generate_optimization_report.py
+  - .claude/skills/xcode-compilation-analyzer
+  - .claude/skills/xcode-compilation-analyzer/LICENSE
+  - .claude/skills/xcode-compilation-analyzer/SKILL.md
+  - .claude/skills/xcode-compilation-analyzer/references/build-optimization-sources.md
+  - .claude/skills/xcode-compilation-analyzer/references/code-compilation-checks.md
+  - .claude/skills/xcode-compilation-analyzer/references/recommendation-format.md
+  - .claude/skills/xcode-compilation-analyzer/scripts/diagnose_compilation.py
+  - .claude/skills/xcode-project-analyzer
+  - .claude/skills/xcode-project-analyzer/LICENSE
+  - .claude/skills/xcode-project-analyzer/SKILL.md
+  - .claude/skills/xcode-project-analyzer/references/build-optimization-sources.md
+  - .claude/skills/xcode-project-analyzer/references/build-settings-best-practices.md
+  - .claude/skills/xcode-project-analyzer/references/project-audit-checks.md
+  - .claude/skills/xcode-project-analyzer/references/recommendation-format.md
+  deployed_file_hashes:
+    .claude/skills/spm-build-analysis/LICENSE: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+    .claude/skills/spm-build-analysis/SKILL.md: sha256:4ac9f10fac0ead182a0caa86f5e36eb11436db327f6b47c08c655ea5eb1afa48
+    .claude/skills/spm-build-analysis/references/build-optimization-sources.md: sha256:77abb87a6ac6608a2db1a5415559f85df8f6f33d0a4767dd5ab62db939d217e6
+    .claude/skills/spm-build-analysis/references/recommendation-format.md: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+    .claude/skills/spm-build-analysis/references/spm-analysis-checks.md: sha256:6677c6f10fe359548a8a0092f78468977d7cdd7539f61ba4b99cd1940885f94a
+    .claude/skills/spm-build-analysis/scripts/check_spm_pins.py: sha256:913fe3cb2e79f39b7790fc4afd75570dfb1d8540af59422f8e2d3ec60107809d
+    .claude/skills/xcode-build-benchmark/LICENSE: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+    .claude/skills/xcode-build-benchmark/SKILL.md: sha256:91b85f1b9b7344123178d23896f5cc7e0c6bcfdbb05aa670c0ba1411ba72a3bd
+    .claude/skills/xcode-build-benchmark/references/benchmark-artifacts.md: sha256:8087ebebff618af462200af9a49f825281ea039feaa7c5d5e3dbc49afe425798
+    .claude/skills/xcode-build-benchmark/references/benchmarking-workflow.md: sha256:036c6b7de76974dd6648d0edc64cf6d950b079a3a2e509b61138dba560518c9d
+    .claude/skills/xcode-build-benchmark/schemas/build-benchmark.schema.json: sha256:473b377e7677bc4aeeac8cc16ea09b90b6e3ea00c23ee7f027e1f9a5c96a27ba
+    .claude/skills/xcode-build-benchmark/scripts/benchmark_builds.py: sha256:efb10cb4702243a69441692d6fc49106618ad693ad26333a8b0c29f0e5425227
+    .claude/skills/xcode-build-fixer/LICENSE: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+    .claude/skills/xcode-build-fixer/SKILL.md: sha256:0904653e787129bdf7a2dbeb3df8928406bbf766742af961b523c14b402dde35
+    .claude/skills/xcode-build-fixer/references/build-settings-best-practices.md: sha256:26f1a3a23b3fece4b067fb094ab12fb6bd7dee33e97044d515db3cf70bc9b8a4
+    .claude/skills/xcode-build-fixer/references/fix-patterns.md: sha256:fe39f595180f803de46e7040155475e60681376beb039a6a666804fb3480bc9c
+    .claude/skills/xcode-build-fixer/references/recommendation-format.md: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+    .claude/skills/xcode-build-fixer/scripts/benchmark_builds.py: sha256:efb10cb4702243a69441692d6fc49106618ad693ad26333a8b0c29f0e5425227
+    .claude/skills/xcode-build-orchestrator/LICENSE: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+    .claude/skills/xcode-build-orchestrator/SKILL.md: sha256:e919677be70ad7ddf4b0e5be5c5d5275d4e820490233f6084ce1ab3a9555404b
+    .claude/skills/xcode-build-orchestrator/references/benchmark-artifacts.md: sha256:ec3a5ed992db24e945255c87361ab347f925ef94b474fd3f002fde650fbd4392
+    .claude/skills/xcode-build-orchestrator/references/build-settings-best-practices.md: sha256:26f1a3a23b3fece4b067fb094ab12fb6bd7dee33e97044d515db3cf70bc9b8a4
+    .claude/skills/xcode-build-orchestrator/references/orchestration-report-template.md: sha256:78bead992d838c737088ec2f98cfba620a7a32569f1f525d281f7500c479b72e
+    .claude/skills/xcode-build-orchestrator/references/recommendation-format.md: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+    .claude/skills/xcode-build-orchestrator/scripts/benchmark_builds.py: sha256:efb10cb4702243a69441692d6fc49106618ad693ad26333a8b0c29f0e5425227
+    .claude/skills/xcode-build-orchestrator/scripts/diagnose_compilation.py: sha256:5d3783b053ae54f0e3730d40cf3931a4261625daa5893ad4a942b55303a9cdc6
+    .claude/skills/xcode-build-orchestrator/scripts/generate_optimization_report.py: sha256:7c03d61fbce2c7ae44eaa752fbf65ce5256ddba336690a9265976dd9c0a69a85
+    .claude/skills/xcode-compilation-analyzer/LICENSE: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+    .claude/skills/xcode-compilation-analyzer/SKILL.md: sha256:c49d8bf206d6ea2d575dbfa95cd623b1970e796c59819cc83865bd3a15f19e65
+    .claude/skills/xcode-compilation-analyzer/references/build-optimization-sources.md: sha256:77abb87a6ac6608a2db1a5415559f85df8f6f33d0a4767dd5ab62db939d217e6
+    .claude/skills/xcode-compilation-analyzer/references/code-compilation-checks.md: sha256:250c97fa472bab473b7b9e67e4f396dbaebebc13471b2dc1358252a580925019
+    .claude/skills/xcode-compilation-analyzer/references/recommendation-format.md: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+    .claude/skills/xcode-compilation-analyzer/scripts/diagnose_compilation.py: sha256:5d3783b053ae54f0e3730d40cf3931a4261625daa5893ad4a942b55303a9cdc6
+    .claude/skills/xcode-project-analyzer/LICENSE: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+    .claude/skills/xcode-project-analyzer/SKILL.md: sha256:1fb85b5556ba85950073231c893c63db9231bb684052e4838e96a80cdd6e8866
+    .claude/skills/xcode-project-analyzer/references/build-optimization-sources.md: sha256:77abb87a6ac6608a2db1a5415559f85df8f6f33d0a4767dd5ab62db939d217e6
+    .claude/skills/xcode-project-analyzer/references/build-settings-best-practices.md: sha256:26f1a3a23b3fece4b067fb094ab12fb6bd7dee33e97044d515db3cf70bc9b8a4
+    .claude/skills/xcode-project-analyzer/references/project-audit-checks.md: sha256:eb61ac8e1329eccac33e7d8b4c466003f50cca6b1a23e2be118d1f6a9af62e53
+    .claude/skills/xcode-project-analyzer/references/recommendation-format.md: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+  content_hash: sha256:562f459fdb43732833852080570f650589fcdb15c751b51faf39c8ad25047e69
+  skill_subset:
+  - '*'
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/spm-build-analysis/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: .apm/skills/xcode-build-benchmark/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: .apm/skills/xcode-build-fixer/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: .apm/skills/xcode-build-orchestrator/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: .apm/skills/xcode-compilation-analyzer/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: .apm/skills/xcode-project-analyzer/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: skills/spm-build-analysis/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: skills/xcode-build-benchmark/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: skills/xcode-build-fixer/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: skills/xcode-build-orchestrator/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: skills/xcode-compilation-analyzer/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+  - path: skills/xcode-project-analyzer/LICENSE
+    source: LICENSE
+    hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- repo_url: dadederk/ios-accessibility-agent-skill
+  materialization_repo_url: dadederk/iOS-Accessibility-Agent-Skill
+  name: iOS-Accessibility-Agent-Skill
+  host: github.com
+  resolved_commit: dcc3a36ce1d0099341d545c1af4eb5a8c989bf66
+  resolved_ref: dcc3a36ce1d0099341d545c1af4eb5a8c989bf66
+  version: unknown
+  package_type: skill_bundle
+  deployed_files:
+  - .claude/skills/ios-accessibility
+  - .claude/skills/ios-accessibility/LICENSE.txt
+  - .claude/skills/ios-accessibility/SKILL.md
+  - .claude/skills/ios-accessibility/agents/openai.yaml
+  - .claude/skills/ios-accessibility/references/concepts-and-culture.md
+  - .claude/skills/ios-accessibility/references/dynamic-type-swiftui.md
+  - .claude/skills/ios-accessibility/references/dynamic-type-uikit.md
+  - .claude/skills/ios-accessibility/references/dynamic-type.md
+  - .claude/skills/ios-accessibility/references/full-keyboard-access.md
+  - .claude/skills/ios-accessibility/references/glossary.md
+  - .claude/skills/ios-accessibility/references/good-practices.md
+  - .claude/skills/ios-accessibility/references/playbook.md
+  - .claude/skills/ios-accessibility/references/resources.md
+  - .claude/skills/ios-accessibility/references/switch-control.md
+  - .claude/skills/ios-accessibility/references/testing-automated.md
+  - .claude/skills/ios-accessibility/references/testing-manual.md
+  - .claude/skills/ios-accessibility/references/voice-control.md
+  - .claude/skills/ios-accessibility/references/voiceover-swiftui.md
+  - .claude/skills/ios-accessibility/references/voiceover-uikit.md
+  - .claude/skills/ios-accessibility/references/voiceover.md
+  deployed_file_hashes:
+    .claude/skills/ios-accessibility/LICENSE.txt: sha256:24d78ca5a2b2d191b9dd7069b7eb5a4ab36c2586f91b998b32a59cd86a348db8
+    .claude/skills/ios-accessibility/SKILL.md: sha256:5a393f8c79a33f8c95cfd044209f320210666a17204b33436c629e92847d4135
+    .claude/skills/ios-accessibility/agents/openai.yaml: sha256:47b1eb1a24ed7b574475a8689496f2d4bc32c7083e38535a98b1cfbf4c7beef1
+    .claude/skills/ios-accessibility/references/concepts-and-culture.md: sha256:36974bb64bc739a4565fc323144d71754ccf37f976cece47d5c1cfb7bbc0d9ab
+    .claude/skills/ios-accessibility/references/dynamic-type-swiftui.md: sha256:564809697c36b353858a290e5ae55f9ff1030463dde6d97c98ddcf3e2baefaae
+    .claude/skills/ios-accessibility/references/dynamic-type-uikit.md: sha256:082c9fafaedb483be1831b5ef614a6e9d4c301596a5ffb9dbc89f5b3a28ee147
+    .claude/skills/ios-accessibility/references/dynamic-type.md: sha256:89057ee21c7f68e096562c03fc455bbaa4cce396b0835fcff8fa1b7c569fbc0d
+    .claude/skills/ios-accessibility/references/full-keyboard-access.md: sha256:4c516892695a89563126e6d952444343fb9ae751620813cafb942e5c92c6dcb8
+    .claude/skills/ios-accessibility/references/glossary.md: sha256:320da64f94ab4a451764bfc4ecd9970c08247f542ec9ae56440ad0a5bf1cbc06
+    .claude/skills/ios-accessibility/references/good-practices.md: sha256:323f56e83e9f2897708761626fcda6bd4452f2b1b2629d9e8d32cc39cee63391
+    .claude/skills/ios-accessibility/references/playbook.md: sha256:fc1d77b7a1f94f7ef1604722e33108186874f325b854f960a8ee4c9275c0807b
+    .claude/skills/ios-accessibility/references/resources.md: sha256:6dd843d9e17ae04b1dc289ad8b433ecfce90331f14d98064f5e23dd0db15607b
+    .claude/skills/ios-accessibility/references/switch-control.md: sha256:3dcf9f43f6bcad874a0d54c5a2023f4785b5b26badeb6c5dbb3086806876bb4c
+    .claude/skills/ios-accessibility/references/testing-automated.md: sha256:ddd9ad9744df8c76a708be67fcfbbd9990ec6d651ed7726441455079a707bce7
+    .claude/skills/ios-accessibility/references/testing-manual.md: sha256:a04a836c180481c73982eac9dbb090929d85087aba7317c31d13bf5bb41df3a8
+    .claude/skills/ios-accessibility/references/voice-control.md: sha256:1e38ba2d507cb718f2bc095867d75ab2cef9557429778934818b1bee06b9900f
+    .claude/skills/ios-accessibility/references/voiceover-swiftui.md: sha256:5213730e81428350496b49f9864da23e5e9b283e89ed08f7b6124c77106c61fe
+    .claude/skills/ios-accessibility/references/voiceover-uikit.md: sha256:bc62856e99f93d30c9448e0d2de94fd4b773b0ae2179afe28c081047ec6be4ca
+    .claude/skills/ios-accessibility/references/voiceover.md: sha256:6b4bf161aa141ca31d7e3a5f40aac55237ee8f8500847d0f7f14512411d6dcde
+  content_hash: sha256:51678ccda422550c523d62121292d22c3cc398d977c7096356c11858920f6921
+  skill_paths:
+    ios-accessibility: ios-accessibility
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/LICENSE.txt
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:24d78ca5a2b2d191b9dd7069b7eb5a4ab36c2586f91b998b32a59cd86a348db8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:5a393f8c79a33f8c95cfd044209f320210666a17204b33436c629e92847d4135
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:47b1eb1a24ed7b574475a8689496f2d4bc32c7083e38535a98b1cfbf4c7beef1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/concepts-and-culture.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:36974bb64bc739a4565fc323144d71754ccf37f976cece47d5c1cfb7bbc0d9ab
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/dynamic-type-swiftui.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:564809697c36b353858a290e5ae55f9ff1030463dde6d97c98ddcf3e2baefaae
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/dynamic-type-uikit.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:082c9fafaedb483be1831b5ef614a6e9d4c301596a5ffb9dbc89f5b3a28ee147
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/dynamic-type.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:89057ee21c7f68e096562c03fc455bbaa4cce396b0835fcff8fa1b7c569fbc0d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/full-keyboard-access.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:4c516892695a89563126e6d952444343fb9ae751620813cafb942e5c92c6dcb8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/glossary.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:320da64f94ab4a451764bfc4ecd9970c08247f542ec9ae56440ad0a5bf1cbc06
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/good-practices.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:323f56e83e9f2897708761626fcda6bd4452f2b1b2629d9e8d32cc39cee63391
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/playbook.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:fc1d77b7a1f94f7ef1604722e33108186874f325b854f960a8ee4c9275c0807b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/resources.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:6dd843d9e17ae04b1dc289ad8b433ecfce90331f14d98064f5e23dd0db15607b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/switch-control.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:3dcf9f43f6bcad874a0d54c5a2023f4785b5b26badeb6c5dbb3086806876bb4c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/testing-automated.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:ddd9ad9744df8c76a708be67fcfbbd9990ec6d651ed7726441455079a707bce7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/testing-manual.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:a04a836c180481c73982eac9dbb090929d85087aba7317c31d13bf5bb41df3a8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/voice-control.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:1e38ba2d507cb718f2bc095867d75ab2cef9557429778934818b1bee06b9900f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/voiceover-swiftui.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:5213730e81428350496b49f9864da23e5e9b283e89ed08f7b6124c77106c61fe
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/voiceover-uikit.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:bc62856e99f93d30c9448e0d2de94fd4b773b0ae2179afe28c081047ec6be4ca
+- kind: project-relative
+  target: claude
+  value: .claude/skills/ios-accessibility/references/voiceover.md
+  runtime: null
+  scope: project
+  owners:
+  - dadederk/ios-accessibility-agent-skill
+  active_owner: dadederk/ios-accessibility-agent-skill
+  content_hash: sha256:6b4bf161aa141ca31d7e3a5f40aac55237ee8f8500847d0f7f14512411d6dcde
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5efbaa0582a897a7979721439ee1052ad2079ade1952c55acf29f4d4f9563d2f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/accessibility.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:3921b72bf2ef0c2e80ae167e8a8702151a24703056bd6fd4e48878e65266848d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/app-intents.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:177b8ef193a524c0535e23363a43928767b72e3c2eb6f746f48f828cda6a9607
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/concurrency.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:89eb16bd71d44e9ca704dfc15dfe8e215d29f9433b273a484ad2dcd1c4f65e45
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/release.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:14aef5c9e79f8bdab492098808f5dfb2d8c90264764229f4a748d20984b5b594
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/swiftdata.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:291672c98dc0b83b0c9d7c9c6ef13160308aad9fdff196847c1afb0b2b3d399d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/swiftui.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5be6e4220ed854b9b47676915f8fb24dae3024bdc6755081dde11412cf34e932
+- kind: project-relative
+  target: claude
+  value: .claude/skills/kudos-ios/references/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:3fe7b73ac8c2588c854aea66003cde201568619d0d4311c55c65cb001a5e1501
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:4ac9f10fac0ead182a0caa86f5e36eb11436db327f6b47c08c655ea5eb1afa48
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis/references/build-optimization-sources.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:77abb87a6ac6608a2db1a5415559f85df8f6f33d0a4767dd5ab62db939d217e6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis/references/recommendation-format.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis/references/spm-analysis-checks.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:6677c6f10fe359548a8a0092f78468977d7cdd7539f61ba4b99cd1940885f94a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spm-build-analysis/scripts/check_spm_pins.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:913fe3cb2e79f39b7790fc4afd75570dfb1d8540af59422f8e2d3ec60107809d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:91b85f1b9b7344123178d23896f5cc7e0c6bcfdbb05aa670c0ba1411ba72a3bd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark/references/benchmark-artifacts.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8087ebebff618af462200af9a49f825281ea039feaa7c5d5e3dbc49afe425798
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark/references/benchmarking-workflow.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:036c6b7de76974dd6648d0edc64cf6d950b079a3a2e509b61138dba560518c9d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark/schemas/build-benchmark.schema.json
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:473b377e7677bc4aeeac8cc16ea09b90b6e3ea00c23ee7f027e1f9a5c96a27ba
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-benchmark/scripts/benchmark_builds.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:efb10cb4702243a69441692d6fc49106618ad693ad26333a8b0c29f0e5425227
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:0904653e787129bdf7a2dbeb3df8928406bbf766742af961b523c14b402dde35
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer/references/build-settings-best-practices.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:26f1a3a23b3fece4b067fb094ab12fb6bd7dee33e97044d515db3cf70bc9b8a4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer/references/fix-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:fe39f595180f803de46e7040155475e60681376beb039a6a666804fb3480bc9c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer/references/recommendation-format.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-fixer/scripts/benchmark_builds.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:efb10cb4702243a69441692d6fc49106618ad693ad26333a8b0c29f0e5425227
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:e919677be70ad7ddf4b0e5be5c5d5275d4e820490233f6084ce1ab3a9555404b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/references/benchmark-artifacts.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:ec3a5ed992db24e945255c87361ab347f925ef94b474fd3f002fde650fbd4392
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/references/build-settings-best-practices.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:26f1a3a23b3fece4b067fb094ab12fb6bd7dee33e97044d515db3cf70bc9b8a4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/references/orchestration-report-template.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:78bead992d838c737088ec2f98cfba620a7a32569f1f525d281f7500c479b72e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/references/recommendation-format.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/scripts/benchmark_builds.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:efb10cb4702243a69441692d6fc49106618ad693ad26333a8b0c29f0e5425227
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/scripts/diagnose_compilation.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:5d3783b053ae54f0e3730d40cf3931a4261625daa5893ad4a942b55303a9cdc6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-build-orchestrator/scripts/generate_optimization_report.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:7c03d61fbce2c7ae44eaa752fbf65ce5256ddba336690a9265976dd9c0a69a85
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:c49d8bf206d6ea2d575dbfa95cd623b1970e796c59819cc83865bd3a15f19e65
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer/references/build-optimization-sources.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:77abb87a6ac6608a2db1a5415559f85df8f6f33d0a4767dd5ab62db939d217e6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer/references/code-compilation-checks.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:250c97fa472bab473b7b9e67e4f396dbaebebc13471b2dc1358252a580925019
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer/references/recommendation-format.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-compilation-analyzer/scripts/diagnose_compilation.py
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:5d3783b053ae54f0e3730d40cf3931a4261625daa5893ad4a942b55303a9cdc6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:1fb85b5556ba85950073231c893c63db9231bb684052e4838e96a80cdd6e8866
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer/references/build-optimization-sources.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:77abb87a6ac6608a2db1a5415559f85df8f6f33d0a4767dd5ab62db939d217e6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer/references/build-settings-best-practices.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:26f1a3a23b3fece4b067fb094ab12fb6bd7dee33e97044d515db3cf70bc9b8a4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer/references/project-audit-checks.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:eb61ac8e1329eccac33e7d8b4c466003f50cca6b1a23e2be118d1f6a9af62e53
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xcode-project-analyzer/references/recommendation-format.md
+  runtime: null
+  scope: project
+  owners:
+  - avdlee/xcode-build-optimization-agent-skill
+  active_owner: avdlee/xcode-build-optimization-agent-skill
+  content_hash: sha256:ad8eb87228be739d2dd53d0b927558fc9e68b2135e1b1eec475a981c4cd1feb2
+local_deployed_files:
+- .claude/skills/kudos-ios
+- .claude/skills/kudos-ios/SKILL.md
+- .claude/skills/kudos-ios/references/accessibility.md
+- .claude/skills/kudos-ios/references/app-intents.md
+- .claude/skills/kudos-ios/references/concurrency.md
+- .claude/skills/kudos-ios/references/release.md
+- .claude/skills/kudos-ios/references/swiftdata.md
+- .claude/skills/kudos-ios/references/swiftui.md
+- .claude/skills/kudos-ios/references/testing.md
+local_deployed_file_hashes:
+  .claude/skills/kudos-ios/SKILL.md: sha256:5efbaa0582a897a7979721439ee1052ad2079ade1952c55acf29f4d4f9563d2f
+  .claude/skills/kudos-ios/references/accessibility.md: sha256:3921b72bf2ef0c2e80ae167e8a8702151a24703056bd6fd4e48878e65266848d
+  .claude/skills/kudos-ios/references/app-intents.md: sha256:177b8ef193a524c0535e23363a43928767b72e3c2eb6f746f48f828cda6a9607
+  .claude/skills/kudos-ios/references/concurrency.md: sha256:89eb16bd71d44e9ca704dfc15dfe8e215d29f9433b273a484ad2dcd1c4f65e45
+  .claude/skills/kudos-ios/references/release.md: sha256:14aef5c9e79f8bdab492098808f5dfb2d8c90264764229f4a748d20984b5b594
+  .claude/skills/kudos-ios/references/swiftdata.md: sha256:291672c98dc0b83b0c9d7c9c6ef13160308aad9fdff196847c1afb0b2b3d399d
+  .claude/skills/kudos-ios/references/swiftui.md: sha256:5be6e4220ed854b9b47676915f8fb24dae3024bdc6755081dde11412cf34e932
+  .claude/skills/kudos-ios/references/testing.md: sha256:3fe7b73ac8c2588c854aea66003cde201568619d0d4311c55c65cb001a5e1501

@@ -1,8 +1,8 @@
 import AppIntents
 import Foundation
 
-/// A kudo as Siri and Shortcuts see it: "Show my kudos from March".
-struct KudoEntity: AppEntity {
+/// A kudo as Siri, Shortcuts and Spotlight see it: "Show my kudos from March".
+struct KudoEntity: IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "intent_kudo_type")
     static let defaultQuery = KudoEntityQuery()
 
@@ -50,6 +50,11 @@ enum KudoSearch {
     static func countInYear(of now: Date, _ items: [AccomplishmentItem], calendar: Calendar = .current) -> Int {
         let year = calendar.component(.year, from: now)
         return items.filter { calendar.component(.year, from: $0.date) == year }.count
+    }
+
+    /// Kudos worth a Spotlight result: photo-only kudos have no text to find.
+    static func indexable(_ items: [AccomplishmentItem]) -> [AccomplishmentItem] {
+        items.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     }
 
     static func withIds(_ ids: [String], in items: [AccomplishmentItem]) -> [AccomplishmentItem] {
@@ -125,18 +130,19 @@ struct CountKudosIntent: AppIntent {
     }
 }
 
-/// Opens the app on the carousel, on one kudo.
-struct OpenKudoIntent: AppIntent {
+/// Opens the app on the carousel, on one kudo. As the entity's OpenIntent it
+/// also handles taps on a kudo in Spotlight.
+struct OpenKudoIntent: OpenIntent {
     static let title: LocalizedStringResource = "intent_open_kudo_title"
     static let description = IntentDescription("intent_open_kudo_description")
     static let openAppWhenRun = true
 
     @Parameter(title: "intent_open_kudo_kudo")
-    var kudo: KudoEntity
+    var target: KudoEntity
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        KudoOpenRequest.shared.kudoId = kudo.id
+        KudoOpenRequest.shared.kudoId = target.id
         return .result()
     }
 }

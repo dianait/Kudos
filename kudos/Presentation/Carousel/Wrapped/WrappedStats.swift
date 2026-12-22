@@ -33,6 +33,8 @@ struct WrappedStats: Equatable {
     var isEmpty: Bool { total == 0 }
 
     init(items: [AccomplishmentItem], year: Int, calendar: Calendar = .current) {
+        let interval = KudosStore.signposter.beginInterval("Wrapped stats")
+        defer { KudosStore.signposter.endInterval("Wrapped stats", interval) }
         let inYear = items
             .filter { calendar.component(.year, from: $0.date) == year }
             .sorted { $0.date < $1.date }

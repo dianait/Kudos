@@ -48,6 +48,8 @@ struct KudoProvider: TimelineProvider {
     /// Kudos with text, read straight from the app's store (photo-only kudos
     /// would be an empty note here). Empty when the app hasn't run yet.
     private static func loadKudos() -> [KudoEntry.Kudo] {
+        let interval = KudosStore.signposter.beginInterval("Widget kudos")
+        defer { KudosStore.signposter.endInterval("Widget kudos", interval) }
         do {
             guard let container = try KudosStore.makeReadOnlyContainer() else { return [] }
             // Sorted, so the same day maps to the same kudo on every reload.

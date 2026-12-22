@@ -31,7 +31,11 @@ final class BackupViewModel {
     func prepareExport() async {
         guard !isWorking else { return }
         isWorking = true
-        defer { isWorking = false }
+        let interval = KudosStore.signposter.beginInterval("Export backup")
+        defer {
+            KudosStore.signposter.endInterval("Export backup", interval)
+            isWorking = false
+        }
         do {
             let data = try await exportUseCase.execute()
             pendingExport = BackupExportPayload(
@@ -46,7 +50,11 @@ final class BackupViewModel {
     func handleImport(from url: URL) async {
         guard !isWorking else { return }
         isWorking = true
-        defer { isWorking = false }
+        let interval = KudosStore.signposter.beginInterval("Import backup")
+        defer {
+            KudosStore.signposter.endInterval("Import backup", interval)
+            isWorking = false
+        }
         do {
             let data = try await Self.readBackup(at: url)
             importResult = try await importUseCase.execute(data: data)

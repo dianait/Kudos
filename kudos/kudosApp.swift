@@ -1,3 +1,4 @@
+import os
 import SwiftData
 import SwiftUI
 import UIKit
@@ -28,6 +29,7 @@ struct KudosApp: App {
     }
 
     init() {
+        LaunchSignpost.begin()
         let schema = KudosStore.schema
         UNUserNotificationCenter.current().delegate = ReminderTapHandler.shared
         let isUITesting = Self.isUITesting
@@ -102,5 +104,22 @@ struct KudosApp: App {
                     .preferredColorScheme(appSettings.colorSchemePreference.colorScheme)
             }
         }
+    }
+}
+
+/// "Launch" in Instruments' Points of Interest: from the app's init until the
+/// main screen has its kudos. Contains "Open store" and the first "Fetch kudos".
+@MainActor
+enum LaunchSignpost {
+    private static var interval: OSSignpostIntervalState?
+
+    static func begin() {
+        interval = KudosStore.signposter.beginInterval("Launch")
+    }
+
+    static func end() {
+        guard let interval else { return }
+        KudosStore.signposter.endInterval("Launch", interval)
+        self.interval = nil
     }
 }

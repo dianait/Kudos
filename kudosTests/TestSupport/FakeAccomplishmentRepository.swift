@@ -40,9 +40,13 @@ final class FakeAccomplishmentRepository: AccomplishmentRepositoryProtocol {
         ))
     }
 
-    func fetchAllSortedByDateDescending(includingPhotos: Bool) throws -> [AccomplishmentItem] {
+    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] {
         if fetchThrows { throw TestError.generic }
         return items
+    }
+
+    func fetchAllWithPhotos() async throws -> [AccomplishmentItem] {
+        try fetchAllSortedByDateDescending()
     }
 
     func delete(_ accomplishment: AccomplishmentItem) throws {

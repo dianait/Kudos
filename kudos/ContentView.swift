@@ -61,6 +61,7 @@ struct ContentView: View {
             let vm = AppFactory.makeMainViewModel(modelContext: modelContext)
             vm.loadAccomplishments()
             viewModel = vm
+            LaunchSignpost.end()
             openEditorIfRequested()
             openKudoIfRequested()
             await vm.tagAreas()

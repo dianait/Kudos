@@ -17,7 +17,7 @@ final class ExportBackupUseCase {
     }
 
     func execute() async throws -> Data {
-        let items = try repository.fetchAllSortedByDateDescending(includingPhotos: true)
+        let items = try await repository.fetchAllWithPhotos()
         let exportedAt = dateProvider()
         let appVersion = self.appVersion
         // Base64 + JSON encoding of every photo is the slow part: off main.

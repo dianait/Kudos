@@ -18,14 +18,21 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
     func fetchAllSortedByDateDescending(includingPhotos: Bool) throws -> [AccomplishmentItem] {
         let interval = KudosStore.signposter.beginInterval("Fetch kudos")
         defer { KudosStore.signposter.endInterval("Fetch kudos", interval) }
-        let descriptor = FetchDescriptor<AccomplishmentEntity>(
+        if includingPhotos {
+            let descriptor = FetchDescriptor<AccomplishmentEntity>(
+                sortBy: [SortDescriptor(\.date, order: .reverse)])
+            return try modelContext.fetch(descriptor).map { $0.toDomain() }
+        }
+        // No photoData: external storage keeps small photos inside the row.
+        var descriptor = FetchDescriptor<AccomplishmentEntity>(
             sortBy: [SortDescriptor(\.date, order: .reverse)])
+        descriptor.propertiesToFetch = [\.id, \.date, \.text, \.colorHex, \.areaRaw]
         let entities = try modelContext.fetch(descriptor)
-        if includingPhotos { return entities.map { $0.toDomain() } }
         // Asked in the query, so no photo file is opened.
-        let withPhoto = Set(try modelContext.fetch(
-            FetchDescriptor<AccomplishmentEntity>(predicate: #Predicate { $0.photoData != nil })
-        ).map(\.id))
+        var withPhotoDescriptor = FetchDescriptor<AccomplishmentEntity>(
+            predicate: #Predicate { $0.photoData != nil })
+        withPhotoDescriptor.propertiesToFetch = [\.id]
+        let withPhoto = Set(try modelContext.fetch(withPhotoDescriptor).map(\.id))
         return entities.map { $0.toDomain(hasPhoto: withPhoto.contains($0.id)) }
     }
     

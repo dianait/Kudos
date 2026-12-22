@@ -7,6 +7,10 @@ struct ConfirmationView: View {
     var onDismiss: (() -> Void)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// At accessibility text sizes the wide padding split words ("Achieve-ment", "Con-tinue").
+    private var isLargeText: Bool { dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         VStack {
@@ -20,6 +24,9 @@ struct ConfirmationView: View {
                             .font(.title3)
                             .fontWeight(.bold)
                             .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                            // Larger sizes split "Achievement" in two.
+                            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
 
                         Text(description ?? Copies.ConfirmationView.description)
                             .font(.subheadline)
@@ -35,7 +42,7 @@ struct ConfirmationView: View {
                             Text(Copies.ConfirmationView.button)
                                 .fontWeight(.semibold)
                                 .foregroundStyle(.green)
-                                .padding(.horizontal, CGFloat(Size.extraLarge.rawValue))
+                                .padding(.horizontal, CGFloat((isLargeText ? Size.medium : Size.extraLarge).rawValue))
                                 .padding(.vertical, CGFloat(Size.extraExtraSmall.rawValue))
                                 .background(Capsule().fill(Color.white))
                         }
@@ -44,9 +51,9 @@ struct ConfirmationView: View {
                     }
 
                     .padding(.vertical, CGFloat(Size.large.rawValue))
-                    .padding(.horizontal, CGFloat(Size.extraExtraLarge.rawValue))
+                    .padding(.horizontal, CGFloat((isLargeText ? Size.medium : Size.extraExtraLarge).rawValue))
                     .frame(maxWidth: .infinity)
-                    .padding(.horizontal, CGFloat(Size.large.rawValue))
+                    .padding(.horizontal, CGFloat((isLargeText ? Size.small : Size.large).rawValue))
                     .background(
                         RoundedRectangle(cornerRadius: CGFloat(Size.extraLarge.rawValue))
                             .fill(Color.green)

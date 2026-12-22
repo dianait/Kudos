@@ -6,6 +6,7 @@ struct MainView: View {
     @Bindable var viewModel: MainViewModel
     @Environment(LocalizationManager.self) var languageManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.requestReview) private var requestReview
     @AppStorage("reviewPromptVersion") private var reviewPromptVersion = ""
     @State private var selectedImage: UIImage?
@@ -20,13 +21,14 @@ struct MainView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: Space.extraLarge + Space.medium) {
+            // Accessibility text sizes: less air, so the jar stays on screen.
+            VStack(spacing: dynamicTypeSize.isAccessibilitySize ? Space.extraLarge : Space.extraLarge + Space.medium) {
                 KudosJarView(
                     accomplishments: viewModel.accomplishments,
                     onTap: onShowMyKudos
                 )
                 HeaderView(mode: $viewModel.mode, text: $viewModel.text)
-                    .padding(.top, Space.mediumLarge)
+                    .padding(.top, dynamicTypeSize.isAccessibilitySize ? 0 : Space.mediumLarge)
 
                 StickiesViewOverview(viewModel: viewModel)
                 Spacer()

@@ -232,6 +232,7 @@ struct StickiesViewOverview: View {
     }
 
     private var textEditor: some View {
+        // The note has a fixed size: past this the placeholder and the text get cut.
         ZStack(alignment: .topLeading) {
             if viewModel.text.isEmpty {
                 Text(isListening ? Copies.Dictation.listeningHint : Copies.StickiesViewOverView.textEditorPlaceHolder)
@@ -264,6 +265,7 @@ struct StickiesViewOverview: View {
                 .accessibilityIdentifier(A11y.StickiesViewOverview.textEditorIdentifer)
                 .accessibilityAddTraits(isListening ? .updatesFrequently : [])
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .frame(maxHeight: .infinity)
     }
 
@@ -276,6 +278,7 @@ struct StickiesViewOverview: View {
             // (system red was 1.8:1 on orange).
             .foregroundStyle(wasTruncated ? Color(red: 0.55, green: 0, blue: 0) : .black.opacity(0.7))
             .lineLimit(1)
+            .minimumScaleFactor(0.5)
             .accessibilityLabel(
                 A11y.StickiesViewOverview.charCounterLabel(
                     count: characterCount,

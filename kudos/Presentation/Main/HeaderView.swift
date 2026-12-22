@@ -45,6 +45,8 @@ struct HeaderView: View {
         .fixedSize(horizontal: false, vertical: true)
         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : nil)
         .minimumScaleFactor(0.7)
+        // Above this the header pushes the jar off the top of the screen.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .localized()
     }
 }

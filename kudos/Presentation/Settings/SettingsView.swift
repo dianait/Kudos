@@ -207,6 +207,7 @@ struct SettingsView: View {
             Text(Copies.SettingsView.dataSection)
         } footer: {
             Text(Copies.SettingsView.dataSectionFooter)
+                .foregroundStyle(Color("SecondaryText"))
         }
     }
 

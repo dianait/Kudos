@@ -218,7 +218,7 @@ struct AccomplishmentDetailView: View {
             
             Text(Copies.AccomplishmentDetail.dateLabel)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color("SecondaryText"))
             
             Text(formattedDate)
                 .font(.title3)
@@ -247,7 +247,8 @@ struct AccomplishmentDetailView: View {
             .foregroundStyle(.white)
             .padding()
             .frame(maxWidth: .infinity)
-            .background(Color.red)
+            // System red is 3.5:1 under white text; this darker red is 5.4:1.
+            .background(Color(red: 0.84, green: 0, blue: 0.08))
             .clipShape(.rect(cornerRadius: Space.small))
         }
         .padding(.horizontal)

@@ -297,6 +297,7 @@ struct StickiesViewOverview: View {
                 .stickyIcon(fill: .white.opacity(0.7), size: 36)
         }
         .frame(width: 44, height: 44)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel(Copies.StickiesViewOverView.cancelButton)
         .accessibilityIdentifier(A11y.StickiesViewOverview.cancelButtonIdentifier)
     }
@@ -309,6 +310,7 @@ struct StickiesViewOverview: View {
                 .stickyIcon(fill: hasContent ? .green : .gray.opacity(0.5))
         }
         .disabled(!hasContent || isSaving || isListening || isRewriting)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel(A11y.StickiesViewOverview.saveButtonLabel)
         .accessibilityHint(A11y.StickiesViewOverview.saveButtonHint)
         .accessibilityIdentifier(A11y.StickiesViewOverview.saveButtonIdentifier)
@@ -325,6 +327,7 @@ struct StickiesViewOverview: View {
                 .stickyIcon(fill: .orange)
         }
         .disabled(isRewriting)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel(isListening ? Copies.Dictation.finishLabel : Copies.Dictation.buttonLabel)
         .accessibilityIdentifier(A11y.Dictation.dictateButton)
     }
@@ -351,6 +354,7 @@ struct StickiesViewOverview: View {
                 .stickyIcon(fill: .white.opacity(0.7))
         }
         .disabled(isListening)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel(viewModel.selectedPhotoData == nil ? Copies.Camera.addPhoto : Copies.Camera.changePhoto)
         .accessibilityIdentifier(A11y.StickiesViewOverview.photoMenuIdentifier)
     }
@@ -391,6 +395,7 @@ struct StickiesViewOverview: View {
         }
         .frame(width: 44, height: 44)
         .disabled(dictation.isRewriting || isListening)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel(Copies.Dictation.sparkLabel)
         .accessibilityValue(dictation.isRewriting ? Copies.Dictation.rewriting : Self.levelName(dictation.level))
         .accessibilityIdentifier(A11y.Dictation.sparkMenu)

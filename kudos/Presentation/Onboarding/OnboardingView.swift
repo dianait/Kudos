@@ -78,7 +78,7 @@ struct OnboardingView: View {
 
     private var primaryButton: some View {
         Button(action: {
-            withAnimation(.easeInOut) { viewModel.primaryButtonTapped() }
+            withAnimation(reduceMotion ? nil : .easeInOut) { viewModel.primaryButtonTapped() }
         }) {
             Text(viewModel.primaryButtonKey.localized)
                 .font(.headline)

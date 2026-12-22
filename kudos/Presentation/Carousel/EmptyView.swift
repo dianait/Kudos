@@ -49,7 +49,8 @@ struct EmptyStateView: View {
         // swiftlint:disable:next foreach_indices - fixed set of decorative circles, never changes
         ForEach(circleOffsets.indices, id: \.self) { index in
             Circle()
-                .fill(Color.white.opacity(0.1))
+                // Dark, not white: a light circle behind the white text dropped it under 4.5:1.
+                .fill(Color.black.opacity(0.1))
                 .frame(width: Dimensions.emptyStateBackgroundCircleSize, height: Dimensions.emptyStateBackgroundCircleSize)
                 .offset(circleOffsets[index])
         }
@@ -67,12 +68,14 @@ struct EmptyStateView: View {
                 .font(.title2.bold())
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
+                // Larger sizes split "achievements" in two, as in ConfirmationView.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .accessibilityAddTraits(.isHeader)
 
             Text(Copies.Carousel.EmptyState.description)
                 .font(.body)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.white.opacity(0.9))
+                .foregroundStyle(.white)
                 .padding(.horizontal, CGFloat(Size.extraSmall.rawValue))
                 .padding(.bottom, CGFloat(Size.extraSmall.rawValue))
         }
@@ -96,7 +99,7 @@ struct EmptyStateView: View {
 
             Text(text)
                 .font(.callout)
-                .foregroundStyle(.white.opacity(0.95))
+                .foregroundStyle(.white)
         }
     }
 

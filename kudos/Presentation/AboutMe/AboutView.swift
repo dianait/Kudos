@@ -41,7 +41,7 @@ struct Headline: View {
                 Text(Copies.AboutMe.description)
                     .font(.system(.subheadline, design: .rounded))
                     .fontWeight(.medium)
-                    .foregroundStyle(.gray)
+                    .foregroundStyle(Color("SecondaryText"))
             }
 
             Spacer()
@@ -107,7 +107,7 @@ struct SectionCard<Content: View>: View {
 
             content
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color("SecondaryText"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()

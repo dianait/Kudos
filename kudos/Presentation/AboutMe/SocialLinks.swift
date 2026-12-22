@@ -1,15 +1,24 @@
 import SwiftUI
 
 struct SocialLinks: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Side by side the names split mid-word ("git-Hub") at accessibility sizes.
+    private var linksLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Space.medium))
+            : AnyLayout(HStackLayout(spacing: Space.mediumLarge))
+    }
+
     var body: some View {
         VStack {
             Text(Copies.AboutMe.Footer.title)
                 .font(.caption)
             Text(Copies.AboutMe.Footer.socialLinks)
                 .font(.footnote)
-                .foregroundStyle(.gray)
+                .foregroundStyle(Color("SecondaryText"))
 
-            HStack(spacing: Space.mediumLarge) {
+            linksLayout {
                 ForEach(socialLinks, id: \.name) { link in
                     Button(action: {
                         UIApplication.shared.open(link.url)
@@ -22,7 +31,7 @@ struct SocialLinks: View {
 
                             Text(link.name)
                                 .font(.caption)
-                                .foregroundStyle(.gray)
+                                .foregroundStyle(Color("SecondaryText"))
                         }
                     }
                 }

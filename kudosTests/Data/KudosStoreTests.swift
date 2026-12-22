@@ -93,7 +93,7 @@ struct KudosStoreTests {
         let list = try repository.fetchAllSortedByDateDescending()
         #expect(list.map(\.hasPhoto) == [true, true, false])
         #expect(list.allSatisfy { $0.photoData == nil })
-        #expect(try repository.fetchAllSortedByDateDescending(includingPhotos: true).first?.photoData == big)
+        #expect(try await repository.fetchAllWithPhotos().first?.photoData == big)
         #expect(await ImageDownsampler.image(id: "small", in: container, maxPixelSize: 10) != nil)
     }
 }

@@ -15,14 +15,9 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
         try saveOrRollback()
     }
     
-    func fetchAllSortedByDateDescending(includingPhotos: Bool) throws -> [AccomplishmentItem] {
+    func fetchAllSortedByDateDescending() throws -> [AccomplishmentItem] {
         let interval = KudosStore.signposter.beginInterval("Fetch kudos")
         defer { KudosStore.signposter.endInterval("Fetch kudos", interval) }
-        if includingPhotos {
-            let descriptor = FetchDescriptor<AccomplishmentEntity>(
-                sortBy: [SortDescriptor(\.date, order: .reverse)])
-            return try modelContext.fetch(descriptor).map { $0.toDomain() }
-        }
         // No photoData: external storage keeps small photos inside the row.
         var descriptor = FetchDescriptor<AccomplishmentEntity>(
             sortBy: [SortDescriptor(\.date, order: .reverse)])
@@ -34,6 +29,22 @@ final class SwiftDataAccomplishmentRepository: AccomplishmentRepositoryProtocol 
         withPhotoDescriptor.propertiesToFetch = [\.id]
         let withPhoto = Set(try modelContext.fetch(withPhotoDescriptor).map(\.id))
         return entities.map { $0.toDomain(hasPhoto: withPhoto.contains($0.id)) }
+    }
+
+    func fetchAllWithPhotos() async throws -> [AccomplishmentItem] {
+        try await Self.fetchAllWithPhotos(in: modelContext.container)
+    }
+
+    /// Opens one photo file per kudo: on its own context, off the main actor.
+    @concurrent
+    private nonisolated static func fetchAllWithPhotos(
+        in container: ModelContainer
+    ) async throws -> [AccomplishmentItem] {
+        let interval = KudosStore.signposter.beginInterval("Fetch kudos with photos")
+        defer { KudosStore.signposter.endInterval("Fetch kudos with photos", interval) }
+        let descriptor = FetchDescriptor<AccomplishmentEntity>(
+            sortBy: [SortDescriptor(\.date, order: .reverse)])
+        return try ModelContext(container).fetch(descriptor).map { $0.toDomain() }
     }
     
     func delete(_ accomplishment: AccomplishmentItem) throws {

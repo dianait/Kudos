@@ -136,13 +136,13 @@ struct SwiftDataAccomplishmentRepositoryTests {
     }
 
     @Test("updateText changes only the text")
-    func updateTextChangesText() throws {
+    func updateTextChangesText() async throws {
         let photo = Data([0x01, 0x02])
         try sut.insert(items: [makeItem(id: "a", text: "Antes", photo: photo)])
 
         try sut.updateText(id: "a", text: "Después")
 
-        let item = try #require(try sut.fetchAllSortedByDateDescending(includingPhotos: true).first)
+        let item = try #require(try await sut.fetchAllWithPhotos().first)
         #expect(item.text == "Después")
         #expect(item.photoData == photo)
         #expect(item.colorHex == "blue")
